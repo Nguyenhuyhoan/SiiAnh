@@ -13,10 +13,10 @@ import Darwin
 import Minimuxer
 import SideSign
 
-// MARK: - 🎨 BỘ GIAO DIỆN CHUẨN CSS THEME (ĐỒNG BỘ 100% VỚI SETTINGSVIEWCONTROLLER)
+// MARK: - 🎨 STANDARD CSS THEME PALETTE (100% SYNCED WITH SETTINGSVIEWCONTROLLER)
 private struct DiagnosticCSSTheme {
     static let white = UIColor.white
-    static let pureBlack = UIColor.black                                                 // #000000 (Chữ đen tuyền tương phản tuyệt đối)
+    static let pureBlack = UIColor.black                                                 // #000000 (Pure black text for absolute contrast)
     static let light = UIColor(red: 245/255, green: 248/255, blue: 255/255, alpha: 1.0)   // #f5f8ff
     static let border = UIColor(red: 220/255, green: 226/255, blue: 236/255, alpha: 1.0)  // #dce2ec
     static let innerBorder = UIColor(red: 222/255, green: 229/255, blue: 240/255, alpha: 1.0)
@@ -40,7 +40,7 @@ private struct DiagnosticCSSTheme {
     static let cornerRadius: CGFloat = 18.0
 }
 
-// MARK: - 🌈 LỚP NỀN GRADIENT CỐ ĐỊNH (KHÔNG BỊ TRẮNG KHI CUỘN XUỐNG DƯỚI)
+// MARK: - 🌈 FIXED GRADIENT BACKGROUND VIEW (NEVER TURNS WHITE WHEN SCROLLING DOWN)
 private final class DiagnosticGradientBackgroundView: UIView {
     override class var layerClass: AnyClass {
         return CAGradientLayer.self
@@ -66,22 +66,22 @@ private final class DiagnosticGradientBackgroundView: UIView {
 
 extension TabBarController
 {
-    // Chuẩn 5 Tab của Storyboard
+    // Standard 5 Tabs from Storyboard
     private enum Tab: Int, CaseIterable
     {
-        case news        // 0: Tổng quan
-        case sources     // 1: Sửa lỗi
-        case browse      // 2: Kho App (Browse gốc)
-        case myApps      // 3: Ứng dụng (Tích hợp Bác Sĩ Hệ Thống bên trong)
-        case settings    // 4: Cài đặt
+        case news        // 0: Overview
+        case sources     // 1: Fixes
+        case browse      // 2: Browse (Original Browse tab)
+        case myApps      // 3: My Apps (Integrates System Doctor inside)
+        case settings    // 4: Settings
 
-        var vietnameseTitle: String {
+        var tabTitle: String {
             switch self {
-            case .news:     return "Tổng quan"
-            case .sources:  return "Sửa lỗi"
-            case .browse:   return "Kho App"
-            case .myApps:   return "Ứng dụng"
-            case .settings: return "Cài đặt"
+            case .news:     return "Overview"
+            case .sources:  return "Fixes"
+            case .browse:   return "Browse"
+            case .myApps:   return "My Apps"
+            case .settings: return "Settings"
             }
         }
 
@@ -129,28 +129,28 @@ final class TabBarController: UITabBarController, UITabBarControllerDelegate
         super.viewDidLoad()
         debugLog("[TabBarController] viewDidLoad()")
 
-        // 0. CỐ ĐỊNH GIAO DIỆN SÁNG (Light Mode) & Gán Delegate để giữ cố định tên/icon tab
+        // 0. FORCE LIGHT MODE & Assign Delegate to lock tab titles/icons permanently
         self.overrideUserInterfaceStyle = .light
         self.tabBar.overrideUserInterfaceStyle = .light
         self.delegate = self
 
-        // 1. Lấy tham chiếu SourcesViewController cho tính năng DeepLink thêm nguồn
+        // 1. Obtain reference to SourcesViewController for the Add Source DeepLink feature
         if let sourcesNav = self.viewControllers?[Tab.sources.rawValue] as? UINavigationController
         {
             self.sourcesViewController = sourcesNav.viewControllers.first as? SourcesViewController
         }
 
-        // 2. Áp dụng đồng bộ Tên tiếng Việt + Icon SF Symbols cho toàn bộ 5 Tab
-        self.applyVietnameseTabBarItems()
+        // 2. Apply unified English Titles + SF Symbols Icons across all 5 Tabs
+        self.applyTabBarItems()
 
-        // 3. Đặt tab My Apps ("Ứng dụng") làm tab active mặc định khi mở app
+        // 3. Set the My Apps tab as the default active tab on launch
         self.selectedIndex = Tab.myApps.rawValue
     }
 
     override func viewWillAppear(_ animated: Bool)
     {
         super.viewWillAppear(animated)
-        self.applyVietnameseTabBarItems()
+        self.applyTabBarItems()
     }
 
     override func viewDidAppear(_ animated: Bool)
@@ -158,9 +158,9 @@ final class TabBarController: UITabBarController, UITabBarControllerDelegate
         super.viewDidAppear(animated)
         debugLog("[TabBarController] viewDidAppear() — TabBarController is now visible")
 
-        // Đảm bảo toàn bộ cửa sổ ứng dụng (bao gồm cả các Alert, Toast, Popup...) cũng luôn ở giao diện sáng
+        // Ensure the entire app window (including Alerts, Toasts, Popups, etc.) remains in Light Mode
         self.view.window?.overrideUserInterfaceStyle = .light
-        self.applyVietnameseTabBarItems()
+        self.applyTabBarItems()
 
         _viewDidAppear = true
 
@@ -181,8 +181,8 @@ final class TabBarController: UITabBarController, UITabBarControllerDelegate
         super.performSegue(withIdentifier: identifier, sender: sender)
     }
 
-    // MARK: - 🔒 KHÓA CỨNG TÊN TAB & ICON KHÔNG BAO GIỜ BỊ GHI ĐÈ KHI CHUYỂN TAB LẦN ĐẦU
-    fileprivate func applyVietnameseTabBarItems()
+    // MARK: - 🔒 HARD-LOCK TAB TITLES & ICONS SO THEY ARE NEVER OVERWRITTEN ON FIRST TAB SWITCH
+    fileprivate func applyTabBarItems()
     {
         guard let viewControllers = self.viewControllers else { return }
 
@@ -194,21 +194,21 @@ final class TabBarController: UITabBarController, UITabBarControllerDelegate
             guard tab.rawValue < viewControllers.count else { continue }
             let vc = viewControllers[tab.rawValue]
 
-            let title = tab.vietnameseTitle
+            let title = tab.tabTitle
             let normalImage = UIImage(systemName: tab.normalSymbolName, withConfiguration: normalConfig)
             let selectedImage = UIImage(systemName: tab.selectedSymbolName, withConfiguration: selectedConfig)
 
-            // 1. Gán trực tiếp lên tabBarItem của NavigationController
+            // 1. Assign directly to the NavigationController's tabBarItem
             vc.tabBarItem.title = title
             vc.tabBarItem.image = normalImage
             vc.tabBarItem.selectedImage = selectedImage
 
-            // 2. Gán đồng bộ vào ViewController gốc bên trong NavigationController
-            //    (Chặn triệt để lỗi iOS tự lấy rootVC.title = nil hoặc "Browse" trong Storyboard/viewDidLoad đè ngược lên TabBar!)
+            // 2. Synchronize with the root ViewController inside the NavigationController
+            //    (Prevents iOS from taking `rootVC.title = nil` or default Storyboard titles in viewDidLoad and overwriting the TabBar!)
             if let nav = vc as? UINavigationController, let rootVC = nav.viewControllers.first
             {
-                // Riêng tab Kho App (Browse) và các tab có title tiếng Anh mặc định trong Storyboard:
-                // Đổi trước rồi khóa lại tabBarItem.title ở cuối để không bao giờ bị mất chữ dưới TabBar
+                // Specifically for the Browse tab and tabs with default Storyboard titles:
+                // Update first, then re-lock tabBarItem.title at the end so the TabBar label never disappears
                 if tab == .browse
                 {
                     rootVC.title = title
@@ -225,22 +225,22 @@ final class TabBarController: UITabBarController, UITabBarControllerDelegate
                 rootVC.tabBarItem.selectedImage = selectedImage
             }
 
-            // Khóa lại một lần nữa lên NavigationController sau khi đã chỉnh sửa rootVC
+            // Re-lock onto the NavigationController after modifying rootVC
             vc.tabBarItem.title = title
             vc.tabBarItem.image = normalImage
             vc.tabBarItem.selectedImage = selectedImage
         }
     }
 
-    // Mỗi khi người dùng chạm chuyển sang bất kỳ Tab nào (đặc biệt là lần đầu chạm vào tab Sửa lỗi / Kho App),
-    // khóa lại tên & icon ngay lập tức VÀ sau khi viewDidLoad/viewWillAppear của tab đó chạy xong.
+    // Whenever the user switches to any Tab (especially the first time tapping Fixes / Browse),
+    // lock the title & icon immediately AND again after viewDidLoad/viewWillAppear finishes executing.
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController)
     {
-        self.applyVietnameseTabBarItems()
+        self.applyTabBarItems()
 
-        // Đảm bảo chạy SAU khi viewDidLoad() / viewWillAppear() của tab mới vừa khởi tạo lần đầu
+        // Ensure execution AFTER viewDidLoad() / viewWillAppear() of the newly initialized tab finishes
         DispatchQueue.main.async { [weak self] in
-            self?.applyVietnameseTabBarItems()
+            self?.applyTabBarItems()
         }
     }
 }
@@ -264,7 +264,7 @@ extension TabBarController
         }
 
         self.selectedIndex = Tab.sources.rawValue
-        self.applyVietnameseTabBarItems()
+        self.applyTabBarItems()
     }
 }
 
@@ -273,18 +273,18 @@ private extension TabBarController
     @objc func importApp(_ notification: Notification)
     {
         self.selectedIndex = Tab.myApps.rawValue
-        self.applyVietnameseTabBarItems()
+        self.applyTabBarItems()
     }
 
     @objc func openErrorLog(_ notification: Notification)
     {
         self.selectedIndex = Tab.settings.rawValue
-        self.applyVietnameseTabBarItems()
+        self.applyTabBarItems()
     }
 }
 
 // ============================================================================
-// MARK: - 🩺 MÀN HÌNH “BÁC SĨ” CHẨN ĐOÁN HỆ THỐNG (ĐỒNG BỘ CSS THEME 100%)
+// MARK: - 🩺 "SYSTEM DOCTOR" DIAGNOSTIC SCREEN (100% SYNCED WITH CSS THEME)
 // ============================================================================
 
 @MainActor
@@ -343,12 +343,12 @@ final class SystemDiagnosticViewController: UIViewController
     private var isRunningDiagnostic = false
 
     private let stepSpecs: [StepSpec] = [
-        StepSpec(title: "1. Kết nối LocalDevVPN", symbol: "network.badge.shield.half.filled", accentColor: DiagnosticCSSTheme.blue),
-        StepSpec(title: "2. Đường truyền ngầm & File Pairing", symbol: "cable.connector.horizontal", accentColor: DiagnosticCSSTheme.purple),
-        StepSpec(title: "3. Máy chủ Anisette (Đăng nhập / Làm mới)", symbol: "server.rack", accentColor: DiagnosticCSSTheme.teal),
-        StepSpec(title: "4. Chứng chỉ gốc (Certificate)", symbol: "checkmark.seal.fill", accentColor: DiagnosticCSSTheme.purple),
-        StepSpec(title: "5. Đồng bộ Chứng chỉ các App đang cài", symbol: "square.stack.3d.up.badge.a.fill", accentColor: DiagnosticCSSTheme.indigo),
-        StepSpec(title: "6. Chuẩn Gộp ID Mở rộng (Tối ưu Làm mới)", symbol: "puzzlepiece.extension.fill", accentColor: DiagnosticCSSTheme.orange)
+        StepSpec(title: "1. LocalDevVPN Connection", symbol: "network.badge.shield.half.filled", accentColor: DiagnosticCSSTheme.blue),
+        StepSpec(title: "2. Background Tunnel & Pairing File", symbol: "cable.connector.horizontal", accentColor: DiagnosticCSSTheme.purple),
+        StepSpec(title: "3. Anisette Server (Sign-In / Refresh)", symbol: "server.rack", accentColor: DiagnosticCSSTheme.teal),
+        StepSpec(title: "4. Root Certificate", symbol: "checkmark.seal.fill", accentColor: DiagnosticCSSTheme.purple),
+        StepSpec(title: "5. Installed Apps Certificate Sync", symbol: "square.stack.3d.up.badge.a.fill", accentColor: DiagnosticCSSTheme.indigo),
+        StepSpec(title: "6. Unified Main ID Standard (Refresh Optimization)", symbol: "puzzlepiece.extension.fill", accentColor: DiagnosticCSSTheme.orange)
     ]
 
     #if !os(tvOS)
@@ -361,15 +361,15 @@ final class SystemDiagnosticViewController: UIViewController
     {
         super.viewDidLoad()
         self.overrideUserInterfaceStyle = .light
-        // TUYỆT ĐỐI KHÔNG gán `self.title = nil` vì UIKit sẽ xóa luôn `tabBarItem.title` của tab "Sửa lỗi"!
-        // Chỉ ẩn tiêu đề trên NavigationBar thông qua `navigationItem.title = nil`.
+        // NEVER set `self.title = nil` because UIKit will wipe out `tabBarItem.title` as well!
+        // Hide the NavigationBar title exclusively via `navigationItem.title = nil`.
         self.navigationItem.title = nil
         self.navigationController?.setNavigationBarHidden(true, animated: false)
 
         setupUI()
         resetAllStepsToIdle()
 
-        (self.tabBarController as? TabBarController)?.applyVietnameseTabBarItems()
+        (self.tabBarController as? TabBarController)?.applyTabBarItems()
     }
 
     override func viewWillAppear(_ animated: Bool)
@@ -378,7 +378,7 @@ final class SystemDiagnosticViewController: UIViewController
         self.navigationController?.setNavigationBarHidden(true, animated: animated)
         updateCloseButtonVisibility()
         updateNetworkBadge()
-        (self.tabBarController as? TabBarController)?.applyVietnameseTabBarItems()
+        (self.tabBarController as? TabBarController)?.applyTabBarItems()
     }
 
     override func viewDidLayoutSubviews()
@@ -392,7 +392,7 @@ final class SystemDiagnosticViewController: UIViewController
     {
         let isModal = (self.presentingViewController != nil) || (self.navigationController?.presentingViewController != nil)
         let isPushed = (self.navigationController?.viewControllers.count ?? 0) > 1
-        // Nếu mở dạng Modal thì hiện nút ✕ góc phải; nếu push trong MyAppsViewController thì đã có nút < nổi bên trái nhưng vẫn hỗ trợ nút ✕ góc phải để đóng nhanh
+        // Show top-right ✕ button when presented modally or pushed inside MyAppsViewController for quick dismissal
         closeButton.isHidden = !(isModal || isPushed)
     }
 
@@ -405,7 +405,7 @@ final class SystemDiagnosticViewController: UIViewController
         }
     }
 
-    // MARK: - 🎨 Xây dựng Giao diện Chuẩn CSS Theme
+    // MARK: - 🎨 Build Standard CSS Theme UI
 
     private func loadSideStoreAppIcon() -> UIImage?
     {
@@ -424,7 +424,7 @@ final class SystemDiagnosticViewController: UIViewController
 
     private func setupUI()
     {
-        // 1. Nền Gradient cố định toàn màn hình (#f3e0ff -> #e0f7ff)
+        // 1. Full-screen fixed Gradient Background (#f3e0ff -> #e0f7ff)
         backgroundView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(backgroundView)
 
@@ -458,21 +458,21 @@ final class SystemDiagnosticViewController: UIViewController
             contentStack.widthAnchor.constraint(equalTo: scrollView.widthAnchor, constant: -32)
         ])
 
-        // 2. Khối Hero Banner đồng bộ 100% với SettingsViewController
+        // 2. Hero Banner 100% synced with SettingsViewController
         setupHeroBanner()
 
-        // 3. Nút bấm Gradient "NHẤP VÀO ĐÂY ĐỂ KHÁM BỆNH"
+        // 3. Gradient Action Button "TAP HERE TO RUN DIAGNOSTICS"
         setupStartActionCard()
 
-        // 4. Tiêu đề Section "KẾT QUẢ CHẨN ĐOÁN 6 HẠNG MỤC" chuẩn SettingsSkySectionCard
+        // 4. Section Header "6-POINT DIAGNOSTIC RESULTS" styled like SettingsSkySectionCard
         let checklistHeader = makeSectionHeader(
-            title: "KẾT QUẢ CHẨN ĐOÁN 6 HẠNG MỤC",
+            title: "6-POINT DIAGNOSTIC RESULTS",
             icon: "stethoscope",
             accentColor: DiagnosticCSSTheme.blue
         )
         contentStack.addArrangedSubview(checklistHeader)
 
-        // 5. Danh sách 6 thẻ hạng mục khám bệnh (Nền trắng #FFFFFF, chữ đen tuyền #000000, viền #dce2ec)
+        // 5. List of 6 diagnostic cards (White background #FFFFFF, pure black text #000000, border #dce2ec)
         let cardsStack = UIStackView()
         cardsStack.axis = .vertical
         cardsStack.spacing = 10
@@ -486,7 +486,7 @@ final class SystemDiagnosticViewController: UIViewController
         }
         contentStack.addArrangedSubview(cardsStack)
 
-        // 6. Khung "PHÁC ĐỒ KHẮC PHỤC LỖI PHÁT HIỆN"
+        // 6. "RECOMMENDED FIXES FOR DETECTED ISSUES" Section
         setupRemediationSection()
     }
 
@@ -531,7 +531,7 @@ final class SystemDiagnosticViewController: UIViewController
 
         let titleLabel = UILabel()
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.text = "Bác Sĩ Hệ Thống"
+        titleLabel.text = "System Doctor"
         titleLabel.font = UIFont.systemFont(ofSize: 22, weight: .heavy)
         titleLabel.textColor = DiagnosticCSSTheme.white
         titleLabel.layer.shadowColor = UIColor.black.cgColor
@@ -553,13 +553,13 @@ final class SystemDiagnosticViewController: UIViewController
 
         let subLabel = UILabel()
         subLabel.translatesAutoresizingMaskIntoConstraints = false
-        subLabel.text = "✨ Khám bệnh toàn diện VPN, đường truyền 127.0.0.1, File Pairing, Anisette, Chứng chỉ & Chuẩn ID"
+        subLabel.text = "✨ Comprehensive check for VPN, 127.0.0.1 tunnel, Pairing File, Anisette, Certificates & App IDs"
         subLabel.font = UIFont.systemFont(ofSize: 12.5, weight: .semibold)
         subLabel.textColor = DiagnosticCSSTheme.white.withAlphaComponent(0.96)
         subLabel.textAlignment = .center
         subLabel.numberOfLines = 2
 
-        // Huy hiệu mạng hiện tại nằm trong Hero Card (chỉ hiển thị khi có Wi-Fi)
+        // Current network badge inside Hero Card (only displayed when connected to Wi-Fi)
         networkPillView.translatesAutoresizingMaskIntoConstraints = false
         networkPillView.backgroundColor = UIColor.white.withAlphaComponent(0.18)
         networkPillView.layer.cornerRadius = 12
@@ -582,7 +582,7 @@ final class SystemDiagnosticViewController: UIViewController
         heroStack.spacing = 7
         heroCard.addSubview(heroStack)
 
-        // Nút Đóng (✕) góc trên bên phải của Hero Card (dành cho khi mở từ Tab Ứng dụng)
+        // Close Button (✕) at top-right corner of Hero Card (for dismissal when opened from My Apps tab)
         closeButton.translatesAutoresizingMaskIntoConstraints = false
         let closeSymCfg = UIImage.SymbolConfiguration(pointSize: 13, weight: .heavy)
         closeButton.setImage(UIImage(systemName: "xmark", withConfiguration: closeSymCfg), for: .normal)
@@ -636,7 +636,7 @@ final class SystemDiagnosticViewController: UIViewController
     private func setupStartActionCard()
     {
         startButton.translatesAutoresizingMaskIntoConstraints = false
-        startButton.setTitle("  🩺 NHẤP VÀO ĐÂY ĐỂ KHÁM BỆNH  ", for: .normal)
+        startButton.setTitle("  🩺 TAP HERE TO RUN DIAGNOSTICS  ", for: .normal)
         startButton.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .heavy)
         startButton.setTitleColor(DiagnosticCSSTheme.white, for: .normal)
         startButton.layer.cornerRadius = 15
@@ -720,7 +720,7 @@ final class SystemDiagnosticViewController: UIViewController
 
     private func makeStepCard(spec: StepSpec) -> StepCardViews
     {
-        // Khung Card trắng tinh #FFFFFF bo góc 18pt, viền #dce2ec, bóng xanh nhẹ chuẩn CSSTheme
+        // Pure white #FFFFFF Card with 18pt corner radius, #dce2ec border, and soft blue shadow matching CSSTheme
         let container = UIView()
         container.translatesAutoresizingMaskIntoConstraints = false
         container.backgroundColor = DiagnosticCSSTheme.white
@@ -732,7 +732,7 @@ final class SystemDiagnosticViewController: UIViewController
         container.layer.shadowRadius = 11
         container.layer.shadowOpacity = 0.08
 
-        // Ô vuông Icon 30x30 bên trái (giống inline badge trong SettingsViewController)
+        // Left 30x30 Icon Badge (matching inline badge in SettingsViewController)
         let badgeBox = UIView()
         badgeBox.translatesAutoresizingMaskIntoConstraints = false
         badgeBox.backgroundColor = spec.accentColor.withAlphaComponent(0.14)
@@ -754,7 +754,7 @@ final class SystemDiagnosticViewController: UIViewController
         spinner.hidesWhenStopped = true
         badgeBox.addSubview(spinner)
 
-        // Tiêu đề đen tuyền #000000 đậm nét
+        // Crisp pure black #000000 bold title
         let titleLabel = UILabel()
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         titleLabel.text = spec.title
@@ -762,7 +762,7 @@ final class SystemDiagnosticViewController: UIViewController
         titleLabel.textColor = DiagnosticCSSTheme.pureBlack
         titleLabel.numberOfLines = 2
 
-        // Huy hiệu trạng thái (Pill Badge) góc trên bên phải
+        // Status Pill Badge at top-right corner
         let pillView = UIView()
         pillView.translatesAutoresizingMaskIntoConstraints = false
         pillView.backgroundColor = DiagnosticCSSTheme.light
@@ -772,12 +772,12 @@ final class SystemDiagnosticViewController: UIViewController
 
         let pillLabel = UILabel()
         pillLabel.translatesAutoresizingMaskIntoConstraints = false
-        pillLabel.text = "Chờ khám"
+        pillLabel.text = "Pending"
         pillLabel.font = UIFont.systemFont(ofSize: 11, weight: .bold)
         pillLabel.textColor = DiagnosticCSSTheme.blue
         pillView.addSubview(pillLabel)
 
-        // Hộp nội dung kết quả bên dưới (#f5f8ff) giống suiInnerRowBackground
+        // Result box below (#f5f8ff) matching suiInnerRowBackground
         let statusBox = UIView()
         statusBox.translatesAutoresizingMaskIntoConstraints = false
         statusBox.backgroundColor = DiagnosticCSSTheme.light
@@ -794,7 +794,7 @@ final class SystemDiagnosticViewController: UIViewController
 
         let statusLabel = UILabel()
         statusLabel.translatesAutoresizingMaskIntoConstraints = false
-        statusLabel.text = "Chưa kiểm tra"
+        statusLabel.text = "Not checked yet"
         statusLabel.font = UIFont.systemFont(ofSize: 13, weight: .semibold)
         statusLabel.textColor = DiagnosticCSSTheme.pureBlack
         statusLabel.numberOfLines = 0
@@ -869,7 +869,7 @@ final class SystemDiagnosticViewController: UIViewController
         remediationSectionWrapper.isHidden = true
 
         let header = makeSectionHeader(
-            title: "PHÁC ĐỒ KHẮC PHỤC LỖI PHÁT HIỆN",
+            title: "RECOMMENDED FIXES FOR DETECTED ISSUES",
             icon: "cross.vial.fill",
             accentColor: DiagnosticCSSTheme.magenta
         )
@@ -925,14 +925,14 @@ final class SystemDiagnosticViewController: UIViewController
         contentStack.addArrangedSubview(remediationSectionWrapper)
     }
 
-    // MARK: - Cập nhật Trạng thái Giao diện
+    // MARK: - UI State Updates
 
     private func updateNetworkBadge()
     {
         let hasWifi = minimuxer.network.isWifiSatisfied
         if hasWifi {
             networkPillView.isHidden = false
-            networkBadgeLabel.text = "🛜 Mạng hiện tại: Wi-Fi (Kiểm tra trực tiếp không cần tắt 4G)"
+            networkBadgeLabel.text = "🛜 Current Network: Wi-Fi (Direct check without disabling Cellular)"
             networkPillView.backgroundColor = DiagnosticCSSTheme.green.withAlphaComponent(0.28)
         } else {
             networkBadgeLabel.text = nil
@@ -959,7 +959,7 @@ final class SystemDiagnosticViewController: UIViewController
         case .idle:
             card.spinner.stopAnimating()
             card.symbolImageView.isHidden = false
-            card.pillLabel.text = "Chờ khám"
+            card.pillLabel.text = "Pending"
             card.pillLabel.textColor = card.accentColor
             card.pillView.backgroundColor = card.accentColor.withAlphaComponent(0.12)
             card.pillView.layer.borderColor = card.accentColor.withAlphaComponent(0.25).cgColor
@@ -968,13 +968,13 @@ final class SystemDiagnosticViewController: UIViewController
             card.statusBox.layer.borderColor = DiagnosticCSSTheme.innerBorder.cgColor
             card.statusIconView.image = UIImage(systemName: "clock.badge.questionmark", withConfiguration: stCfg)
             card.statusIconView.tintColor = card.accentColor
-            card.statusLabel.text = "Bấm nút Khám bệnh phía trên để bắt đầu kiểm tra..."
+            card.statusLabel.text = "Tap the Run Diagnostics button above to start checking..."
             card.statusLabel.textColor = DiagnosticCSSTheme.pureBlack
 
         case .running(let msg):
             card.symbolImageView.isHidden = true
             card.spinner.startAnimating()
-            card.pillLabel.text = "Đang khám..."
+            card.pillLabel.text = "Checking..."
             card.pillLabel.textColor = DiagnosticCSSTheme.blue
             card.pillView.backgroundColor = DiagnosticCSSTheme.blue.withAlphaComponent(0.14)
             card.pillView.layer.borderColor = DiagnosticCSSTheme.blue.withAlphaComponent(0.35).cgColor
@@ -989,7 +989,7 @@ final class SystemDiagnosticViewController: UIViewController
         case .success(let msg):
             card.spinner.stopAnimating()
             card.symbolImageView.isHidden = false
-            card.pillLabel.text = "Tốt • Ổn định"
+            card.pillLabel.text = "Good • Stable"
             card.pillLabel.textColor = DiagnosticCSSTheme.green
             card.pillView.backgroundColor = DiagnosticCSSTheme.green.withAlphaComponent(0.15)
             card.pillView.layer.borderColor = DiagnosticCSSTheme.green.withAlphaComponent(0.35).cgColor
@@ -1004,7 +1004,7 @@ final class SystemDiagnosticViewController: UIViewController
         case .warning(let msg):
             card.spinner.stopAnimating()
             card.symbolImageView.isHidden = false
-            card.pillLabel.text = "Cần chú ý"
+            card.pillLabel.text = "Attention Needed"
             card.pillLabel.textColor = DiagnosticCSSTheme.orange
             card.pillView.backgroundColor = DiagnosticCSSTheme.orange.withAlphaComponent(0.16)
             card.pillView.layer.borderColor = DiagnosticCSSTheme.orange.withAlphaComponent(0.38).cgColor
@@ -1019,7 +1019,7 @@ final class SystemDiagnosticViewController: UIViewController
         case .failure(let msg):
             card.spinner.stopAnimating()
             card.symbolImageView.isHidden = false
-            card.pillLabel.text = "Phát hiện lỗi"
+            card.pillLabel.text = "Issue Detected"
             card.pillLabel.textColor = DiagnosticCSSTheme.red
             card.pillView.backgroundColor = DiagnosticCSSTheme.red.withAlphaComponent(0.15)
             card.pillView.layer.borderColor = DiagnosticCSSTheme.red.withAlphaComponent(0.38).cgColor
@@ -1065,7 +1065,7 @@ final class SystemDiagnosticViewController: UIViewController
         remediationSectionWrapper.isHidden = false
     }
 
-    // MARK: - Hiệu ứng Nút bấm & Xử lý sự kiện Khám bệnh
+    // MARK: - Button Animations & Diagnostic Event Handling
 
     @objc private func handleStartButtonTouchDown()
     {
@@ -1088,7 +1088,7 @@ final class SystemDiagnosticViewController: UIViewController
         isRunningDiagnostic = true
         startButton.isEnabled = false
         startButton.alpha = 0.75
-        startButton.setTitle("  ⏳ BÁC SĨ ĐANG KHÁM HỆ THỐNG...  ", for: .normal)
+        startButton.setTitle("  ⏳ RUNNING SYSTEM DIAGNOSTICS...  ", for: .normal)
 
         resetAllStepsToIdle()
         updateNetworkBadge()
@@ -1098,13 +1098,13 @@ final class SystemDiagnosticViewController: UIViewController
             self.isRunningDiagnostic = false
             self.startButton.isEnabled = true
             self.startButton.alpha = 1.0
-            self.startButton.setTitle("  🩺 NHẤP VÀO ĐÂY ĐỂ KHÁM BỆNH  ", for: .normal)
+            self.startButton.setTitle("  🩺 TAP HERE TO RUN DIAGNOSTICS  ", for: .normal)
             self.updateNetworkBadge()
         }
     }
 
     // ========================================================================
-    // MARK: - QUY TRÌNH 6 BƯỚC “KHÁM BỆNH THỰC CHIẾN”
+    // MARK: - 6-STEP LIVE SYSTEM DIAGNOSTIC WORKFLOW
     // ========================================================================
 
     private func runFullDiagnosticFlow() async
@@ -1112,7 +1112,7 @@ final class SystemDiagnosticViewController: UIViewController
         var remediationTips: [String] = []
         var didToggleOffCellularInStep2 = false
 
-        // Đảm bảo luôn khôi phục 4G nếu quá trình bị dừng giữa chừng
+        // Ensure Cellular Data is always restored if the process terminates early
         defer {
             if didToggleOffCellularInStep2 {
                 Task {
@@ -1122,76 +1122,76 @@ final class SystemDiagnosticViewController: UIViewController
         }
 
         // ––––––––––––––––––––––––––––––––––
-        // 🛑 BƯỚC 1: KIỂM TRA LOCALDEVVPN TRƯỚC TIÊN (BẮT BUỘC)
+        // 🛑 STEP 1: CHECK LOCALDEVVPN FIRST (MANDATORY)
         // ––––––––––––––––––––––––––––––––––
-        updateStep(0, state: .running("Đang quét giao diện mạng tun/utun của LocalDevVPN..."))
+        updateStep(0, state: .running("Scanning tun/utun network interfaces for LocalDevVPN..."))
         try? await Task.sleep(nanoseconds: 250_000_000)
 
         let vpnActive = await checkLocalDevVPNActive()
         guard vpnActive else {
-            updateStep(0, state: .failure("❌ Chưa bật LocalDevVPN! Đã dừng kiểm tra."))
-            remediationTips.append("Chưa bật LocalDevVPN: Bạn hãy mở ứng dụng LocalDevVPN (hoặc StosVPN) lên và gạt nút Bật kết nối VPN, sau đó quay lại đây bấm Khám bệnh lại nhé!")
+            updateStep(0, state: .failure("❌ LocalDevVPN is not enabled! Diagnostic stopped."))
+            remediationTips.append("LocalDevVPN Not Enabled: Please open the LocalDevVPN (or StosVPN) app and toggle the VPN connection ON, then return here and run diagnostics again!")
             showRemediation(remediationTips)
             return
         }
 
         let isWifi = minimuxer.network.isWifiSatisfied
-        updateStep(0, state: .success(isWifi ? "✅ Đã bật LocalDevVPN (Đang dùng Wi-Fi)" : "✅ Đã bật LocalDevVPN (Đang dùng 4G)"))
+        updateStep(0, state: .success(isWifi ? "✅ LocalDevVPN Active (Using Wi-Fi)" : "✅ LocalDevVPN Active (Using Cellular)"))
 
         // ––––––––––––––––––––––––––––––––––
-        // 📱 BƯỚC 2: KIỂM TRA FILE PAIRING & ĐƯỜNG TRUYỀN NGẦM iOS (127.0.0.1)
+        // 📱 STEP 2: CHECK PAIRING FILE & iOS BACKGROUND TUNNEL (127.0.0.1)
         // ––––––––––––––––––––––––––––––––––
-        updateStep(1, state: .running("Tầng 1: Đang kiểm tra cấu trúc File Pairing..."))
+        updateStep(1, state: .running("Layer 1: Verifying Pairing File structure..."))
         try? await Task.sleep(nanoseconds: 200_000_000)
 
-        // Tầng 1: Kiểm tra File Pairing tồn tại và đúng chuẩn XML/Plist
+        // Layer 1: Verify Pairing File exists and has valid XML/Plist structure
         guard let pairingString = PairingFileManager.shared.fetchPairingFile(),
               let pairingData = pairingString.data(using: .utf8),
               let plist = try? PropertyListSerialization.propertyList(from: pairingData, options: [], format: nil) as? [String: Any],
               !plist.isEmpty else
         {
-            updateStep(1, state: .failure("❌ Thiếu File Pairing hoặc cấu trúc file bị hỏng (Cần cắm máy tính tạo lại)!"))
-            remediationTips.append("Thiếu File Pairing: Hãy cắm iPhone/iPad vào máy tính, dùng idevicepair (hoặc jitterbugpair) để tạo lại file ghép nối rồi nạp lại vào ứng dụng.")
+            updateStep(1, state: .failure("❌ Missing or corrupted Pairing File (Reconnect to a computer to regenerate)!"))
+            remediationTips.append("Missing Pairing File: Connect your iPhone/iPad to a computer, use idevicepair (or jitterbugpair) to generate a new pairing file, and import it into the app.")
             showRemediation(remediationTips)
             return
         }
 
-        // Tầng 2: Nếu KHÔNG CÓ WI-FI -> Phải tự động gọi Phím tắt TẮT 4G để giải phóng 127.0.0.1
+        // Layer 2: If NO WI-FI -> Automatically trigger Shortcut to turn OFF Cellular Data to free up 127.0.0.1
         if !minimuxer.network.isWifiSatisfied
         {
-            updateStep(1, state: .running("Không có Wi-Fi: Đang gọi Phím tắt TẮT 4G để kiểm tra đường truyền 127.0.0.1..."))
+            updateStep(1, state: .running("No Wi-Fi detected: Triggering Shortcut to turn OFF Cellular Data to test 127.0.0.1 tunnel..."))
             didToggleOffCellularInStep2 = await CellularRefreshManager.shared.turnOffDataIfNeeded()
         }
 
-        updateStep(1, state: .running("Tầng 2: Đang ping đường truyền ngầm lockdownd (Minimuxer)..."))
+        updateStep(1, state: .running("Layer 2: Pinging background lockdownd tunnel (Minimuxer)..."))
 
         let lockdownOK = await testMinimuxerLiveLockdownConnection()
         if lockdownOK
         {
-            updateStep(1, state: .success("✅ Ghép nối & Đường truyền ngầm: Hoạt động hoàn hảo!"))
+            updateStep(1, state: .success("✅ Pairing & Background Tunnel: Working flawlessly!"))
         }
         else
         {
-            let errMsg = "❌ Lỗi File Pairing hoặc Thiết bị đã ghép nối trên iPhone có vấn đề hoặc Kẹt đường truyền ngầm của iOS!"
+            let errMsg = "❌ Pairing File error, Trusted Computers issue on iPhone, or stuck iOS background tunnel!"
             updateStep(1, state: .failure(errMsg))
-            remediationTips.append("Kẹt đường truyền ngầm / Lỗi ghép nối: Hãy Khởi động lại (Restart) iPhone/iPad rồi thử lại. Nếu vẫn báo lỗi này, hãy cắm máy tính để thiết lập lại Thiết bị đã ghép nối (Trust) và tạo lại Pairing File mới!")
+            remediationTips.append("Stuck Background Tunnel / Pairing Error: Restart your iPhone/iPad and try again. If the error persists, connect to a computer to re-establish Trust and generate a fresh Pairing File!")
         }
 
-        // 🔄 Tự động BẬT LẠI 4G ngay sau khi kiểm tra xong Bước 2 (nếu trước đó đã tắt 4G)
-        // để Bước 3 có mạng Internet kiểm tra Máy chủ Anisette và tránh hao pin!
+        // 🔄 Automatically turn Cellular Data BACK ON right after Step 2 completes (if turned off earlier)
+        // so Step 3 has internet connectivity to test the Anisette Server and avoid battery drain!
         if didToggleOffCellularInStep2
         {
-            updateStep(2, state: .running("Đang gọi Phím tắt BẬT LẠI 4G để kiểm tra Máy chủ Anisette..."))
+            updateStep(2, state: .running("Triggering Shortcut to turn Cellular Data back ON to test Anisette Server..."))
             _ = await CellularRefreshManager.shared.turnOnDataIfNeeded(addOnDelay: 1.5)
             didToggleOffCellularInStep2 = false
-            // Chờ sóng 4G lên mạng ổn định
+            // Wait for Cellular Data connection to stabilize
             try? await Task.sleep(nanoseconds: 1_500_000_000)
         }
 
         // ––––––––––––––––––––––––––––––––––
-        // 🌐 BƯỚC 3: KIỂM TRA MÁY CHỦ ANISETTE (TEST DỮ LIỆU REFRESH THỰC TẾ)
+        // 🌐 STEP 3: CHECK ANISETTE SERVER (TEST ACTUAL REFRESH PAYLOAD)
         // ––––––––––––––––––––––––––––––––––
-        updateStep(2, state: .running("Đang kiểm tra gói dữ liệu bảo mật từ Máy chủ Anisette..."))
+        updateStep(2, state: .running("Checking security headers from Anisette Server..."))
         let anisetteResult = await checkAnisetteServerHealth()
         switch anisetteResult
         {
@@ -1199,18 +1199,18 @@ final class SystemDiagnosticViewController: UIViewController
             updateStep(2, state: .success(info))
         case .warning(let warn):
             updateStep(2, state: .warning(warn))
-            remediationTips.append("Cảnh báo Anisette: \(warn)")
+            remediationTips.append("Anisette Warning: \(warn)")
         case .failure(let err):
             updateStep(2, state: .failure(err))
-            remediationTips.append("Lỗi Máy chủ Anisette: Máy chủ hiện tại không trả về đủ mã bảo mật (X-Apple-I-MD / machineID) để Làm mới App. Vui lòng vào tab Cài đặt -> Máy chủ Anisette để đổi sang máy chủ khác!")
+            remediationTips.append("Anisette Server Error: The current server did not return complete security headers (X-Apple-I-MD / machineID) required to Refresh Apps. Please go to Settings -> Anisette Server to switch to another server!")
         default:
             break
         }
 
         // ––––––––––––––––––––––––––––––––––
-        // 🔐 BƯỚC 4: KIỂM TRA CHỨNG CHỈ GỐC (CERTIFICATE)
+        // 🔐 STEP 4: CHECK ROOT CERTIFICATE
         // ––––––––––––––––––––––––––––––––––
-        updateStep(3, state: .running("Đang kiểm tra Chứng chỉ phát triển và Tài khoản Apple ID..."))
+        updateStep(3, state: .running("Checking Development Certificate and Apple ID Account..."))
         try? await Task.sleep(nanoseconds: 150_000_000)
 
         let certCheck = checkActiveRootCertificate()
@@ -1219,62 +1219,64 @@ final class SystemDiagnosticViewController: UIViewController
             updateStep(3, state: .success(certCheck.message))
 
             // ––––––––––––––––––––––––––––––––––
-            // 📦 BƯỚC 5: KIỂM TRA ĐỒNG BỘ CHỨNG CHỈ CỦA TỪNG APP ĐANG CÀI
+            // 📦 STEP 5: CHECK CERTIFICATE SYNC FOR EACH INSTALLED APP
             // ––––––––––––––––––––––––––––––––––
-            updateStep(4, state: .running("Đang quét và đối chiếu chứng chỉ của toàn bộ ứng dụng đã cài..."))
+            updateStep(4, state: .running("Scanning and verifying certificates for all installed apps..."))
             try? await Task.sleep(nanoseconds: 150_000_000)
 
             let appSync = checkInstalledAppsCertificateSync(activeRootSerial: rootSerial)
-            stepCards[4].titleLabel.text = "5. App đang cài (\(appSync.totalCount) ứng dụng)"
+            let appWord = appSync.totalCount == 1 ? "app" : "apps"
+            stepCards[4].titleLabel.text = "5. Installed Apps (\(appSync.totalCount) \(appWord))"
 
             if appSync.mismatchedAppNames.isEmpty
             {
-                updateStep(4, state: .success("✅ Đồng bộ ứng dụng: Tất cả \(appSync.totalCount) app đều dùng đúng chứng chỉ hiện tại."))
+                let verbPhrase = appSync.totalCount == 1 ? "app uses" : "apps use"
+                updateStep(4, state: .success("✅ App Sync: All \(appSync.totalCount) \(verbPhrase) the current certificate."))
             }
             else
             {
                 let listText = appSync.mismatchedAppNames.joined(separator: ", ")
-                updateStep(4, state: .warning("⚠️ Phát hiện lệch chứng chỉ ở ứng dụng: [\(listText)]"))
-                remediationTips.append("Ứng dụng [\(listText)] đang dùng chứng chỉ cũ (khác với chứng chỉ gốc hiện tại): Bạn hãy quay lại màn hình Ứng dụng, nhấn giữ lâu vào ứng dụng [\(listText)] và chọn Ký lại / Làm mới để nạp lại chứng chỉ mới nhé!")
+                updateStep(4, state: .warning("⚠️ Certificate mismatch detected in: [\(listText)]"))
+                remediationTips.append("Apps [\(listText)] are signed with an older certificate (different from the current root certificate): Return to the My Apps tab, long-press [\(listText)], and select Re-sign / Refresh to apply the new certificate!")
             }
         }
         else
         {
             updateStep(3, state: .failure(certCheck.message))
-            remediationTips.append("Lỗi Chứng chỉ gốc: Chưa có chứng chỉ hợp lệ hoặc bạn chưa đăng nhập Apple ID. Hãy vào tab Cài đặt -> Tài khoản để đăng nhập lại và làm mới ứng dụng.")
-            updateStep(4, state: .warning("⚠️ Không thể đối chiếu do chưa có Chứng chỉ gốc ở Bước 4."))
+            remediationTips.append("Root Certificate Error: No valid certificate found or you are not signed in to an Apple ID. Please go to Settings -> Account to sign in again and refresh your apps.")
+            updateStep(4, state: .warning("⚠️ Unable to verify because no valid Root Certificate was found in Step 4."))
         }
 
         // ––––––––––––––––––––––––––––––––––
-        // 🧩 BƯỚC 6: KIỂM TRA CHUẨN GỘP ID MỞ RỘNG (1 ID CHÍNH - TỐI ƯU LÀM MỚI)
+        // 🧩 STEP 6: CHECK UNIFIED MAIN ID STANDARD (SINGLE MAIN ID - REFRESH OPTIMIZATION)
         // ––––––––––––––––––––––––––––––––––
-        updateStep(5, state: .running("Đang kiểm tra cấu trúc ID và Phần mở rộng (App Extensions) của các ứng dụng..."))
+        updateStep(5, state: .running("Checking App ID structure and App Extensions of installed apps..."))
         try? await Task.sleep(nanoseconds: 150_000_000)
 
         let idProfileCheck = checkInstalledAppsMainProfileStandard()
         if idProfileCheck.legacyMultiIDAppNames.isEmpty
         {
             if idProfileCheck.checkedCount == 0 {
-                updateStep(5, state: .success("✅ Hệ thống đang dùng chuẩn gộp 1 ID chính mới nhất (Tối ưu làm mới & Tiết kiệm App ID)."))
+                updateStep(5, state: .success("✅ System is using the latest unified single Main ID standard (Optimized refresh & App ID conservation)."))
             } else {
-                updateStep(5, state: .success("✅ Chuẩn ID mới: Tất cả ứng dụng đều dùng 1 ID chính duy nhất (Giữ mở rộng ăn theo, làm mới siêu ổn định)."))
+                updateStep(5, state: .success("✅ Latest ID Standard: All apps use a single Main ID (Extensions piggyback seamlessly for ultra-stable refreshes)."))
             }
         }
         else
         {
             let legacyListText = idProfileCheck.legacyMultiIDAppNames.joined(separator: ", ")
-            updateStep(5, state: .warning("⚠️ Phát hiện ứng dụng cài theo cấu trúc tách nhiều ID cũ: [\(legacyListText)]"))
-            remediationTips.append("Chuẩn hóa cấu trúc ID cho ứng dụng [\(legacyListText)]: Các ứng dụng này có chứa phần mở rộng nhưng được cài từ bản cũ (đăng ký tách nhiều ID riêng), dễ gây lỗi hoặc kẹt hạn mức 10 ID khi Làm mới trên phiên bản mới. Bạn hãy quay lại màn hình Ứng dụng, nhấn giữ lâu vào ứng dụng [\(legacyListText)] và chọn Ký lại (hoặc tải file .ipa cài đè lên) để chuyển sang chuẩn 1 ID chính mới nhất mà không mất dữ liệu nhé!")
+            updateStep(5, state: .warning("⚠️ Legacy multi-ID structure detected in: [\(legacyListText)]"))
+            remediationTips.append("Standardize App ID structure for [\(legacyListText)]: These apps contain app extensions and were installed using an older version (registering separate App IDs), which can easily hit the 10-App-ID limit or cause errors during Refresh. Return to My Apps, long-press [\(legacyListText)], and select Re-sign (or reinstall the .ipa over it) to migrate to the latest single Main ID standard without losing data!")
         }
 
         showRemediation(remediationTips)
     }
 
     // ========================================================================
-    // MARK: - CÁC HÀM KIỂM TRA KỸ THUẬT CHI TIẾT
+    // MARK: - DETAILED TECHNICAL DIAGNOSTIC HELPERS
     // ========================================================================
 
-    /// Bước 1: Quét giao diện mạng tun/utun xem LocalDevVPN đã bật và cấp IP chưa
+    /// Step 1: Scan tun/utun network interfaces to check whether LocalDevVPN is active and assigned an IP
     private func checkLocalDevVPNActive() async -> Bool
     {
         #if targetEnvironment(simulator)
@@ -1348,7 +1350,7 @@ final class SystemDiagnosticViewController: UIViewController
         return false
     }
 
-    /// Bước 2: Mở phiên kết nối thực tế tới lockdownd thông qua Minimuxer (Timeout 6.5s tránh treo)
+    /// Step 2: Open a live connection session to lockdownd via Minimuxer (6.5s timeout to prevent hangs)
     private func testMinimuxerLiveLockdownConnection() async -> Bool
     {
         #if targetEnvironment(simulator)
@@ -1362,7 +1364,7 @@ final class SystemDiagnosticViewController: UIViewController
         #endif
     }
 
-    /// Bước 3: Kiểm tra Máy chủ Anisette xem gói JSON trả về có đầy đủ các trường bảo mật để Refresh/Login không
+    /// Step 3: Check whether the Anisette Server returns complete JSON security headers required for Refresh/Sign-In
     private func checkAnisetteServerHealth() async -> CheckState
     {
         let defaults = UserDefaults.standard
@@ -1381,7 +1383,7 @@ final class SystemDiagnosticViewController: UIViewController
         }()
 
         guard let url = URL(string: candidateURLString) else {
-            return .failure("❌ Địa chỉ Máy chủ Anisette không hợp lệ: \(candidateURLString)")
+            return .failure("❌ Invalid Anisette Server URL: \(candidateURLString)")
         }
 
         var request = URLRequest(url: url)
@@ -1398,11 +1400,11 @@ final class SystemDiagnosticViewController: UIViewController
             guard let httpResponse = response as? HTTPURLResponse,
                   (200...299).contains(httpResponse.statusCode) else {
                 let code = (response as? HTTPURLResponse)?.statusCode ?? -1
-                return .failure("❌ Máy chủ Anisette phản hồi lỗi HTTP \(code) (\(url.host ?? candidateURLString)). Vui lòng đổi máy chủ khác!")
+                return .failure("❌ Anisette Server returned HTTP \(code) (\(url.host ?? candidateURLString)). Please switch to another server!")
             }
 
             guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-                return .failure("❌ Máy chủ Anisette đang lỗi dữ liệu (Không trả về định dạng JSON hợp lệ).")
+                return .failure("❌ Anisette Server data error (Did not return valid JSON).")
             }
 
             let md = (json["X-Apple-I-MD"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -1410,24 +1412,24 @@ final class SystemDiagnosticViewController: UIViewController
             let machineID = (json["machineID"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 
             guard !md.isEmpty && !mdm.isEmpty else {
-                return .failure("❌ Máy chủ Anisette đang lỗi dữ liệu (Dù máy chủ vẫn mở nhưng thiếu mã X-Apple-I-MD / X-Apple-I-MD-M, không thể dùng để Refresh). Vui lòng vào Cài đặt -> Máy chủ Anisette đổi máy chủ khác!")
+                return .failure("❌ Anisette Server data error (Server is reachable but missing X-Apple-I-MD / X-Apple-I-MD-M headers required for Refresh). Please go to Settings -> Anisette Server and switch to another server!")
             }
 
             let hostName = url.host ?? candidateURLString
-            let modeNote = defaults.useOnDeviceAnisette ? " [Đang bật Anisette Nội bộ + Server \(hostName)]" : " [\(hostName)]"
-            let extraCheck = !machineID.isEmpty ? "Đủ MD/MD-M/machineID" : "Đủ MD/MD-M"
-            return .success("✅ Rất tốt (\(extraCheck) - \(elapsedMs)ms)\(modeNote)")
+            let modeNote = defaults.useOnDeviceAnisette ? " [On-Device Anisette + Server \(hostName)]" : " [\(hostName)]"
+            let extraCheck = !machineID.isEmpty ? "Valid MD/MD-M/machineID" : "Valid MD/MD-M"
+            return .success("✅ Excellent (\(extraCheck) - \(elapsedMs)ms)\(modeNote)")
         }
         catch
         {
             if defaults.useOnDeviceAnisette {
-                return .warning("⚠️ Không kết nối được máy chủ phụ (\(url.host ?? "Anisette")), nhưng máy đang bật chế độ Anisette Nội bộ (On-Device).")
+                return .warning("⚠️ Unable to reach backup server (\(url.host ?? "Anisette")), but On-Device Anisette is enabled.")
             }
-            return .failure("❌ Không thể kết nối tới Máy chủ Anisette (\(url.host ?? candidateURLString)). Vui lòng kiểm tra mạng hoặc đổi máy chủ khác!")
+            return .failure("❌ Unable to connect to Anisette Server (\(url.host ?? candidateURLString)). Please check your internet connection or switch to another server!")
         }
     }
 
-    /// Chuẩn hóa chuỗi Serial của chứng chỉ (bỏ khoảng trắng, dấu ‘:’, tiền tố 0x và số 0 ở đầu) để so sánh chính xác
+    /// Normalize certificate Serial string (strip whitespace, ':', '0x' prefix, and leading zeros) for accurate comparison
     private static func normalizeSerial(_ raw: String?) -> String
     {
         guard let raw else { return "" }
@@ -1445,7 +1447,7 @@ final class SystemDiagnosticViewController: UIViewController
         return cleaned
     }
 
-    /// Bước 4: Kiểm tra Chứng chỉ gốc đang lưu trong Keychain / DatabaseManager
+    /// Step 4: Check the active Root Certificate stored in Keychain / DatabaseManager
     private func checkActiveRootCertificate() -> (serialNumber: String?, message: String)
     {
         let context = DatabaseManager.shared.viewContext
@@ -1460,15 +1462,15 @@ final class SystemDiagnosticViewController: UIViewController
 
         guard let serial = activeCertSerial?.trimmingCharacters(in: .whitespacesAndNewlines),
               !serial.isEmpty else {
-            return (nil, "❌ Chứng chỉ lỗi hoặc chưa đăng nhập tài khoản Apple ID!")
+            return (nil, "❌ Invalid certificate or Apple ID not signed in!")
         }
 
         let shortSerial = serial.count > 10 ? "\(serial.prefix(10))..." : serial
-        let accountNote = hasActiveAccount ? "Đã đăng nhập Apple ID" : "Chứng chỉ lưu sẵn"
-        return (serial, "✅ Hợp lệ (\(accountNote) • Serial: \(shortSerial))")
+        let accountNote = hasActiveAccount ? "Apple ID Signed In" : "Saved Certificate"
+        return (serial, "✅ Valid (\(accountNote) • Serial: \(shortSerial))")
     }
 
-    /// Bước 5: Quét toàn bộ InstalledApp trong DatabaseManager và đối chiếu chứng chỉ với Chứng chỉ gốc ở Bước 4
+    /// Step 5: Scan all InstalledApp entries in DatabaseManager and compare their certificates against the Root Certificate from Step 4
     private func checkInstalledAppsCertificateSync(activeRootSerial: String) -> (totalCount: Int, mismatchedAppNames: [String])
     {
         let context = DatabaseManager.shared.viewContext
@@ -1491,20 +1493,20 @@ final class SystemDiagnosticViewController: UIViewController
 
             for app in allApps
             {
-                // 1. Lấy serial đã lưu trong DB
+                // 1. Read serial stored in DB
                 var resolvedSerial = app.certificateSerialNumber?.trimmingCharacters(in: .whitespacesAndNewlines)
 
-                // 2. Nếu DB bị trống (do InstallAppOperation chỉ gán overrideSigningCertificate),
-                // đọc từ nơi SideStore thực sự lưu chứng chỉ đã ký của App:
-                // (a) CertificateManager.shared.getSigningCertificate(for: app) -> đọc file signing_certificate.der
-                // TUYỆT ĐỐI KHÔNG gọi getSigningCertificate(at: app.fileURL) vì app.fileURL là Payload IPA gốc chưa ký!
+                // 2. If DB field is empty (because InstallAppOperation only sets overrideSigningCertificate),
+                // read from where SideStore actually stores the app's signed certificate:
+                // (a) CertificateManager.shared.getSigningCertificate(for: app) -> reads signing_certificate.der
+                // NEVER call getSigningCertificate(at: app.fileURL) because app.fileURL is the original unsigned IPA Payload!
                 if resolvedSerial == nil || resolvedSerial!.isEmpty {
                     if let signedCert = CertificateManager.shared.getSigningCertificate(for: app) {
                         resolvedSerial = signedCert.serialNumber
                     }
                 }
 
-                // (b) Đọc từ Provisioning Profile (Resigned) của App (giống hệt AppInfoView.swift)
+                // (b) Read from the App's Resigned Provisioning Profile (identical to AppInfoView.swift)
                 let resignedProfile = app.customProvisioningProfile
                 if resolvedSerial == nil || resolvedSerial!.isEmpty,
                    let profileCerts = resignedProfile?.certificates,
@@ -1529,8 +1531,8 @@ final class SystemDiagnosticViewController: UIViewController
                         isMatchedWithRoot = true
                     }
                 } else {
-                    // 3. Nếu App không lưu file .der riêng và dùng chung Main Profile (useMainProfile == true)
-                    // hoặc có cùng Team ID và còn hạn sử dụng -> Đồng bộ chuẩn với Chứng chỉ gốc hiện tại
+                    // 3. If the App does not store a separate .der file and shares the Main Profile (useMainProfile == true)
+                    // or belongs to the same Team ID and has not expired -> Sync cleanly with the current Root Certificate
                     let effectiveExpiration = resignedProfile?.expirationDate ?? app.expirationDate
                     let sameTeam = (activeTeamID == nil) || (app.team?.identifier == activeTeamID) || (resignedProfile?.teamIdentifier == activeTeamID)
                     if effectiveExpiration > Date() && (app.useMainProfile || sameTeam) {
@@ -1540,7 +1542,7 @@ final class SystemDiagnosticViewController: UIViewController
                 }
 
                 if isMatchedWithRoot {
-                    // Tự động điền lại certificateSerialNumber vào DB (để AppInfoView hiện luôn dòng Certificate Serial)
+                    // Auto-populate certificateSerialNumber back into DB (so AppInfoView displays the Certificate Serial row)
                     let finalSerial = (resolvedSerial?.isEmpty == false) ? resolvedSerial! : activeRootSerial
                     if app.certificateSerialNumber != finalSerial {
                         app.certificateSerialNumber = finalSerial
@@ -1564,14 +1566,14 @@ final class SystemDiagnosticViewController: UIViewController
         return (total, mismatched)
     }
 
-    /// Bước 6: Kiểm tra xem các ứng dụng đang cài có chứa phần mở rộng (.appex) mà vẫn dùng chuẩn đa ID cũ (useMainProfile == false) hay không
+    /// Step 6: Check whether installed apps containing app extensions (.appex) are still using the legacy multi-ID standard (useMainProfile == false)
     private func checkInstalledAppsMainProfileStandard() -> (checkedCount: Int, legacyMultiIDAppNames: [String])
     {
         let context = DatabaseManager.shared.viewContext
         var checkedCount = 0
         var legacyApps: [String] = []
 
-        // Đảm bảo cấu hình mặc định của hệ thống luôn hướng về chuẩn gộp 1 ID chính (.useMainProfile)
+        // Ensure default system configuration always favors the unified single Main ID standard (.useMainProfile)
         if UserDefaults.standard.customizeAppExtensions == .keepAll {
             UserDefaults.standard.customizeAppExtensions = .useMainProfile
         }
@@ -1582,7 +1584,7 @@ final class SystemDiagnosticViewController: UIViewController
 
             for app in allApps
             {
-                // Bỏ qua bản thân SideStore / LiveContainer+SideStore vì hệ thống quản lý theo cơ chế riêng
+                // Skip SideStore / LiveContainer+SideStore itself as the system manages it via a dedicated mechanism
                 if app.bundleIdentifier == StoreApp.altstoreAppID || app.bundleIdentifier.isAltStoreAppID
                 {
                     continue
@@ -1590,7 +1592,7 @@ final class SystemDiagnosticViewController: UIViewController
 
                 checkedCount += 1
 
-                // Kiểm tra thực tế xem bản lưu của ứng dụng (app.fileURL) có còn chứa phần mở rộng (.appex) nào không
+                // Check whether the cached app bundle (app.fileURL) actually contains any app extensions (.appex)
                 let hasExtensionsInBundle: Bool = {
                     if let cachedBundle = ALTApplication(fileURL: app.fileURL) {
                         if cachedBundle.isAltStoreApp {
@@ -1606,15 +1608,15 @@ final class SystemDiagnosticViewController: UIViewController
                 }()
 
                 if !hasExtensionsInBundle {
-                    // Ứng dụng không có phần mở rộng (hoặc đã chọn Remove Extensions lúc cài):
-                    // Thực tế chỉ dùng đúng 1 ID chính -> An toàn 100%, tự động đồng bộ cờ useMainProfile = true
+                    // App has no extensions (or Remove Extensions was selected during installation):
+                    // Uses only 1 Main ID in practice -> 100% safe, auto-sync useMainProfile = true
                     if !app.useMainProfile {
                         app.useMainProfile = true
                         didSyncSafeApps = true
                     }
                 } else {
-                    // Ứng dụng CÓ chứa phần mở rộng (.appex):
-                    // Nếu cờ useMainProfile == false -> Chắc chắn được cài từ bản cũ theo kiểu đăng ký tách lẻ nhiều ID mở rộng!
+                    // App DOES contain app extensions (.appex):
+                    // If useMainProfile == false -> Definitely installed from an older version registering separate extension IDs!
                     if !app.useMainProfile {
                         legacyApps.append(app.name)
                     }
