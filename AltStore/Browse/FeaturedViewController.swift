@@ -11,25 +11,25 @@
 import CoreData
 @preconcurrency import Nuke
 
-// MARK: - 🎨 BỘ GIAO DIỆN CHUẨN CSS THEME (ĐỒNG BỘ 100% VỚI NEWS, SETTINGS & MY APPS)
+// MARK: - 🎨 STANDARD CSS THEME PALETTE (100% SYNCED WITH NEWS, SETTINGS & MY APPS)
 private struct FeaturedCSSTheme {
-    static let primary = UIColor(red: 44/255, green: 62/255, blue: 80/255, alpha: 1.0)      // #2c3e50
-    static let secondary = UIColor(red: 52/255, green: 73/255, blue: 94/255, alpha: 1.0)    // #34495e
-    static let white = UIColor.white                                                        // #ffffff
-    static let pureBlack = UIColor.black                                                    // #000000
-    static let darkGray = UIColor(red: 55/255, green: 65/255, blue: 81/255, alpha: 1.0)     // #374151
-    static let light = UIColor(red: 245/255, green: 248/255, blue: 255/255, alpha: 1.0)     // #f5f8ff
-    static let border = UIColor(red: 220/255, green: 226/255, blue: 236/255, alpha: 1.0)    // #dce2ec
-    static let cardBorder = UIColor(red: 230/255, green: 235/255, blue: 242/255, alpha: 1.0)// #e6ebf2
+    static let primary = UIColor(red: 44/255, green: 62/255, blue: 80/255, alpha: 1.0)       // #2c3e50
+    static let secondary = UIColor(red: 52/255, green: 73/255, blue: 94/255, alpha: 1.0)     // #34495e
+    static let white = UIColor.white                                                         // #ffffff
+    static let pureBlack = UIColor.black                                                     // #000000
+    static let darkGray = UIColor(red: 55/255, green: 65/255, blue: 81/255, alpha: 1.0)      // #374151
+    static let light = UIColor(red: 245/255, green: 248/255, blue: 255/255, alpha: 1.0)      // #f5f8ff
+    static let border = UIColor(red: 220/255, green: 226/255, blue: 236/255, alpha: 1.0)     // #dce2ec
+    static let cardBorder = UIColor(red: 230/255, green: 235/255, blue: 242/255, alpha: 1.0) // #e6ebf2
     static let innerBorder = UIColor(red: 222/255, green: 229/255, blue: 240/255, alpha: 1.0)// #dee5f0
-    static let blue = UIColor(red: 0/255, green: 123/255, blue: 255/255, alpha: 1.0)        // #007bff
-    static let purple = UIColor(red: 111/255, green: 66/255, blue: 193/255, alpha: 1.0)     // #6f42c1
-    static let green = UIColor(red: 40/255, green: 167/255, blue: 69/255, alpha: 1.0)       // #28a745
-    static let red = UIColor(red: 220/255, green: 53/255, blue: 69/255, alpha: 1.0)         // #dc3545
-    static let infoBg = UIColor(red: 238/255, green: 245/255, blue: 255/255, alpha: 1.0)    // #eef5ff
+    static let blue = UIColor(red: 0/255, green: 123/255, blue: 255/255, alpha: 1.0)         // #007bff
+    static let purple = UIColor(red: 111/255, green: 66/255, blue: 193/255, alpha: 1.0)      // #6f42c1
+    static let green = UIColor(red: 40/255, green: 167/255, blue: 69/255, alpha: 1.0)        // #28a745
+    static let red = UIColor(red: 220/255, green: 53/255, blue: 69/255, alpha: 1.0)          // #dc3545
+    static let infoBg = UIColor(red: 238/255, green: 245/255, blue: 255/255, alpha: 1.0)     // #eef5ff
     static let purplePillBg = UIColor(red: 243/255, green: 232/255, blue: 255/255, alpha: 1.0)
 
-    /// Màu Gradient Hồng cho Icon tiêu đề (Giống hệt 100% với NewsViewController & SourcesViewController)
+    /// Pink Gradient colors for Title Icon Badge (100% identical to NewsViewController & SourcesViewController)
     static let pinkGradientStart = UIColor(red: 255/255, green: 90/255, blue: 165/255, alpha: 1.0).cgColor // #ff5aa5
     static let pinkGradientEnd = UIColor(red: 236/255, green: 38/255, blue: 143/255, alpha: 1.0).cgColor   // #ec268f
 
@@ -40,7 +40,7 @@ private struct FeaturedCSSTheme {
     static let heroEnd = UIColor(red: 111/255, green: 66/255, blue: 193/255, alpha: 0.90).cgColor
 }
 
-// MARK: - 🌸 HUY HIỆU ICON TIÊU ĐỀ TRÒN GRADIENT HỒNG (GIỐNG HỆT NEWSVIEWCONTROLLER)
+// MARK: - 🌸 CIRCULAR PINK GRADIENT TITLE ICON BADGE (IDENTICAL TO NEWSVIEWCONTROLLER)
 private final class FeaturedPinkGradientIconBadgeView: UIView {
     private let gradientLayer = CAGradientLayer()
     private let iconImageView = UIImageView()
@@ -62,20 +62,20 @@ private final class FeaturedPinkGradientIconBadgeView: UIView {
         translatesAutoresizingMaskIntoConstraints = false
         backgroundColor = .clear
 
-        // Lớp nền Circle Gradient Hồng (#ff5aa5 -> #ec268f) từ góc trên trái xuống góc dưới phải
+        // Circular Pink Gradient background layer (#ff5aa5 -> #ec268f) from top-left to bottom-right
         gradientLayer.colors = [FeaturedCSSTheme.pinkGradientStart, FeaturedCSSTheme.pinkGradientEnd]
         gradientLayer.startPoint = CGPoint(x: 0.0, y: 0.0)
         gradientLayer.endPoint = CGPoint(x: 1.0, y: 1.0)
         gradientLayer.cornerRadius = badgeSize / 2.0
         layer.insertSublayer(gradientLayer, at: 0)
 
-        // Viền trắng mờ 0.65, độ dày 1.2pt giống hệt NewsViewController
+        // Translucent white border (0.65 alpha, 1.2pt width) identical to NewsViewController
         layer.cornerRadius = badgeSize / 2.0
         layer.borderWidth = 1.2
         layer.borderColor = UIColor.white.withAlphaComponent(0.65).cgColor
         layer.masksToBounds = true
 
-        // Icon SF Symbol màu trắng độ đậm .bold ở chính giữa
+        // Centered bold white SF Symbol icon
         iconImageView.translatesAutoresizingMaskIntoConstraints = false
         let config = UIImage.SymbolConfiguration(pointSize: symbolSize, weight: .bold)
         iconImageView.image = UIImage(systemName: symbolName, withConfiguration: config)
@@ -102,7 +102,7 @@ private final class FeaturedPinkGradientIconBadgeView: UIView {
     }
 }
 
-// MARK: - 🌈 LỚP NỀN GRADIENT CỐ ĐỊNH CHUẨN CSS
+// MARK: - 🌈 PERSISTENT CSS GRADIENT BACKGROUND VIEW
 private final class FeaturedGradientBackgroundView: UIView {
     override class var layerClass: AnyClass { CAGradientLayer.self }
 
@@ -124,7 +124,7 @@ private final class FeaturedGradientBackgroundView: UIView {
     }
 }
 
-// MARK: - 📦 CẤU TRÚC DỮ LIỆU NGUỒN & ỨNG DỤNG ĐA NĂNG (CODABLE LƯU SẴN Ổ CỨNG & SENDABLE)
+// MARK: - 📦 UNIVERSAL SOURCE & APP DATA MODELS (DISK-CACHED CODABLE & SENDABLE)
 private struct FeaturedRepoSource: Codable, Equatable, Sendable {
     let urlString: String
     var displayName: String
@@ -197,7 +197,7 @@ private struct FeaturedDownloadedIPAEntry: Codable, Equatable, Sendable {
     }
 }
 
-// MARK: - 🧠 BỘ GIẢI MÃ ĐA NĂNG (UNIVERSAL JSON PARSER CHO MỌI CHUẨN REPO JSON)
+// MARK: - 🧠 UNIVERSAL JSON REPO PARSER (COMPATIBLE WITH ALL REPO JSON FORMATS)
 private enum FeaturedUniversalRepoParser {
     static func parse(data: Data, fallbackSource: FeaturedRepoSource) -> (repoName: String, repoIcon: String?, apps: [FeaturedAppItem]) {
         guard !Task.isCancelled else {
@@ -350,7 +350,7 @@ private enum FeaturedUniversalRepoParser {
     }
 }
 
-// MARK: - 📥 TRÌNH QUẢN LÝ TẢI IPA (% REALTIME) & KHO LƯU TRỮ FILE ĐÃ TẢI
+// MARK: - 📥 REAL-TIME IPA DOWNLOAD MANAGER & LOCAL STORAGE REPOSITORY
 @MainActor
 private final class FeaturedIPADownloadCenter: NSObject, URLSessionDownloadDelegate {
     static let shared = FeaturedIPADownloadCenter()
@@ -423,7 +423,7 @@ private final class FeaturedIPADownloadCenter: NSObject, URLSessionDownloadDeleg
                             appName: fallbackName,
                             bundleIdentifier: "unknown.bundle.id",
                             version: "1.0",
-                            sourceName: "File IPA Đã Tải",
+                            sourceName: "Downloaded IPA File",
                             downloadURLString: fileName,
                             fileSize: size,
                             downloadedDate: date,
@@ -614,7 +614,7 @@ private final class FeaturedIPADownloadCenter: NSObject, URLSessionDownloadDeleg
     }
 }
 
-// MARK: - 🗂️ TRÌNH QUẢN LÝ NGUỒN (LƯU SẴN TRÊN Ổ CỨNG - MỞ LÀ HIỆN NGAY + ĐỒNG BỘ TRONG NỀN)
+// MARK: - 🗂️ REPOSITORY SOURCE MANAGER (DISK-CACHED FOR INSTANT LAUNCH + BACKGROUND SYNC)
 @MainActor
 private final class FeaturedSmartRepoStoreManager {
     static let shared = FeaturedSmartRepoStoreManager()
@@ -635,7 +635,7 @@ private final class FeaturedSmartRepoStoreManager {
     static let defaultLightSources: [FeaturedRepoSource] = [
         FeaturedRepoSource(
             urlString: "https://raw.githubusercontent.com/dvntm0/AltStore/main/repo.json",
-            displayName: "Kho App & Game (dvntm0)",
+            displayName: "App & Game Hub (dvntm0)",
             subtitle: "https://raw.githubusercontent.com/dvntm0/AltStore/main/repo.json",
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -643,7 +643,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://community-apps.sidestore.io/sidecommunity.json",
-            displayName: "Kho Giả Lập & Công Cụ (SideStore)",
+            displayName: "Emulators & Tools (SideStore)",
             subtitle: "https://community-apps.sidestore.io/sidecommunity.json",
             iconURLString: "https://sidestore.io/assets/icon.png",
             isEnabledInAllTab: true,
@@ -651,7 +651,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://wuxu1.github.io/wuxu-complete-plus.json",
-            displayName: "Kho App Tổng Hợp (WuXu++)",
+            displayName: "All-in-One App Hub (WuXu++)",
             subtitle: "https://wuxu1.github.io/wuxu-complete-plus.json",
             iconURLString: "https://i.imgur.com/stTk5jP.jpeg",
             isEnabledInAllTab: true,
@@ -659,7 +659,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://repo.apptesters.org",
-            displayName: "Kho IPA AppTesters",
+            displayName: "AppTesters IPA Repo",
             subtitle: "https://repo.apptesters.org",
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -667,7 +667,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://ipa.cypwn.xyz/cypwn.json",
-            displayName: "Kho App & Game Lớn (CyPwn IPA)",
+            displayName: "CyPwn IPA Library",
             subtitle: "https://ipa.cypwn.xyz/cypwn.json",
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -675,7 +675,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/apps_esign.json",
-            displayName: "Kho TrollStore IPAs (SwaggyP36000)",
+            displayName: "TrollStore IPAs (SwaggyP36000)",
             subtitle: "https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/apps_esign.json",
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -683,7 +683,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://raw.githubusercontent.com/khcrysalis/Feather/main/app-repo.json",
-            displayName: "Kho Ứng Dụng Feather Repo",
+            displayName: "Feather App Repo",
             subtitle: "https://raw.githubusercontent.com/khcrysalis/Feather/main/app-repo.json",
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -691,7 +691,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://raw.githubusercontent.com/Neoncat-OG/TrollStore-IPAs/main/apps_esign.json",
-            displayName: "Kho TrollStore IPAs (Neoncat-OG)",
+            displayName: "TrollStore IPAs (Neoncat-OG)",
             subtitle: "https://raw.githubusercontent.com/Neoncat-OG/TrollStore-IPAs/main/apps_esign.json",
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -699,7 +699,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://fastsign.dev/repo.lite.json",
-            displayName: "Kho App FastSign Lite",
+            displayName: "FastSign Lite Repo",
             subtitle: "https://fastsign.dev/repo.lite.json",
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -707,7 +707,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://raw.githubusercontent.com/vizunchik/AltStoreRus/master/apps.json",
-            displayName: "Kho App & Game (AltStoreRus)",
+            displayName: "Apps & Games (AltStoreRus)",
             subtitle: "https://raw.githubusercontent.com/vizunchik/AltStoreRus/master/apps.json",
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -715,7 +715,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://driftywinds.github.io/repos/esign.json",
-            displayName: "Kho IPA DriftyWinds",
+            displayName: "DriftyWinds IPA Repo",
             subtitle: "https://driftywinds.github.io/repos/esign.json",
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -723,7 +723,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://quarksources.github.io/quantumsource%2B%2B.json",
-            displayName: "Kho Game & Tweaked (Quantum++)",
+            displayName: "Games & Tweaked Apps (Quantum++)",
             subtitle: "https://quarksources.github.io/quantumsource%2B%2B.json",
             iconURLString: "https://quarksources.github.io/assets/ElementQ-Circled.png",
             isEnabledInAllTab: true,
@@ -731,7 +731,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://wuxu1.github.io/wuxu-complete.json",
-            displayName: "Kho Ứng Dụng Mở Rộng (WuXu Complete)",
+            displayName: "Extended App Library (WuXu Complete)",
             subtitle: "https://wuxu1.github.io/wuxu-complete.json",
             iconURLString: "https://i.imgur.com/stTk5jP.jpeg",
             isEnabledInAllTab: true,
@@ -739,7 +739,7 @@ private final class FeaturedSmartRepoStoreManager {
         ),
         FeaturedRepoSource(
             urlString: "https://burritosoftware.github.io/altstore/channels/burritosource.json",
-            displayName: "Kho App Tweaked & Mod (Burrito)",
+            displayName: "Tweaked & Modded Apps (Burrito)",
             subtitle: "https://burritosoftware.github.io/altstore/channels/burritosource.json",
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -747,7 +747,7 @@ private final class FeaturedSmartRepoStoreManager {
         )
     ]
 
-    // Dữ liệu mồi (Preloaded Seed) giúp mở app lần đầu tiên cũng hiển thị danh sách ngay tức thì (0 giây)
+    // Preloaded Bootstrap Seed so even the very first app launch displays items immediately (0-second latency)
     private static let instantBootstrapApps: [FeaturedAppItem] = [
         FeaturedAppItem(
             uniqueKey: "seed|com.rileytestut.Delta|1.6",
@@ -759,9 +759,9 @@ private final class FeaturedSmartRepoStoreManager {
             downloadURL: URL(string: "https://github.com/rileytestut/Delta/releases/download/v1.6/Delta.ipa")!,
             iconURL: URL(string: "https://f000.backblazeb2.com/file/altstore/apps/delta/icon.png"),
             sizeBytes: 33_554_432,
-            subtitle: "Giả lập GBA, NDS, N64, SNES, NES trên iOS",
-            localizedDescription: "Trình giả lập hệ máy Nintendo đa năng (GBA, GBC, NES, SNES, N64, NDS) hỗ trợ tay cầm và Cheat Codes.",
-            sourceName: "Kho Giả Lập & Công Cụ (SideStore)",
+            subtitle: "GBA, NDS, N64, SNES, NES emulator for iOS",
+            localizedDescription: "All-in-one classic Nintendo console emulator (GBA, GBC, NES, SNES, N64, NDS) with controller and cheat code support.",
+            sourceName: "Emulators & Tools (SideStore)",
             sourceURLString: "https://community-apps.sidestore.io/sidecommunity.json",
             tintHex: "#8A2BE2"
         ),
@@ -775,9 +775,9 @@ private final class FeaturedSmartRepoStoreManager {
             downloadURL: URL(string: "https://github.com/hrydgard/ppsspp/releases/download/v1.17.1/PPSSPP.ipa")!,
             iconURL: URL(string: "https://www.ppsspp.org/static/img/platform/ios-icon.png"),
             sizeBytes: 28_311_552,
-            subtitle: "Giả lập PlayStation Portable (PSP) mượt mà",
-            localizedDescription: "Chơi mọi tựa game PSP tốc độ cao với độ phân giải Full HD/4K ngay trên iPhone & iPad.",
-            sourceName: "Kho Giả Lập & Công Cụ (SideStore)",
+            subtitle: "Smooth PlayStation Portable (PSP) emulator",
+            localizedDescription: "Play PSP titles at high speed in crisp Full HD/4K resolution directly on your iPhone & iPad.",
+            sourceName: "Emulators & Tools (SideStore)",
             sourceURLString: "https://community-apps.sidestore.io/sidecommunity.json",
             tintHex: "#007BFF"
         ),
@@ -791,9 +791,9 @@ private final class FeaturedSmartRepoStoreManager {
             downloadURL: URL(string: "https://github.com/utmapp/UTM/releases/download/v4.5.4/UTM.SE.ipa")!,
             iconURL: URL(string: "https://raw.githubusercontent.com/utmapp/UTM/main/Platform/Assets.xcassets/AppIcon.appiconset/Icon-1024.png"),
             sizeBytes: 115_343_360,
-            subtitle: "Máy ảo chạy Windows & Linux không cần JIT",
-            localizedDescription: "Giả lập hệ điều hành máy tính (Windows XP/7/10, Linux) trực tiếp trên iOS thông qua kiến trúc QEMU.",
-            sourceName: "Kho Giả Lập & Công Cụ (SideStore)",
+            subtitle: "Run Windows & Linux virtual machines without JIT",
+            localizedDescription: "Emulate desktop operating systems (Windows XP/7/10, Linux) directly on iOS powered by QEMU architecture.",
+            sourceName: "Emulators & Tools (SideStore)",
             sourceURLString: "https://community-apps.sidestore.io/sidecommunity.json",
             tintHex: "#2c3e50"
         ),
@@ -807,9 +807,9 @@ private final class FeaturedSmartRepoStoreManager {
             downloadURL: URL(string: "https://github.com/khcrysalis/Feather/releases/latest/download/Feather.ipa")!,
             iconURL: URL(string: "https://raw.githubusercontent.com/khcrysalis/Feather/main/iOS/Resources/Assets.xcassets/AppIcon.appiconset/Feather_1024.png"),
             sizeBytes: 16_777_216,
-            subtitle: "Quản lý kho Repo & xử lý gói IPA tốc độ cao",
-            localizedDescription: "Công cụ quản lý gói IPA, chỉnh sửa thông tin Bundle ID và kho nguồn AltStore/ESign chuyên nghiệp.",
-            sourceName: "Kho Ứng Dụng Feather Repo",
+            subtitle: "High-speed Repo & IPA package manager",
+            localizedDescription: "Professional IPA package manager, Bundle ID customizer, and AltStore/ESign repository browser.",
+            sourceName: "Feather App Repo",
             sourceURLString: "https://raw.githubusercontent.com/khcrysalis/Feather/main/app-repo.json",
             tintHex: "#6f42c1"
         ),
@@ -817,15 +817,15 @@ private final class FeaturedSmartRepoStoreManager {
             uniqueKey: "seed|com.burbn.instagram|350.0",
             name: "Instagram Rocket / Plus",
             bundleIdentifier: "com.burbn.instagram",
-            developerName: "Kho App Tổng Hợp (WuXu++)",
+            developerName: "All-in-One App Hub (WuXu++)",
             version: "350.0",
             versionDateString: "2024-11-10",
             downloadURL: URL(string: "https://github.com/SideStore/SideStore/releases/latest/download/SideStore.ipa")!,
             iconURL: URL(string: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1c/9c/88/1c9c8812-307e-5662-6375-032db2da70e4/Prod-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg"),
             sizeBytes: 148_897_792,
-            subtitle: "Tải ảnh, Reels, Story chất lượng gốc & ẩn đã xem",
-            localizedDescription: "Bản mở rộng hỗ trợ tải video Reels, Story, ảnh chất lượng cao và xem tin nhắn ẩn danh.",
-            sourceName: "Kho App Tổng Hợp (WuXu++)",
+            subtitle: "Save original-quality photos, Reels, Stories & hide seen status",
+            localizedDescription: "Enhanced build supporting high-quality Reels, Story, and photo downloads plus anonymous message viewing.",
+            sourceName: "All-in-One App Hub (WuXu++)",
             sourceURLString: "https://wuxu1.github.io/wuxu-complete-plus.json",
             tintHex: "#E1306C"
         ),
@@ -833,15 +833,15 @@ private final class FeaturedSmartRepoStoreManager {
             uniqueKey: "seed|com.google.ios.youtube|19.45.1",
             name: "YouTube uYouEnhanced",
             bundleIdentifier: "com.google.ios.youtube",
-            developerName: "Kho App & Game (dvntm0)",
+            developerName: "App & Game Hub (dvntm0)",
             version: "19.45.1",
             versionDateString: "2024-11-12",
             downloadURL: URL(string: "https://github.com/SideStore/SideStore/releases/latest/download/SideStore.ipa")!,
             iconURL: URL(string: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/68/74/33/68743375-50b4-2a0e-6902-2f0e3a2d4e8c/logo_youtube_color-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/512x512bb.jpg"),
             sizeBytes: 162_529_280,
-            subtitle: "Chặn quảng cáo, phát nhạc tắt màn hình, SponsorBlock",
-            localizedDescription: "Trải nghiệm YouTube không quảng cáo, phát trong nền (PiP), tự động bỏ qua đoạn giới thiệu SponsorBlock và tải video.",
-            sourceName: "Kho App & Game (dvntm0)",
+            subtitle: "Block ads, background audio playback, and SponsorBlock",
+            localizedDescription: "Enjoy ad-free YouTube, background playback (PiP), automatic SponsorBlock segment skipping, and offline video downloads.",
+            sourceName: "App & Game Hub (dvntm0)",
             sourceURLString: "https://raw.githubusercontent.com/dvntm0/AltStore/main/repo.json",
             tintHex: "#FF0000"
         )
@@ -947,7 +947,7 @@ private final class FeaturedSmartRepoStoreManager {
     func addAndVerifyCustomSource(rawURLString: String) async -> Result<FeaturedRepoSource, Error> {
         let cleaned = FeaturedRepoSource.cleanURLString(rawURLString)
         guard let url = URL(string: cleaned), let scheme = url.scheme?.lowercased(), (scheme == "http" || scheme == "https") else {
-            return .failure(NSError(domain: "SmartRepo", code: 400, userInfo: [NSLocalizedDescriptionKey: "Địa chỉ URL không hợp lệ. Hãy nhập link bắt đầu bằng https://"]))
+            return .failure(NSError(domain: "SmartRepo", code: 400, userInfo: [NSLocalizedDescriptionKey: "Invalid URL address. Please enter a link starting with https://"]))
         }
 
         if let existingIndex = sources.firstIndex(where: { $0.normalizedID == cleaned.lowercased() }) {
@@ -960,7 +960,7 @@ private final class FeaturedSmartRepoStoreManager {
 
         let tempSource = FeaturedRepoSource(
             urlString: cleaned,
-            displayName: url.host ?? "Nguồn Mới",
+            displayName: url.host ?? "New Source",
             subtitle: cleaned,
             iconURLString: nil,
             isEnabledInAllTab: true,
@@ -973,7 +973,7 @@ private final class FeaturedSmartRepoStoreManager {
             request.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", forHTTPHeaderField: "User-Agent")
             let (data, response) = try await URLSession.shared.data(for: request)
             if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
-                throw NSError(domain: "SmartRepo", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "Máy chủ phản hồi lỗi HTTP \(http.statusCode)"])
+                throw NSError(domain: "SmartRepo", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "Server responded with HTTP error \(http.statusCode)"])
             }
 
             let parsed = await Task.detached(priority: .userInitiated) {
@@ -981,13 +981,13 @@ private final class FeaturedSmartRepoStoreManager {
             }.value
 
             guard !parsed.apps.isEmpty else {
-                throw NSError(domain: "SmartRepo", code: 422, userInfo: [NSLocalizedDescriptionKey: "Không tìm thấy ứng dụng hợp lệ trong đường dẫn JSON này."])
+                throw NSError(domain: "SmartRepo", code: 422, userInfo: [NSLocalizedDescriptionKey: "No valid apps were found in this JSON repository URL."])
             }
 
             let finalSource = FeaturedRepoSource(
                 urlString: cleaned,
                 displayName: parsed.repoName,
-                subtitle: "\(parsed.apps.count) ứng dụng • \(url.host ?? "Custom Repo")",
+                subtitle: "\(parsed.apps.count) apps • \(url.host ?? "Custom Repo")",
                 iconURLString: parsed.repoIcon,
                 isEnabledInAllTab: true,
                 isBuiltIn: false
@@ -1051,7 +1051,7 @@ private final class FeaturedSmartRepoStoreManager {
                     if !parsed.repoName.isEmpty {
                         sources[idx].displayName = parsed.repoName
                     }
-                    sources[idx].subtitle = "\(parsed.apps.count) ứng dụng • \(url.host ?? "Repo")"
+                    sources[idx].subtitle = "\(parsed.apps.count) apps • \(url.host ?? "Repo")"
                     if let icon = parsed.repoIcon, sources[idx].iconURLString == nil {
                         sources[idx].iconURLString = icon
                     }
@@ -1066,7 +1066,7 @@ private final class FeaturedSmartRepoStoreManager {
     }
 }
 
-// MARK: - 🏷️ HEADER BANNER ĐỘC LẬP (.hero + ICON HỒNG ĐỒNG BỘ NEWSVIEWCONTROLLER + THANH TÌM KIẾM)
+// MARK: - 🏷️ STANDALONE HERO HEADER BANNER (.hero + PINK ICON SYNCED WITH NEWSVIEWCONTROLLER + SEARCH BAR)
 private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
     private let heroCard = UIView()
     private let heroGradient = CAGradientLayer()
@@ -1075,7 +1075,7 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
     private let sourcesPillButton = UIButton(type: .system)
 
     private let centerTitleStack = UIStackView()
-    /// Huy hiệu Icon tròn Gradient Hồng + Icon tay cầm chơi game màu trắng giống hệt phong cách NewsViewController
+    /// Circular Pink Gradient Icon Badge + white game controller icon matching NewsViewController style
     private let heroIconBadgeView = FeaturedPinkGradientIconBadgeView(
         symbolName: "gamecontroller.fill",
         badgeSize: 30,
@@ -1086,7 +1086,7 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
 
     private let filterStatusPillButton = UIButton(type: .system)
 
-    // Khung tìm kiếm chính (36pt)
+    // Primary search box (36pt height)
     private let searchBoxView = UIView()
     private let searchIconView = UIImageView()
     let searchTextField = UITextField()
@@ -1124,7 +1124,7 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
     private func setupViews() {
         backgroundColor = .clear
 
-        // 1. Thẻ .hero Gradient
+        // 1. .hero Gradient Card
         heroCard.translatesAutoresizingMaskIntoConstraints = false
         heroCard.layer.cornerRadius = 16
         heroCard.layer.shadowColor = FeaturedCSSTheme.blue.cgColor
@@ -1139,9 +1139,9 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
         heroCard.layer.insertSublayer(heroGradient, at: 0)
         addSubview(heroCard)
 
-        // Nút Đã tải (Nền trắng, chữ xanh)
+        // Downloads Pill Button (White background, blue text)
         downloadedPillButton.translatesAutoresizingMaskIntoConstraints = false
-        downloadedPillButton.setTitle("📥 Đã tải", for: .normal)
+        downloadedPillButton.setTitle("📥 Downloads", for: .normal)
         downloadedPillButton.setTitleColor(FeaturedCSSTheme.blue, for: .normal)
         downloadedPillButton.titleLabel?.font = UIFont.systemFont(ofSize: 12.5, weight: .heavy)
         downloadedPillButton.titleLabel?.lineBreakMode = .byClipping
@@ -1153,9 +1153,9 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
         downloadedPillButton.addTarget(self, action: #selector(handleDownloadsTap), for: .touchUpInside)
         heroCard.addSubview(downloadedPillButton)
 
-        // Nút Nguồn (Nền trắng đồng bộ 100% với nút Đã tải)
+        // Sources Pill Button (White background 100% synced with Downloads button)
         sourcesPillButton.translatesAutoresizingMaskIntoConstraints = false
-        sourcesPillButton.setTitle("➕ Nguồn", for: .normal)
+        sourcesPillButton.setTitle("➕ Sources", for: .normal)
         sourcesPillButton.setTitleColor(FeaturedCSSTheme.blue, for: .normal)
         sourcesPillButton.titleLabel?.font = UIFont.systemFont(ofSize: 12.5, weight: .heavy)
         sourcesPillButton.titleLabel?.lineBreakMode = .byClipping
@@ -1173,10 +1173,10 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
         centerTitleStack.spacing = 8
         heroCard.addSubview(centerTitleStack)
 
-        // Icon tròn nền Gradient Hồng (#ff5aa5 -> #ec268f) giống hệt NewsViewController
+        // Circular Pink Gradient Icon (#ff5aa5 -> #ec268f) identical to NewsViewController
         centerTitleStack.addArrangedSubview(heroIconBadgeView)
 
-        heroTitleLabel.text = "Kho App Game"
+        heroTitleLabel.text = "App & Game Hub"
         heroTitleLabel.font = UIFont.systemFont(ofSize: 17.5, weight: .heavy)
         heroTitleLabel.textColor = .white
         heroTitleLabel.adjustsFontSizeToFitWidth = true
@@ -1193,7 +1193,7 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
         centerTitleStack.addArrangedSubview(loadingSpinner)
 
         filterStatusPillButton.translatesAutoresizingMaskIntoConstraints = false
-        filterStatusPillButton.setTitle("🌐 Tất cả nguồn • Chạm để lọc nguồn", for: .normal)
+        filterStatusPillButton.setTitle("🌐 All Sources • Tap to Filter", for: .normal)
         filterStatusPillButton.setTitleColor(.white, for: .normal)
         filterStatusPillButton.titleLabel?.font = UIFont.systemFont(ofSize: 12, weight: .bold)
         filterStatusPillButton.backgroundColor = UIColor.white.withAlphaComponent(0.18)
@@ -1204,7 +1204,7 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
         filterStatusPillButton.addTarget(self, action: #selector(handleFilterPillTap), for: .touchUpInside)
         heroCard.addSubview(filterStatusPillButton)
 
-        // 2. Thanh tìm kiếm đơn gọn (Cao 36pt)
+        // 2. Clean Compact Search Bar (36pt height)
         searchBoxView.translatesAutoresizingMaskIntoConstraints = false
         searchBoxView.backgroundColor = FeaturedCSSTheme.white
         searchBoxView.layer.cornerRadius = 11
@@ -1233,14 +1233,14 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
         searchTextField.smartDashesType = .no
         searchTextField.autocapitalizationType = .none
         searchTextField.attributedPlaceholder = NSAttributedString(
-            string: "Tìm tên App, Game, tác giả, Bundle ID...",
+            string: "Search apps, games, developers, Bundle ID...",
             attributes: [.foregroundColor: FeaturedCSSTheme.darkGray.withAlphaComponent(0.6)]
         )
         searchTextField.delegate = self
         searchTextField.addTarget(self, action: #selector(handleTextFieldEditingChanged(_:)), for: .editingChanged)
         searchBoxView.addSubview(searchTextField)
 
-        // 3. Hàng tiêu đề danh sách (Có ô Icon 24x24 bo góc 7pt nền xanh mờ 14% giống SectionHeaderView của NewsViewController)
+        // 3. List Section Header Row (With 24x24 icon box, 7pt corner radius, 14% translucent blue bg matching SectionHeaderView in NewsViewController)
         sectionRowStack.translatesAutoresizingMaskIntoConstraints = false
         sectionRowStack.axis = .horizontal
         sectionRowStack.alignment = .center
@@ -1274,12 +1274,12 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
 
         sectionTitleLabel.font = UIFont.systemFont(ofSize: 13.5, weight: .heavy)
         sectionTitleLabel.textColor = FeaturedCSSTheme.blue
-        sectionTitleLabel.text = "DANH SÁCH APP & GAME"
+        sectionTitleLabel.text = "APPS & GAMES LIST"
         sectionLeftTitleStack.addArrangedSubview(sectionTitleLabel)
 
         sectionRowStack.addArrangedSubview(sectionLeftTitleStack)
 
-        quickSwitchSourceButton.setTitle("🗂️ Chọn nguồn", for: .normal)
+        quickSwitchSourceButton.setTitle("🗂️ Select Source", for: .normal)
         quickSwitchSourceButton.setTitleColor(FeaturedCSSTheme.purple, for: .normal)
         quickSwitchSourceButton.titleLabel?.font = UIFont.systemFont(ofSize: 12, weight: .bold)
         quickSwitchSourceButton.backgroundColor = FeaturedCSSTheme.purplePillBg
@@ -1349,11 +1349,11 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
             loadingSpinner.stopAnimating()
         }
 
-        let dlTitle = downloadedCount > 0 ? "📥 (\(downloadedCount))" : "📥 Đã tải"
+        let dlTitle = downloadedCount > 0 ? "📥 (\(downloadedCount))" : "📥 Downloads"
         downloadedPillButton.setTitle(dlTitle, for: .normal)
 
         filterStatusPillButton.setTitle(filterText, for: .normal)
-        sectionTitleLabel.text = "DANH SÁCH APP & GAME (\(totalAppsCount))"
+        sectionTitleLabel.text = "APPS & GAMES LIST (\(totalAppsCount))"
     }
 
     @objc private func handleTextFieldEditingChanged(_ sender: UITextField) {
@@ -1378,18 +1378,18 @@ private final class FeaturedWebScrollHeaderView: UIView, UITextFieldDelegate {
     }
 }
 
-// MARK: - 📌 THANH NỔI THÔNG MINH KHI LƯỚT (MẶC ĐỊNH: ICON ĐÃ TẢI TRÁI + ICON TÌM KIẾM PHẢI ĐỒNG ĐIỆU; NHẤN ICON TÌM KIẾM -> MỞ KHUNG NHẬP; LƯỚT -> THU VỀ ICON)
+// MARK: - 📌 SMART FLOATING BAR ON SCROLL (DEFAULT: LEFT DOWNLOADS ICON + RIGHT SEARCH ICON; TAP SEARCH ICON -> EXPAND INPUT; SCROLL -> COLLAPSE TO ICON)
 private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate {
     private let downloadButtonContainer = UIView()
     private let downloadIconButton = UIButton(type: .system)
     private let badgeLabel = UILabel()
 
-    // Nút Icon Tìm kiếm bên phải (đồng điệu 100% với nút Icon Đã tải bên trái)
+    // Right Search Icon Button (100% symmetric with the left Downloads Icon Button)
     private let searchButtonContainer = UIView()
     private let searchIconButton = UIButton(type: .system)
     private let activeQueryDot = UIView()
 
-    // Khung nhập tìm kiếm mở rộng khi nhấn vào Icon Tìm kiếm
+    // Expanded search input box when tapping the Search Icon
     private let searchContainer = UIView()
     private let searchIconView = UIImageView()
     let searchTextField = UITextField()
@@ -1411,7 +1411,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
         setupViews()
     }
 
-    // Cho phép chạm xuyên qua khoảng trống ở giữa 2 icon để người dùng cuộn/bấm vào danh sách app bên dưới bình thường
+    // Pass through touches in the empty space between the 2 icons so users can scroll/tap the app list underneath normally
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         guard !isHidden, alpha > 0.01 else { return nil }
 
@@ -1438,7 +1438,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
     private func setupViews() {
         backgroundColor = .clear
 
-        // 1. Nút nổi Icon Đã tải bên trái (Tròn 38x38pt, nền trắng tinh tế, có bóng nổi)
+        // 1. Left Floating Downloads Icon Button (38x38pt circle, clean white background, subtle drop shadow)
         downloadButtonContainer.translatesAutoresizingMaskIntoConstraints = false
         downloadButtonContainer.backgroundColor = FeaturedCSSTheme.white.withAlphaComponent(0.96)
         downloadButtonContainer.layer.cornerRadius = 19
@@ -1469,7 +1469,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
         badgeLabel.isHidden = true
         downloadButtonContainer.addSubview(badgeLabel)
 
-        // 2. Nút nổi Icon Tìm kiếm bên phải (Đồng điệu 100% với nút Icon Đã tải: Tròn 38x38pt, nền trắng 0.96, viền & bóng giống hệt)
+        // 2. Right Floating Search Icon Button (100% matching Downloads button: 38x38pt circle, 0.96 white bg, identical border & shadow)
         searchButtonContainer.translatesAutoresizingMaskIntoConstraints = false
         searchButtonContainer.backgroundColor = FeaturedCSSTheme.white.withAlphaComponent(0.96)
         searchButtonContainer.layer.cornerRadius = 19
@@ -1487,7 +1487,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
         searchIconButton.addTarget(self, action: #selector(handleSearchIconTap), for: .touchUpInside)
         searchButtonContainer.addSubview(searchIconButton)
 
-        // Chấm tròn nhỏ góc trên phải báo hiệu đang có từ khóa lọc (ví dụ đang lọc "Youtube")
+        // Small top-right dot indicating an active filter query (e.g., filtering "YouTube")
         activeQueryDot.translatesAutoresizingMaskIntoConstraints = false
         activeQueryDot.backgroundColor = FeaturedCSSTheme.blue
         activeQueryDot.layer.cornerRadius = 5
@@ -1497,7 +1497,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
         activeQueryDot.isUserInteractionEnabled = false
         searchButtonContainer.addSubview(activeQueryDot)
 
-        // 3. Khung tìm kiếm mở rộng (chỉ hiện khi bấm vào Icon Tìm kiếm, thu gọn lại thành Icon khi lướt)
+        // 3. Expandable Search Input Box (only appears when tapping the Search Icon, collapses back to Icon on scroll)
         searchContainer.translatesAutoresizingMaskIntoConstraints = false
         searchContainer.backgroundColor = FeaturedCSSTheme.white.withAlphaComponent(0.96)
         searchContainer.layer.cornerRadius = 19
@@ -1529,7 +1529,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
         searchTextField.smartDashesType = .no
         searchTextField.autocapitalizationType = .none
         searchTextField.attributedPlaceholder = NSAttributedString(
-            string: "Tìm tên App, Game, tác giả, Bundle ID...",
+            string: "Search apps, games, developers, Bundle ID...",
             attributes: [.foregroundColor: FeaturedCSSTheme.darkGray.withAlphaComponent(0.6)]
         )
         searchTextField.delegate = self
@@ -1540,7 +1540,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
         searchCollapsedWidthConstraint = searchContainer.widthAnchor.constraint(equalToConstant: 38)
 
         NSLayoutConstraint.activate([
-            // Nút Đã tải bên trái
+            // Left Downloads Button
             downloadButtonContainer.leadingAnchor.constraint(equalTo: leadingAnchor),
             downloadButtonContainer.centerYAnchor.constraint(equalTo: centerYAnchor),
             downloadButtonContainer.widthAnchor.constraint(equalToConstant: 38),
@@ -1556,7 +1556,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
             badgeLabel.heightAnchor.constraint(equalToConstant: 17),
             badgeLabel.widthAnchor.constraint(greaterThanOrEqualToConstant: 17),
 
-            // Nút Icon Tìm kiếm bên phải
+            // Right Search Icon Button
             searchButtonContainer.trailingAnchor.constraint(equalTo: trailingAnchor),
             searchButtonContainer.centerYAnchor.constraint(equalTo: centerYAnchor),
             searchButtonContainer.widthAnchor.constraint(equalToConstant: 38),
@@ -1572,7 +1572,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
             activeQueryDot.widthAnchor.constraint(equalToConstant: 10),
             activeQueryDot.heightAnchor.constraint(equalToConstant: 10),
 
-            // Khung nhập tìm kiếm (mặc định thu gọn ở bên phải)
+            // Search Input Box (collapsed on the right by default)
             searchContainer.trailingAnchor.constraint(equalTo: trailingAnchor),
             searchContainer.centerYAnchor.constraint(equalTo: centerYAnchor),
             searchContainer.heightAnchor.constraint(equalToConstant: 38),
@@ -1604,7 +1604,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
         activeQueryDot.isHidden = !hasQuery
     }
 
-    /// Mở rộng khung nhập tìm kiếm khi nhấn vào Icon Tìm kiếm bên phải
+    /// Expands the search input box when tapping the right Search Icon
     func expandSearchBox(animated: Bool = true, focusKeyboard: Bool = true) {
         guard !isSearchExpanded else {
             if focusKeyboard && !searchTextField.isFirstResponder {
@@ -1641,7 +1641,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
         }
     }
 
-    /// Thu gọn khung nhập tìm kiếm trở về lại Icon Tìm kiếm bên phải (khi người dùng lướt lên/xuống)
+    /// Collapses the search input box back into the right Search Icon (when the user scrolls up/down)
     func collapseToIconsOnly(animated: Bool = true) {
         refreshActiveQueryDot()
         if searchTextField.isFirstResponder {
@@ -1710,7 +1710,7 @@ private final class FeaturedCompactFloatingBarView: UIView, UITextFieldDelegate 
     }
 }
 
-// MARK: - 🃏 CELL HIỂN THỊ ỨNG DỤNG CHUẨN THẺ TRẮNG VIỀN CSS (#e6ebf2) - XỬ LÝ TỐT HÀNG 1 & HÀNG 2 KHÔNG BAO GIỜ ĐÈ KHUNG
+// MARK: - 🃏 APP DISPLAY CELL IN STANDARD WHITE CSS CARD (#e6ebf2) - CLEAN NON-OVERLAPPING MULTI-LINE LAYOUT
 private final class FeaturedHubAppCollectionViewCell: UICollectionViewCell {
     static let reuseIdentifier = "FeaturedHubAppCollectionViewCell"
 
@@ -1922,7 +1922,7 @@ private final class FeaturedHubAppCollectionViewCell: UICollectionViewCell {
             .filter { !$0.isEmpty }
             .joined(separator: " ")
 
-        let displayDesc = normalizedDesc.isEmpty ? "Ứng dụng từ nguồn \(app.sourceName)" : normalizedDesc
+        let displayDesc = normalizedDesc.isEmpty ? "App provided by \(app.sourceName)" : normalizedDesc
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.lineSpacing = 1.5
         paragraphStyle.lineBreakMode = .byTruncatingTail
@@ -1964,13 +1964,13 @@ private final class FeaturedHubAppCollectionViewCell: UICollectionViewCell {
             let maxWidth = max(bounds.width - 24, 100)
             progressWidthConstraint.constant = maxWidth * CGFloat(min(max(progress, 0.03), 1.0))
         } else if isDownloaded {
-            actionButton.setTitle("✍️ KÝ APP", for: .normal)
+            actionButton.setTitle("✍️ SIGN APP", for: .normal)
             actionButton.setTitleColor(FeaturedCSSTheme.white, for: .normal)
             actionButton.backgroundColor = FeaturedCSSTheme.green
             actionButton.layer.borderWidth = 0
             progressBarBg.isHidden = true
         } else {
-            actionButton.setTitle("⬇️ TẢI VỀ", for: .normal)
+            actionButton.setTitle("⬇️ DOWNLOAD", for: .normal)
             actionButton.setTitleColor(FeaturedCSSTheme.white, for: .normal)
             actionButton.backgroundColor = FeaturedCSSTheme.blue
             actionButton.layer.borderWidth = 0
@@ -1979,7 +1979,7 @@ private final class FeaturedHubAppCollectionViewCell: UICollectionViewCell {
     }
 }
 
-// MARK: - 📋 DATASOURCE RIÊNG CHO FEATURED SMART HUB (CHỈ QUẢN LÝ CELL, KHÔNG ĐỤNG TỚI HEADER)
+// MARK: - 📋 DEDICATED DATASOURCE FOR FEATURED SMART HUB (CELLS ONLY, LEAVES HEADER UNTOUCHED)
 @MainActor
 private final class FeaturedSmartHubDataSource: NSObject, UICollectionViewDataSource {
     var items: [FeaturedAppItem] = []
@@ -2011,7 +2011,7 @@ private final class FeaturedSmartHubDataSource: NSObject, UICollectionViewDataSo
     }
 }
 
-// MARK: - 🪟 KHUNG CHI TIẾT ĐẦY ĐỦ THÔNG TIN APP (CHIỀU RỘNG ĐÚNG 90% MÀN HÌNH)
+// MARK: - 🪟 FULL APP DETAILS POPUP MODAL (EXACTLY 90% SCREEN WIDTH)
 @MainActor
 private final class FeaturedAppFullInfoPopupViewController: UIViewController {
     private let app: FeaturedAppItem
@@ -2128,7 +2128,7 @@ private final class FeaturedAppFullInfoPopupViewController: UIViewController {
         buttonStack.distribution = .fillEqually
         containerCard.addSubview(buttonStack)
 
-        closeButton.setTitle("Đóng", for: .normal)
+        closeButton.setTitle("Close", for: .normal)
         closeButton.setTitleColor(FeaturedCSSTheme.darkGray, for: .normal)
         closeButton.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .bold)
         closeButton.backgroundColor = FeaturedCSSTheme.light
@@ -2192,16 +2192,16 @@ private final class FeaturedAppFullInfoPopupViewController: UIViewController {
 
     private func populateAppData() {
         nameLabel.text = app.name
-        versionBadgeLabel.text = "Phiên bản v\(app.version) • \(app.formattedSize)"
+        versionBadgeLabel.text = "Version v\(app.version) • \(app.formattedSize)"
 
         let paragraph = NSMutableParagraphStyle()
         paragraph.lineSpacing = 4
 
         let infoText = """
-        👤 Tác giả: \(app.developerName)
+        👤 Developer: \(app.developerName)
         🆔 Bundle ID: \(app.bundleIdentifier)
-        💾 Dung lượng: \(app.formattedSize)
-        📦 Nguồn: \(app.sourceName)
+        💾 Size: \(app.formattedSize)
+        📦 Source: \(app.sourceName)
         """
         infoLabel.attributedText = NSAttributedString(
             string: infoText,
@@ -2216,7 +2216,7 @@ private final class FeaturedAppFullInfoPopupViewController: UIViewController {
             .replacingOccurrences(of: "\r\n", with: "\n")
             .trimmingCharacters(in: .whitespacesAndNewlines)
         descriptionTextView.text = cleanDescription.isEmpty
-            ? "Ứng dụng được cung cấp bởi nguồn \(app.sourceName)."
+            ? "Application provided by \(app.sourceName)."
             : cleanDescription
 
         iconImageView.image = UIImage(systemName: "app.badge.fill")?.withTintColor(FeaturedCSSTheme.blue.withAlphaComponent(0.35), renderingMode: .alwaysOriginal)
@@ -2233,10 +2233,10 @@ private final class FeaturedAppFullInfoPopupViewController: UIViewController {
 
         let isDownloaded = (FeaturedIPADownloadCenter.shared.localFileURL(for: app) != nil)
         if isDownloaded {
-            actionButton.setTitle("✍️ KÝ APP NGAY", for: .normal)
+            actionButton.setTitle("✍️ SIGN APP NOW", for: .normal)
             actionButton.backgroundColor = FeaturedCSSTheme.green
         } else {
-            actionButton.setTitle("⬇️ TẢI VỀ IPA", for: .normal)
+            actionButton.setTitle("⬇️ DOWNLOAD IPA", for: .normal)
             actionButton.backgroundColor = FeaturedCSSTheme.blue
         }
     }
@@ -2252,7 +2252,7 @@ private final class FeaturedAppFullInfoPopupViewController: UIViewController {
     }
 }
 
-// MARK: - 🗂️ MÀN HÌNH QUẢN LÝ FILE ĐÃ TẢI VỀ (CÓ HUY HIỆU ICON HỒNG ĐỒNG BỘ)
+// MARK: - 🗂️ DOWNLOADED IPA FILES MANAGER VIEW CONTROLLER (WITH SYNCED PINK ICON BADGE)
 @MainActor
 private final class FeaturedDownloadedIPAsManagerViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
     var onSelectSignIPA: ((FeaturedDownloadedIPAEntry) -> Void)?
@@ -2291,7 +2291,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
         setupScrollableHeroHeader()
 
         emptyLabel.translatesAutoresizingMaskIntoConstraints = false
-        emptyLabel.text = "Chưa có file IPA nào được tải về.\nHãy bấm “⬇️ TẢI VỀ” ở ngoài để lưu IPA vào đây!"
+        emptyLabel.text = "No IPA files downloaded yet.\nTap “⬇️ DOWNLOAD” on any app to save its IPA here!"
         emptyLabel.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         emptyLabel.textColor = FeaturedCSSTheme.darkGray
         emptyLabel.textAlignment = .center
@@ -2356,7 +2356,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
 
         let closeBtn = UIButton(type: .system)
         closeBtn.translatesAutoresizingMaskIntoConstraints = false
-        closeBtn.setTitle("Đóng", for: .normal)
+        closeBtn.setTitle("Close", for: .normal)
         closeBtn.setTitleColor(FeaturedCSSTheme.blue, for: .normal)
         closeBtn.titleLabel?.font = UIFont.systemFont(ofSize: 13, weight: .bold)
         closeBtn.backgroundColor = FeaturedCSSTheme.white
@@ -2380,7 +2380,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
         titleStack.addArrangedSubview(iconBadge)
 
         let titleLabel = UILabel()
-        titleLabel.text = "File IPA Đã Tải"
+        titleLabel.text = "Downloaded IPAs"
         titleLabel.font = UIFont.systemFont(ofSize: 16.5, weight: .heavy)
         titleLabel.textColor = .white
         titleLabel.textAlignment = .center
@@ -2388,7 +2388,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
 
         let clearBtn = UIButton(type: .system)
         clearBtn.translatesAutoresizingMaskIntoConstraints = false
-        clearBtn.setTitle("Xóa hết", for: .normal)
+        clearBtn.setTitle("Clear All", for: .normal)
         clearBtn.setTitleColor(.white, for: .normal)
         clearBtn.titleLabel?.font = UIFont.systemFont(ofSize: 12.5, weight: .bold)
         clearBtn.backgroundColor = FeaturedCSSTheme.red.withAlphaComponent(0.85)
@@ -2436,12 +2436,12 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
 
     @objc private func clearAllTapped() {
         let alert = UIAlertController(
-            title: "Xóa tất cả file IPA?",
-            message: "Toàn bộ các file .ipa đã tải trong bộ nhớ sẽ bị xóa để giải phóng dung lượng.",
+            title: "Delete All IPA Files?",
+            message: "All downloaded .ipa files in local storage will be permanently deleted to free up space.",
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Hủy", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Xóa tất cả", style: .destructive) { _ in
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Delete All", style: .destructive) { _ in
             FeaturedIPADownloadCenter.shared.deleteAllDownloadedFiles()
         })
         present(alert, animated: true)
@@ -2461,7 +2461,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
         let container = UIView()
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.text = "ĐÃ LƯU \(entries.count) FILE IPA • TỔNG DUNG LƯỢNG: \(formatter.string(fromByteCount: totalBytes).uppercased())"
+        label.text = "SAVED \(entries.count) IPA FILES • TOTAL SIZE: \(formatter.string(fromByteCount: totalBytes).uppercased())"
         label.font = UIFont.systemFont(ofSize: 12, weight: .heavy)
         label.textColor = FeaturedCSSTheme.primary
         container.addSubview(label)
@@ -2495,7 +2495,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
         cell.imageView?.image = UIImage(systemName: "doc.zipper")?.withTintColor(FeaturedCSSTheme.blue, renderingMode: .alwaysOriginal)
 
         let signBtn = UIButton(type: .system)
-        signBtn.setTitle("✍️ KÝ APP", for: .normal)
+        signBtn.setTitle("✍️ SIGN APP", for: .normal)
         signBtn.titleLabel?.font = UIFont.systemFont(ofSize: 12, weight: .heavy)
         signBtn.setTitleColor(.white, for: .normal)
         signBtn.backgroundColor = FeaturedCSSTheme.green
@@ -2554,7 +2554,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
 
         let subLbl = UILabel()
         subLbl.translatesAutoresizingMaskIntoConstraints = false
-        subLbl.text = "Dung lượng: \(entry.formattedSize)\n\(entry.fileName)"
+        subLbl.text = "Size: \(entry.formattedSize)\n\(entry.fileName)"
         subLbl.font = UIFont.systemFont(ofSize: 12, weight: .medium)
         subLbl.textColor = FeaturedCSSTheme.darkGray
         subLbl.textAlignment = .center
@@ -2563,7 +2563,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
 
         let shareBtn = UIButton(type: .system)
         shareBtn.translatesAutoresizingMaskIntoConstraints = false
-        shareBtn.setTitle("📤 Chia sẻ / Lưu vào Tệp (Files)", for: .normal)
+        shareBtn.setTitle("📤 Share / Save to Files", for: .normal)
         shareBtn.titleLabel?.font = UIFont.systemFont(ofSize: 13.5, weight: .semibold)
         shareBtn.setTitleColor(FeaturedCSSTheme.blue, for: .normal)
         shareBtn.backgroundColor = FeaturedCSSTheme.infoBg
@@ -2572,7 +2572,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
 
         let deleteBtn = UIButton(type: .system)
         deleteBtn.translatesAutoresizingMaskIntoConstraints = false
-        deleteBtn.setTitle("🗑️ Xóa file IPA này", for: .normal)
+        deleteBtn.setTitle("🗑️ Delete This IPA File", for: .normal)
         deleteBtn.titleLabel?.font = UIFont.systemFont(ofSize: 13.5, weight: .semibold)
         deleteBtn.setTitleColor(FeaturedCSSTheme.red, for: .normal)
         deleteBtn.backgroundColor = FeaturedCSSTheme.red.withAlphaComponent(0.1)
@@ -2581,7 +2581,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
 
         let cancelBtn = UIButton(type: .system)
         cancelBtn.translatesAutoresizingMaskIntoConstraints = false
-        cancelBtn.setTitle("Đóng", for: .normal)
+        cancelBtn.setTitle("Close", for: .normal)
         cancelBtn.titleLabel?.font = UIFont.systemFont(ofSize: 13.5, weight: .bold)
         cancelBtn.setTitleColor(FeaturedCSSTheme.darkGray, for: .normal)
         cancelBtn.backgroundColor = FeaturedCSSTheme.light
@@ -2650,7 +2650,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
 
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
         let entry = entries[indexPath.row]
-        let deleteAction = UIContextualAction(style: .destructive, title: "Xóa") { _, _, completion in
+        let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { _, _, completion in
             FeaturedIPADownloadCenter.shared.deleteDownloadedFile(entry: entry)
             completion(true)
         }
@@ -2658,7 +2658,7 @@ private final class FeaturedDownloadedIPAsManagerViewController: UIViewControlle
     }
 }
 
-// MARK: - ➕ MÀN HÌNH QUẢN LÝ & THÊM NGUỒN JSON (CÓ HUY HIỆU ICON HỒNG ĐỒNG BỘ)
+// MARK: - ➕ JSON REPO SOURCES MANAGER VIEW CONTROLLER (WITH SYNCED PINK ICON BADGE)
 @MainActor
 private final class FeaturedSourcesHubManagerViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
     var onSourcesChanged: ((FeaturedRepoSource?) -> Void)?
@@ -2734,7 +2734,7 @@ private final class FeaturedSourcesHubManagerViewController: UIViewController, U
 
         let closeBtn = UIButton(type: .system)
         closeBtn.translatesAutoresizingMaskIntoConstraints = false
-        closeBtn.setTitle("Đóng", for: .normal)
+        closeBtn.setTitle("Close", for: .normal)
         closeBtn.setTitleColor(FeaturedCSSTheme.blue, for: .normal)
         closeBtn.titleLabel?.font = UIFont.systemFont(ofSize: 13, weight: .bold)
         closeBtn.backgroundColor = FeaturedCSSTheme.white
@@ -2758,7 +2758,7 @@ private final class FeaturedSourcesHubManagerViewController: UIViewController, U
         titleStack.addArrangedSubview(iconBadge)
 
         let titleLabel = UILabel()
-        titleLabel.text = "Quản Lý Nguồn App"
+        titleLabel.text = "Manage App Sources"
         titleLabel.font = UIFont.systemFont(ofSize: 16.5, weight: .heavy)
         titleLabel.textColor = .white
         titleLabel.textAlignment = .center
@@ -2804,8 +2804,8 @@ private final class FeaturedSourcesHubManagerViewController: UIViewController, U
 
     @objc private func promptAddSourceURL() {
         let alert = UIAlertController(
-            title: "➕ Thêm Nguồn JSON Mới",
-            message: "Nhập hoặc dán đường dẫn nguồn .json bạn muốn thêm:",
+            title: "➕ Add New JSON Source",
+            message: "Enter or paste the .json repository URL you want to add:",
             preferredStyle: .alert
         )
         alert.addTextField { tf in
@@ -2818,8 +2818,8 @@ private final class FeaturedSourcesHubManagerViewController: UIViewController, U
                 tf.text = clip
             }
         }
-        alert.addAction(UIAlertAction(title: "Hủy", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Thêm Nguồn", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Add Source", style: .default) { [weak self] _ in
             guard let self, let raw = alert.textFields?.first?.text, !raw.isEmpty else { return }
             self.performAddSource(rawURL: raw)
         })
@@ -2827,7 +2827,7 @@ private final class FeaturedSourcesHubManagerViewController: UIViewController, U
     }
 
     private func performAddSource(rawURL: String) {
-        let loadingAlert = UIAlertController(title: "⏳ Đang kiểm tra nguồn...", message: rawURL, preferredStyle: .alert)
+        let loadingAlert = UIAlertController(title: "⏳ Verifying Source...", message: rawURL, preferredStyle: .alert)
         present(loadingAlert, animated: true)
 
         Task { @MainActor in
@@ -2839,17 +2839,17 @@ private final class FeaturedSourcesHubManagerViewController: UIViewController, U
                     self.tableView.reloadData()
                     self.onSourcesChanged?(addedSource)
                     let ok = UIAlertController(
-                        title: "✅ Đã thêm nguồn thành công!",
-                        message: "Đã nạp nguồn “\(addedSource.displayName)”.",
+                        title: "✅ Source Added Successfully!",
+                        message: "Loaded source “\(addedSource.displayName)”.",
                         preferredStyle: .alert
                     )
-                    ok.addAction(UIAlertAction(title: "Xem ngay", style: .default) { _ in
+                    ok.addAction(UIAlertAction(title: "View Now", style: .default) { _ in
                         self.dismiss(animated: true)
                     })
                     self.present(ok, animated: true)
                 case .failure(let error):
-                    let err = UIAlertController(title: "Không thể thêm nguồn", message: error.localizedDescription, preferredStyle: .alert)
-                    err.addAction(UIAlertAction(title: "Đóng", style: .cancel))
+                    let err = UIAlertController(title: "Unable to Add Source", message: error.localizedDescription, preferredStyle: .alert)
+                    err.addAction(UIAlertAction(title: "Close", style: .cancel))
                     self.present(err, animated: true)
                 }
             }
@@ -2868,7 +2868,7 @@ private final class FeaturedSourcesHubManagerViewController: UIViewController, U
         let container = UIView()
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.text = "CHẠM ĐỂ XEM RIÊNG • BẬT CÔNG TẮC ĐỂ GỘP CHUNG"
+        label.text = "TAP TO VIEW SEPARATELY • TOGGLE SWITCH TO MERGE IN ALL"
         label.font = UIFont.systemFont(ofSize: 12, weight: .heavy)
         label.textColor = FeaturedCSSTheme.primary
         container.addSubview(label)
@@ -2925,7 +2925,7 @@ private final class FeaturedSourcesHubManagerViewController: UIViewController, U
     }
 
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-        let deleteAction = UIContextualAction(style: .destructive, title: "Xóa") { [weak self] _, _, completion in
+        let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { [weak self] _, _, completion in
             FeaturedSmartRepoStoreManager.shared.removeSource(at: indexPath.row)
             tableView.deleteRows(at: [indexPath], with: .automatic)
             self?.onSourcesChanged?(nil)
@@ -2936,7 +2936,7 @@ private final class FeaturedSourcesHubManagerViewController: UIViewController, U
 }
 
 // ============================================================================
-// MARK: - 🚀 FEATUREDVIEWCONTROLLER (MỞ LÀ HIỆN LUÔN + 2 ICON NỔI THÔNG MINH KHI CUỘN)
+// MARK: - 🚀 FEATUREDVIEWCONTROLLER (INSTANT DISPLAY ON LAUNCH + 2 SMART FLOATING ICONS ON SCROLL)
 // ============================================================================
 
 class FeaturedViewController: UICollectionViewController, UICollectionViewDelegateFlowLayout
@@ -2966,11 +2966,11 @@ class FeaturedViewController: UICollectionViewController, UICollectionViewDelega
 
     private let hubBackgroundView = FeaturedGradientBackgroundView(frame: .zero)
 
-    // Header View chính ở đầu trang (cuộn tự nhiên theo danh sách)
+    // Primary Header View at top of page (scrolls naturally with the list)
     private let persistentHeaderView = FeaturedWebScrollHeaderView(frame: .zero)
     private let headerHeight: CGFloat = 168
 
-    // Thanh nổi thông minh cố định trên cùng khi lướt (Mặc định hiện 2 Icon: Đã tải bên trái + Tìm kiếm bên phải)
+    // Smart floating bar pinned to top on scroll (Displays 2 Icons by default: Downloads on left + Search on right)
     private let compactFloatingBar = FeaturedCompactFloatingBarView(frame: .zero)
     private var isFloatingBarVisible: Bool = false
 
@@ -3029,16 +3029,16 @@ class FeaturedViewController: UICollectionViewController, UICollectionViewDelega
 }
 
 // ============================================================================
-// MARK: - 🛠️ THIẾT LẬP GIAO DIỆN WEB SCROLL + 2 ICON NỔI THÔNG MINH
+// MARK: - 🛠️ WEB SCROLL UI SETUP + 2 SMART FLOATING ICONS
 // ============================================================================
 
 private extension FeaturedViewController
 {
     func configureCompactNavigationTitle()
     {
-        self.title = "Kho App Game"
-        self.navigationItem.title = "Kho App Game"
-        self.tabBarItem.title = "Kho App"
+        self.title = "App & Game Hub"
+        self.navigationItem.title = "App & Game Hub"
+        self.tabBarItem.title = "App Hub"
     }
 
     func setupSmartHubMode()
@@ -3068,11 +3068,11 @@ private extension FeaturedViewController
             forCellWithReuseIdentifier: FeaturedHubAppCollectionViewCell.reuseIdentifier
         )
 
-        // 1. Gắn persistentHeaderView trực tiếp vào CollectionView
+        // 1. Attach persistentHeaderView directly into CollectionView
         self.collectionView.addSubview(self.persistentHeaderView)
         self.bindPersistentHeaderView()
 
-        // 2. Gắn Thanh nổi thông minh (Compact Floating Bar) cố định trên cùng của View chính
+        // 2. Attach Smart Floating Bar (Compact Floating Bar) pinned to top of main View
         self.setupCompactFloatingBar()
 
         self.collectionView.dataSource = self.smartHubDataSource
@@ -3225,9 +3225,9 @@ private extension FeaturedViewController
         }
     }
 
-    /// Ẩn/hiện thông minh:
-    /// - Khi lướt xuống hoặc lướt lên (ngoài vùng đầu trang): Hiện 2 Icon (Đã tải bên trái + Tìm kiếm bên phải).
-    /// - Khi lướt lên trên cùng: Hiện toàn diện Header gốc như mã cũ và ẩn 2 Icon.
+    /// Smart visibility toggling:
+    /// - When scrolling down or up (past the top header region): Show 2 Icons (Left Downloads + Right Search).
+    /// - When scrolling back to the very top: Reveal the full original Header and hide the 2 floating Icons.
     func updateFloatingBarVisibility(for scrollView: UIScrollView)
     {
         let topInset = scrollView.adjustedContentInset.top
@@ -3239,7 +3239,7 @@ private extension FeaturedViewController
         isFloatingBarVisible = shouldShowFloating
 
         if shouldShowFloating {
-            // Nếu đang gõ ở thanh tìm kiếm trên cùng mà người dùng lướt xuống thì hạ bàn phím và hiển thị ở chế độ 2 Icon gọn gàng
+            // If typing in the top search bar when scrolling down, dismiss keyboard and present the clean 2-Icon mode
             if self.persistentHeaderView.searchTextField.isFirstResponder {
                 self.persistentHeaderView.searchTextField.resignFirstResponder()
             }
@@ -3252,7 +3252,7 @@ private extension FeaturedViewController
                 self.persistentHeaderView.alpha = 0.0
             }
         } else {
-            // Khi lướt lên trên cùng: Thu gọn khung tìm kiếm nổi (nếu đang mở), ẩn 2 icon và hiện lại toàn diện Header gốc
+            // When scrolled back to top: Collapse floating search box (if open), hide 2 icons, and restore full original Header
             self.compactFloatingBar.collapseToIconsOnly(animated: false)
 
             UIView.animate(withDuration: 0.20, delay: 0, options: [.curveEaseIn, .beginFromCurrentState], animations: {
@@ -3275,15 +3275,15 @@ private extension FeaturedViewController
         case .allEnabled:
             let enabledCount = FeaturedSmartRepoStoreManager.shared.sources.filter { $0.isEnabledInAllTab }.count
             if isFetchingSources {
-                filterText = "🔄 Đang đồng bộ ngầm \(enabledCount) nguồn • Đã hiện \(filteredHubApps.count) App"
+                filterText = "🔄 Syncing \(enabledCount) sources in background • Showing \(filteredHubApps.count) Apps"
             } else {
-                filterText = "🌐 Đang gộp \(enabledCount) nguồn lớn • \(filteredHubApps.count) App/Game"
+                filterText = "🌐 Merging \(enabledCount) major sources • \(filteredHubApps.count) Apps/Games"
             }
         case .specificSource(let source):
             if isFetchingSources {
-                filterText = "🔄 Đang cập nhật: \(source.displayName)..."
+                filterText = "🔄 Updating: \(source.displayName)..."
             } else {
-                filterText = "📌 Nguồn: \(source.displayName) (Chạm để đổi)"
+                filterText = "📌 Source: \(source.displayName) (Tap to switch)"
             }
         }
 
@@ -3299,13 +3299,13 @@ private extension FeaturedViewController
     func presentQuickSourcePickerSheet()
     {
         let sheet = UIAlertController(
-            title: "🗂️ Chế Độ Hiển Thị Nguồn App",
-            message: "Chọn xem gộp tất cả các nguồn hoặc lọc riêng từng kho ứng dụng:",
+            title: "🗂️ App Source Filter Mode",
+            message: "Choose to merge all enabled sources or filter by a specific repository:",
             preferredStyle: .actionSheet
         )
         sheet.view.tintColor = FeaturedCSSTheme.blue
 
-        sheet.addAction(UIAlertAction(title: "🌐 Tất cả nguồn đang bật (Gộp chung)", style: .default) { [weak self] _ in
+        sheet.addAction(UIAlertAction(title: "🌐 All Enabled Sources (Merged)", style: .default) { [weak self] _ in
             guard let self else { return }
             self.currentFilter = .allEnabled
             self.loadAppsForCurrentFilter(forceRefresh: false)
@@ -3320,11 +3320,11 @@ private extension FeaturedViewController
             })
         }
 
-        sheet.addAction(UIAlertAction(title: "➕ Quản lý / Thêm nguồn JSON mới...", style: .default) { [weak self] _ in
+        sheet.addAction(UIAlertAction(title: "➕ Manage / Add New JSON Source...", style: .default) { [weak self] _ in
             self?.openSourcesHubManager()
         })
 
-        sheet.addAction(UIAlertAction(title: "Đóng", style: .cancel))
+        sheet.addAction(UIAlertAction(title: "Close", style: .cancel))
         if let popover = sheet.popoverPresentationController {
             popover.sourceView = self.view
             popover.sourceRect = CGRect(x: self.view.bounds.midX, y: 100, width: 1, height: 1)
@@ -3509,8 +3509,8 @@ private extension FeaturedViewController
     {
         if let errorMsg = notification.userInfo?["error"] as? String,
            self.isViewLoaded && self.view.window != nil {
-            let alert = UIAlertController(title: "Lỗi tải file IPA", message: errorMsg, preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "Đóng", style: .cancel))
+            let alert = UIAlertController(title: "IPA Download Failed", message: errorMsg, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "Close", style: .cancel))
             present(alert, animated: true)
         }
         refreshVisibleHeaderState()
@@ -3569,12 +3569,12 @@ private extension FeaturedViewController
     {
         if FeaturedIPADownloadCenter.shared.activeProgress(for: app) != nil {
             let alert = UIAlertController(
-                title: "Đang tải \(app.name)",
-                message: "Bạn có muốn hủy tải file IPA này không?",
+                title: "Downloading \(app.name)",
+                message: "Do you want to cancel this IPA download?",
                 preferredStyle: .alert
             )
-            alert.addAction(UIAlertAction(title: "Tiếp tục tải", style: .cancel))
-            alert.addAction(UIAlertAction(title: "Hủy tải", style: .destructive) { _ in
+            alert.addAction(UIAlertAction(title: "Continue Download", style: .cancel))
+            alert.addAction(UIAlertAction(title: "Cancel Download", style: .destructive) { _ in
                 FeaturedIPADownloadCenter.shared.cancelDownload(for: app)
             })
             present(alert, animated: true)
@@ -3592,8 +3592,8 @@ private extension FeaturedViewController
     func switchToMyAppsAndSignIPA(fileURL: URL, appName: String)
     {
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
-            let alert = UIAlertController(title: "Không tìm thấy file IPA", message: "File IPA đã bị xóa. Vui lòng tải lại.", preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "Đóng", style: .cancel))
+            let alert = UIAlertController(title: "IPA File Not Found", message: "The IPA file was deleted. Please download it again.", preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "Close", style: .cancel))
             present(alert, animated: true)
             collectionView.reloadData()
             return
@@ -3623,7 +3623,7 @@ extension FeaturedViewController
 {
     override func scrollViewDidScroll(_ scrollView: UIScrollView)
     {
-        // Nếu người dùng đang kéo tay lướt lên/lướt xuống trong khi khung tìm kiếm nổi đang mở -> thu gọn ngay về lại Icon Tìm kiếm
+        // If the user drags up/down while the floating search box is expanded -> immediately collapse back to Search Icon
         if scrollView.isTracking && self.compactFloatingBar.isSearchExpanded {
             self.compactFloatingBar.collapseToIconsOnly(animated: true)
         }
@@ -3632,8 +3632,8 @@ extension FeaturedViewController
 
     override func scrollViewWillBeginDragging(_ scrollView: UIScrollView)
     {
-        // Khi người dùng bắt đầu chạm tay lướt lên hoặc lướt xuống tìm app:
-        // Hạ bàn phím và nếu khung tìm kiếm nổi đang mở thì thu về lại Icon Tìm kiếm bên phải
+        // When the user starts dragging up or down to browse apps:
+        // Dismiss active keyboards, and if the floating search box is open, collapse it back to the right Search Icon
         if scrollView.isTracking {
             dismissActiveKeyboards()
             if self.compactFloatingBar.isSearchExpanded {
@@ -3680,7 +3680,7 @@ extension FeaturedViewController
 }
 
 // ============================================================================
-// MARK: - 🔗 GIỮ NGUYÊN @IBSegueAction ĐỂ TƯƠNG THÍCH 100% VỚI MAIN.STORYBOARD
+// MARK: - 🔗 KEEP @IBSegueAction INTACT FOR 100% MAIN.STORYBOARD COMPATIBILITY
 // ============================================================================
 
 private extension FeaturedViewController
