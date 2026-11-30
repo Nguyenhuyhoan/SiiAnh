@@ -10,12 +10,12 @@
 import SwiftUI
 import Minimuxer
 
-// MARK: - 🎨 BỘ GIAO DIỆN CHUẨN CSS THEME (ĐỒNG BỘ 100% VỚI TOÀN BỘ ỨNG DỤNG & CHỮ ĐEN TUYỀN)
+// MARK: - 🎨 STANDARD CSS THEME PALETTE (100% SYNCED ACROSS THE ENTIRE APP & PURE BLACK TEXT)
 private enum CustomizationsCSSTheme {
     static let white = Color.white
-    static let pureBlack = Color.black                                               // #000000 (Chữ đen tuyền độ tương phản tuyệt đối)
-    static let light = Color(red: 245/255, green: 248/255, blue: 255/255)            // #f5f8ff (Đồng bộ innerRowBackground)
-    static let border = Color(red: 220/255, green: 226/255, blue: 236/255)           // #dce2ec (Viền chuẩn toàn hệ thống)
+    static let pureBlack = Color.black                                               // #000000 (Pure black text for absolute contrast)
+    static let light = Color(red: 245/255, green: 248/255, blue: 255/255)            // #f5f8ff (Synced with innerRowBackground)
+    static let border = Color(red: 220/255, green: 226/255, blue: 236/255)           // #dce2ec (System-wide standard border)
     static let innerBorder = Color(red: 222/255, green: 229/255, blue: 240/255)      // #dee5f0
     static let blue = Color(red: 0/255, green: 123/255, blue: 255/255)               // #007bff
     static let purple = Color(red: 111/255, green: 66/255, blue: 193/255)            // #6f42c1
@@ -25,7 +25,7 @@ private enum CustomizationsCSSTheme {
     static let darkText = Color.black                                                // #000000
     static let secondaryText = Color.black                                           // #000000
 
-    // Gradient Background (#f3e0ff -> #e0f7ff) giống hệt CSSGradientBackgroundView
+    // Gradient Background (#f3e0ff -> #e0f7ff) identical to CSSGradientBackgroundView
     static let bgGradientStart = Color(red: 243/255, green: 224/255, blue: 255/255)
     static let bgGradientEnd = Color(red: 224/255, green: 247/255, blue: 255/255)
 
@@ -62,7 +62,7 @@ private enum CustomizationsCSSTheme {
     static let cardShadow = Color(red: 0/255, green: 123/255, blue: 255/255).opacity(0.09)
 }
 
-// MARK: - Hiệu ứng nhấn nút thu nhỏ mượt mà chuẩn toàn hệ thống
+// MARK: - Smooth system-wide press-shrink bounce button style
 private struct CustomizationsBounceButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -114,17 +114,17 @@ struct UserCustomizationsView: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 20) {
-                // Khối Hero Banner đồng bộ với Tab Cài đặt
+                // Hero Banner synced with the Settings Tab
                 heroBannerView
 
-                // Section 1: DỮ LIỆU ĐỊNH DANH ANISETTE
+                // Section 1: ANISETTE PROVISIONING DATA
                 VStack(alignment: .leading, spacing: 10) {
-                    sectionHeader(title: "DỮ LIỆU ĐỊNH DANH ANISETTE", icon: "person.badge.shield.checkmark.fill")
+                    sectionHeader(title: "ANISETTE PROVISIONING DATA", icon: "person.badge.shield.checkmark.fill")
                     
                     sectionCard {
                         toggleRow(
-                            title: "Anisette trực tiếp trên thiết bị",
-                            subtitle: "Chạy trình giả lập định danh ngay trên máy thay vì dùng máy chủ từ xa",
+                            title: "On-Device Anisette",
+                            subtitle: "Run the provisioning emulator directly on-device instead of using a remote server",
                             isOn: Binding(
                                 get: { useOnDeviceAnisette },
                                 set: { newValue in
@@ -139,11 +139,11 @@ struct UserCustomizationsView: View {
                         NavigationLink(destination: AnisetteDataView()) {
                             HStack(spacing: 12) {
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text("Cấu hình máy khách Anisette")
+                                    Text("Anisette Client Configuration")
                                         .font(.system(size: 15.5, weight: .bold))
                                         .foregroundColor(CustomizationsCSSTheme.pureBlack)
                                         .fixedSize(horizontal: false, vertical: true)
-                                    Text("Xem và quản lý thông tin định danh thiết bị cùng dữ liệu cấp phép Anisette")
+                                    Text("View and manage device identity headers and Anisette provisioning data")
                                         .font(.system(size: 12.2, weight: .medium))
                                         .foregroundColor(CustomizationsCSSTheme.pureBlack)
                                         .fixedSize(horizontal: false, vertical: true)
@@ -172,10 +172,10 @@ struct UserCustomizationsView: View {
                         } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text("Đặt lại dữ liệu adi.pb")
+                                    Text("Reset adi.pb Data")
                                         .font(.system(size: 15.5, weight: .bold))
                                         .foregroundColor(CustomizationsCSSTheme.magenta)
-                                    Text("Xoá dữ liệu cấp phép Anisette cục bộ khỏi Chuỗi khóa bảo mật")
+                                    Text("Remove local Anisette provisioning data from the Keychain")
                                         .font(.system(size: 12.2, weight: .medium))
                                         .foregroundColor(CustomizationsCSSTheme.pureBlack)
                                 }
@@ -197,15 +197,15 @@ struct UserCustomizationsView: View {
                     }
                 }
 
-                // Section 2: CÀI ĐẶT CHUNG
+                // Section 2: GENERAL SETTINGS
                 generalSection
 
-                // Section 3: XÁC MINH ỨNG DỤNG
+                // Section 3: APP VERIFICATION
                 VStack(alignment: .leading, spacing: 10) {
-                    sectionHeader(title: "XÁC MINH ỨNG DỤNG", icon: "checkmark.shield.fill")
+                    sectionHeader(title: "APP VERIFICATION", icon: "checkmark.shield.fill")
                     
                     sectionCard {
-                        toggleRow(title: "Tắt tất cả bước xác minh", isOn: Binding(
+                        toggleRow(title: "Disable All Verifications", isOn: Binding(
                             get: { appVerificationDisabled },
                             set: { newValue in
                                 appVerificationDisabled = newValue
@@ -216,7 +216,7 @@ struct UserCustomizationsView: View {
                         divider
                         
                         Group {
-                            toggleRow(title: "Kiểm tra Mã định danh gói (ID ứng dụng)", isOn: Binding(
+                            toggleRow(title: "Verify Bundle Identifier (App ID)", isOn: Binding(
                                 get: { isBundleIDVerificationEnabled },
                                 set: { newValue in
                                     isBundleIDVerificationEnabled = newValue
@@ -226,7 +226,7 @@ struct UserCustomizationsView: View {
                             
                             divider
                             
-                            toggleRow(title: "Kiểm tra phiên bản hệ điều hành iOS", isOn: Binding(
+                            toggleRow(title: "Verify iOS Version", isOn: Binding(
                                 get: { isiOSVersionVerificationEnabled },
                                 set: { newValue in
                                     isiOSVersionVerificationEnabled = newValue
@@ -236,7 +236,7 @@ struct UserCustomizationsView: View {
                             
                             divider
                             
-                            toggleRow(title: "Kiểm tra phiên bản ứng dụng", isOn: Binding(
+                            toggleRow(title: "Verify App Version", isOn: Binding(
                                 get: { isAppVersionVerificationEnabled },
                                 set: { newValue in
                                     isAppVersionVerificationEnabled = newValue
@@ -246,7 +246,7 @@ struct UserCustomizationsView: View {
                             
                             divider
                             
-                            toggleRow(title: "Kiểm tra quyền truy cập ứng dụng", isOn: Binding(
+                            toggleRow(title: "Verify App Permissions", isOn: Binding(
                                 get: { !permissionCheckingDisabled },
                                 set: { newValue in
                                     permissionCheckingDisabled = !newValue
@@ -259,12 +259,12 @@ struct UserCustomizationsView: View {
                     }
                 }
 
-                // Section 4: LÀM MỚI QUA MẠNG DI ĐỘNG (4G/5G)
+                // Section 4: CELLULAR REFRESH (4G/5G)
                 cellularRefreshShortcutsSection
 
-                // Section 5: NHÂN KẾT NỐI MINIMUXER
+                // Section 5: MINIMUXER GATEWAY BACKEND
                 VStack(alignment: .leading, spacing: 10) {
-                    sectionHeader(title: "NHÂN KẾT NỐI MINIMUXER", icon: "cpu.fill")
+                    sectionHeader(title: "MINIMUXER GATEWAY BACKEND", icon: "cpu.fill")
                     
                     sectionCard {
                         ForEach(GatewayBackend.allCases, id: \.self) { backend in
@@ -321,31 +321,31 @@ struct UserCustomizationsView: View {
                 animateHero = true
             }
         }
-        .alert("Cần Khởi Động Lại", isPresented: $showAnisetteRestartConfirmation) {
-            SwiftUI.Button("Khởi động lại ngay", role: .destructive) {
+        .alert("Restart Required", isPresented: $showAnisetteRestartConfirmation) {
+            SwiftUI.Button("Restart Now", role: .destructive) {
                 Task {
                     await AuthManager.shared.signOut(keepCertificate: true, keepAnisetteData: false)
                     UserDefaults.standard.useOnDeviceAnisette = useOnDeviceAnisette
                     exit(0)
                 }
             }
-            SwiftUI.Button("Huỷ", role: .cancel) {
+            SwiftUI.Button("Cancel", role: .cancel) {
                 useOnDeviceAnisette = UserDefaults.standard.useOnDeviceAnisette
             }
         } message: {
-            Text("Việc thay đổi cấu hình Anisette sẽ làm mất hiệu lực dữ liệu Anisette hiện tại và tài khoản của bạn sẽ được đăng xuất.\n\nThao tác này yêu cầu khởi động lại ứng dụng, bạn có muốn tiếp tục không?")
+            Text("Changing your Anisette configuration will invalidate your current Anisette data and sign you out of your account.\n\nThis action requires restarting the app. Do you want to continue?")
         }
-        .alert("Cần Khởi Động Lại", isPresented: $showBackendRestartConfirmation) {
-            SwiftUI.Button("Khởi động lại ngay", role: .destructive) {
+        .alert("Restart Required", isPresented: $showBackendRestartConfirmation) {
+            SwiftUI.Button("Restart Now", role: .destructive) {
                 if let newBackend = pendingBackendOption {
                     applyBackendChange(newBackend, restartRequired: true)
                 }
             }
-            SwiftUI.Button("Huỷ", role: .cancel) {
+            SwiftUI.Button("Cancel", role: .cancel) {
                 pendingBackendOption = nil
             }
         } message: {
-            Text("Thay đổi nhân kết nối Minimuxer yêu cầu khởi động lại SideStore. Nếu nhấn Huỷ, thay đổi sẽ không được lưu.")
+            Text("Changing the Minimuxer gateway backend requires restarting SideStore. If you tap Cancel, your change will not be saved.")
         }
         .alert(
             editDialog?.title ?? "",
@@ -358,13 +358,13 @@ struct UserCustomizationsView: View {
                 #if !os(tvOS)
                 .keyboardType(editDialog?.keyboardType ?? .default)
                 #endif
-            SwiftUI.Button("Lưu") {
+            SwiftUI.Button("Save") {
                 if let dialog = editDialog {
                     dialog.onSave(editingValueText)
                 }
                 editDialog = nil
             }
-            SwiftUI.Button("Huỷ", role: .cancel) {
+            SwiftUI.Button("Cancel", role: .cancel) {
                 editDialog = nil
             }
         } message: {
@@ -375,7 +375,7 @@ struct UserCustomizationsView: View {
         }
     }
 
-    // MARK: - 🌈 HERO BANNER CHUẨN TAB CÀI ĐẶT (ĐỒNG BỘ KÍNH MỜ & VÒNG TRÒN TRANG TRÍ)
+    // MARK: - 🌈 HERO BANNER MATCHING SETTINGS TAB (SYNCED FROSTED GLASS & DECORATIVE CIRCLE)
     private var heroBannerView: some View {
         ZStack(alignment: .topTrailing) {
             Circle()
@@ -394,14 +394,14 @@ struct UserCustomizationsView: View {
                             .foregroundColor(.white)
                     }
 
-                    Text("Tùy Chỉnh Người Dùng")
+                    Text("User Customizations")
                         .font(.system(size: 22, weight: .heavy, design: .rounded))
                         .foregroundColor(CustomizationsCSSTheme.white)
                         .multilineTextAlignment(.center)
                         .shadow(color: Color.black.opacity(0.28), radius: 4, x: 0, y: 2)
                 }
 
-                Text("Thiết lập chuyên sâu quy trình cài đặt, xác minh và làm mới ứng dụng")
+                Text("Advanced configuration for app installation, verification, and refresh workflows")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundColor(CustomizationsCSSTheme.white.opacity(0.96))
                     .multilineTextAlignment(.center)
@@ -422,7 +422,7 @@ struct UserCustomizationsView: View {
         .offset(y: animateHero ? 0 : -10)
     }
 
-    // MARK: - 🧩 THÀNH PHẦN GIAO DIỆN CHUẨN CSS TAB CÀI ĐẶT (ĐỒNG BỘ ICON BOX & GẠCH CHÂN GRADIENT 38x3.5PT)
+    // MARK: - 🧩 STANDARD CSS UI COMPONENTS MATCHING SETTINGS TAB (SYNCED ICON BOX & 38x3.5PT GRADIENT UNDERLINE)
 
     private func sectionHeader(title: String, icon: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -487,16 +487,16 @@ struct UserCustomizationsView: View {
         .frame(minHeight: 52)
     }
 
-    // MARK: - 📶 LÀM MỚI QUA MẠNG DI ĐỘNG (4G/5G)
+    // MARK: - 📶 CELLULAR REFRESH (4G/5G)
     @ViewBuilder
     private var cellularRefreshShortcutsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "LÀM MỚI QUA MẠNG DI ĐỘNG (4G/5G)", icon: "antenna.radiowaves.left.and.right")
+            sectionHeader(title: "CELLULAR REFRESH (4G/5G)", icon: "antenna.radiowaves.left.and.right")
 
             sectionCard {
                 toggleRow(
-                    title: "Làm mới qua mạng di động (4G/5G)",
-                    subtitle: "Tự động bật/tắt dữ liệu di động qua ứng dụng Phím tắt trong quá trình gia hạn",
+                    title: "Cellular Refresh (4G/5G)",
+                    subtitle: "Automatically toggle cellular data via the Shortcuts app during refresh",
                     isOn: Binding(
                         get: { isCellularRefreshEnabled },
                         set: { newValue in
@@ -509,20 +509,20 @@ struct UserCustomizationsView: View {
                 divider
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("2 phím tắt cần thiết để làm mới ứng dụng qua 4G:")
+                    Text("2 required shortcuts for refreshing apps over cellular:")
                         .font(.system(size: 13.5, weight: .bold))
                         .foregroundColor(CustomizationsCSSTheme.pureBlack)
 
                     HStack(spacing: 10) {
                         shortcutBadgeButton(
-                            label: "Bật 4G",
+                            label: "Turn On Data",
                             shortcutName: turnOnDataShortcutName.isEmpty ? AppConstants.Shortcuts.defaultTurnOnDataShortcutName : turnOnDataShortcutName,
                             icon: "antenna.radiowaves.left.and.right",
                             action: openTurnOnShortcutDialog
                         )
 
                         shortcutBadgeButton(
-                            label: "Tắt 4G",
+                            label: "Turn Off Data",
                             shortcutName: turnOffDataShortcutName.isEmpty ? AppConstants.Shortcuts.defaultTurnOffDataShortcutName : turnOffDataShortcutName,
                             icon: "antenna.radiowaves.left.and.right.slash",
                             action: openTurnOffShortcutDialog
@@ -588,8 +588,8 @@ struct UserCustomizationsView: View {
     private func openTurnOnShortcutDialog() {
         editingValueText = turnOnDataShortcutName
         editDialog = EditDialogState(
-            title: "Tên phím tắt Bật mạng di động",
-            message: "Nhập tên chính xác của phím tắt Bật 4G trong ứng dụng Phím tắt (mặc định: TurnOnData)",
+            title: "Turn On Cellular Shortcut Name",
+            message: "Enter the exact name of the Turn On Cellular Data shortcut in the Shortcuts app (default: TurnOnData)",
             placeholder: AppConstants.Shortcuts.defaultTurnOnDataShortcutName,
             keyboardType: .default,
             onSave: { newValue in
@@ -605,8 +605,8 @@ struct UserCustomizationsView: View {
     private func openTurnOffShortcutDialog() {
         editingValueText = turnOffDataShortcutName
         editDialog = EditDialogState(
-            title: "Tên phím tắt Tắt mạng di động",
-            message: "Nhập tên chính xác của phím tắt Tắt 4G trong ứng dụng Phím tắt (mặc định: TurnOffData)",
+            title: "Turn Off Cellular Shortcut Name",
+            message: "Enter the exact name of the Turn Off Cellular Data shortcut in the Shortcuts app (default: TurnOffData)",
             placeholder: AppConstants.Shortcuts.defaultTurnOffDataShortcutName,
             keyboardType: .default,
             onSave: { newValue in
@@ -619,14 +619,14 @@ struct UserCustomizationsView: View {
         )
     }
 
-    // MARK: - ⚙️ CÀI ĐẶT CHUNG
+    // MARK: - ⚙️ GENERAL SETTINGS
     @ViewBuilder
     private var generalSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "CÀI ĐẶT CHUNG", icon: "gearshape.2.fill")
+            sectionHeader(title: "GENERAL SETTINGS", icon: "gearshape.2.fill")
             
             sectionCard {
-                toggleRow(title: "Tùy chỉnh tệp cấu hình Info.plist", isOn: Binding(
+                toggleRow(title: "Customize Info.plist", isOn: Binding(
                     get: { customizeInfoPlist },
                     set: { newValue in
                         customizeInfoPlist = newValue
@@ -636,8 +636,8 @@ struct UserCustomizationsView: View {
                 
                 divider
                 
-                /* [ĐÃ ẨN GIAO DIỆN: TÙY CHỈNH MÃ ĐỊNH DANH ỨNG DỤNG (ID) & TÙY CHỈNH TIỆN ÍCH MỞ RỘNG]
-                toggleRow(title: "Tùy chỉnh Mã định danh ứng dụng (ID)", isOn: Binding(
+                /* [HIDDEN UI: CUSTOMIZE APP IDENTIFIER (ID) & CUSTOMIZE APP EXTENSIONS]
+                toggleRow(title: "Customize App Identifier (ID)", isOn: Binding(
                     get: { customizeInfoPlist ? true : customizeAppId },
                     set: { newValue in
                         customizeAppId = newValue
@@ -649,9 +649,9 @@ struct UserCustomizationsView: View {
                 
                 divider
                 
-                // Nút chọn Tiện ích mở rộng dạng Viên thuốc (Capsule) mở rộng chứa trọn 1 hàng tiếng Việt
+                // Auto-expanding Capsule selector button for App Extensions on a single line
                 HStack(spacing: 10) {
-                    Text("Tùy chỉnh Tiện ích mở rộng")
+                    Text("Customize App Extensions")
                         .font(.system(size: 15.5, weight: .bold))
                         .foregroundColor(CustomizationsCSSTheme.pureBlack)
                         .lineLimit(2)
@@ -684,9 +684,9 @@ struct UserCustomizationsView: View {
                 divider
                 */
                 
-                // Nút chọn Chế độ nhập tệp mặc định dạng Viên thuốc (Capsule) mở rộng chứa trọn 1 hàng tiếng Việt
+                // Auto-expanding Capsule selector button for Default App Import Mode on a single line
                 HStack(spacing: 10) {
-                    Text("Chế độ nhập tệp mặc định")
+                    Text("Default App Import Mode")
                         .font(.system(size: 15.5, weight: .bold))
                         .foregroundColor(CustomizationsCSSTheme.pureBlack)
                         .lineLimit(2)
@@ -719,8 +719,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 toggleRow(
-                    title: "Xác nhận trước khi cài đặt ứng dụng",
-                    subtitle: "Hiển thị hộp thoại xác nhận trước khi cài đặt hoặc nhập tệp ứng dụng",
+                    title: "Confirm Before Installing Apps",
+                    subtitle: "Display a confirmation dialog before installing or importing app files",
                     isOn: Binding(
                         get: { isInstallConfirmationEnabled },
                         set: { newValue in
@@ -733,8 +733,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 toggleRow(
-                    title: "Xoá tùy chỉnh khi gỡ cài đặt",
-                    subtitle: "Đặt lại hồ sơ cấp phép, chứng chỉ tùy chỉnh và dữ liệu phụ khi xoá ứng dụng",
+                    title: "Clear Customizations on Uninstall",
+                    subtitle: "Reset provisioning profiles, custom certificates, and auxiliary data when removing an app",
                     isOn: Binding(
                         get: { isClearCustomizationsOnUninstallEnabled },
                         set: { newValue in
@@ -747,8 +747,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 toggleRow(
-                    title: "Tự động mở ứng dụng sau khi cài xong",
-                    subtitle: "Tự động khởi chạy ứng dụng ngay sau khi quá trình cài đặt hoàn tất",
+                    title: "Auto-Launch App After Install",
+                    subtitle: "Automatically launch the app as soon as installation completes",
                     isOn: Binding(
                         get: { isAutoLaunchAppAfterInstallEnabled },
                         set: { newValue in
@@ -761,8 +761,8 @@ struct UserCustomizationsView: View {
                 divider
                 
                 toggleRow(
-                    title: "Tự động sửa định danh Nhóm ứng dụng",
-                    subtitle: isFreeAccount ? "Bắt buộc đối với tài khoản nhà phát triển miễn phí" : "Tự động sửa lỗi lệch chữ hoa/thường trong Nhóm ứng dụng",
+                    title: "Auto-Fix App Group IDs",
+                    subtitle: isFreeAccount ? "Required for free developer accounts" : "Automatically fix case-sensitivity mismatches in App Group IDs",
                     isOn: Binding(
                         get: { isFreeAccount ? true : autoFixAppGroupIDs },
                         set: { newValue in
@@ -777,8 +777,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 toggleRow(
-                    title: "Tùy chỉnh Biểu tượng ứng dụng",
-                    subtitle: "Hỏi chọn biểu tượng thay thế trước khi cài đặt",
+                    title: "Customize App Icon",
+                    subtitle: "Prompt to choose an alternate icon before installation",
                     isOn: Binding(
                         get: { customizeAppIcon },
                         set: { newValue in
@@ -791,7 +791,7 @@ struct UserCustomizationsView: View {
         }
     }
 
-    // Nhãn nút chọn kiểu viên thuốc tự động mở rộng chiều ngang để chứa trọn chữ tiếng Việt trên 1 hàng duy nhất
+    // Capsule menu button label that expands horizontally to fit the full label cleanly on a single line
     private func capsuleMenuButtonLabel(text: String) -> some View {
         HStack(spacing: 6) {
             Text(text)
@@ -824,51 +824,51 @@ struct UserCustomizationsView: View {
             .padding(.horizontal, 20)
     }
 
-    // MARK: - 🌐 BỘ TỪ ĐIỂN VIỆT HÓA CÁC TÙY CHỌN TIẾNG ANH ĐỘNG TỪ HỆ THỐNG
+    // MARK: - 🌐 DISPLAY FORMATTER FOR DYNAMIC SYSTEM OPTIONS
     private func localizedOptionTitle(_ rawTitle: String) -> String {
         let trimmed = rawTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         let dictionary: [String: String] = [
             // AppExtensionCustomization & AppImportSourceMode
-            "Prompt User": "Hỏi người dùng",
-            "prompt user": "Hỏi người dùng",
-            "Use Main Profile": "Dùng hồ sơ chính",
-            "use main profile": "Dùng hồ sơ chính",
-            "Ask": "Hỏi người dùng",
-            "Always Ask": "Luôn hỏi",
-            "Prompt": "Hỏi người dùng",
-            "Keep": "Giữ nguyên",
-            "Keep All": "Giữ tất cả",
-            "Keep Extensions": "Giữ tiện ích",
-            "Remove": "Xoá bỏ",
-            "Remove All": "Xoá tất cả",
-            "Remove Extensions": "Xoá tiện ích",
-            "Register New": "Đăng ký hồ sơ mới",
-            "Create Separate Profiles": "Tạo hồ sơ riêng",
-            "Default": "Mặc định",
-            "Automatic": "Tự động",
-            "None": "Không dùng",
-            "Off": "Tắt",
-            "Disabled": "Đã tắt",
-            "Enabled": "Đã bật",
+            "Prompt User": "Prompt User",
+            "prompt user": "Prompt User",
+            "Use Main Profile": "Use Main Profile",
+            "use main profile": "Use Main Profile",
+            "Ask": "Prompt User",
+            "Always Ask": "Always Ask",
+            "Prompt": "Prompt User",
+            "Keep": "Keep",
+            "Keep All": "Keep All",
+            "Keep Extensions": "Keep Extensions",
+            "Remove": "Remove",
+            "Remove All": "Remove All",
+            "Remove Extensions": "Remove Extensions",
+            "Register New": "Register New Profiles",
+            "Create Separate Profiles": "Create Separate Profiles",
+            "Default": "Default",
+            "Automatic": "Automatic",
+            "None": "None",
+            "Off": "Off",
+            "Disabled": "Disabled",
+            "Enabled": "Enabled",
             
             // AppImportSourceMode
-            "Files": "Tệp (Files)",
-            "File": "Tệp tin",
-            "Files App": "Ứng dụng Tệp",
-            "URL": "Liên kết URL",
-            "Web URL": "Liên kết mạng",
-            "Link": "Liên kết",
-            "Both": "Hỏi người dùng"
+            "Files": "Files",
+            "File": "File",
+            "Files App": "Files App",
+            "URL": "Web URL",
+            "Web URL": "Web URL",
+            "Link": "Link",
+            "Both": "Prompt User"
         ]
         if let exactMatch = dictionary[trimmed] {
             return exactMatch
         }
         let lowercased = trimmed.lowercased()
         if lowercased == "prompt user" {
-            return "Hỏi người dùng"
+            return "Prompt User"
         }
         if lowercased == "use main profile" {
-            return "Dùng hồ sơ chính"
+            return "Use Main Profile"
         }
         return rawTitle
     }
@@ -876,45 +876,45 @@ struct UserCustomizationsView: View {
     private func localizedBackendTitle(_ rawTitle: String) -> String {
         let trimmed = rawTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         let dictionary: [String: String] = [
-            "Legacy": "Cổ điển (Legacy)",
-            "legacy": "Cổ điển (Legacy)",
-            "Modern": "Hiện đại (Modern)",
-            "modern": "Hiện đại (Modern)",
-            "Default": "Mặc định",
-            "Standard": "Tiêu chuẩn",
-            "Native": "Nguyên bản (Native)",
-            "Rust": "Nhân Rust",
-            "C": "Nhân C",
-            "Swift": "Nhân Swift",
-            "idevice": "Giao thức idevice",
-            "usbmuxd": "Giao thức usbmuxd"
+            "Legacy": "Legacy",
+            "legacy": "Legacy",
+            "Modern": "Modern",
+            "modern": "Modern",
+            "Default": "Default",
+            "Standard": "Standard",
+            "Native": "Native",
+            "Rust": "Rust Backend",
+            "C": "C Backend",
+            "Swift": "Swift Backend",
+            "idevice": "idevice Protocol",
+            "usbmuxd": "usbmuxd Protocol"
         ]
         return dictionary[trimmed] ?? rawTitle
     }
 
-    // MARK: - 🛠️ CÁC HÀM XỬ LÝ LOGIC HỆ THỐNG
+    // MARK: - 🛠️ SYSTEM LOGIC HANDLERS
     private func presentResetAdiDialog() {
         guard let top = UIApplication.shared.topViewController() else { return }
         let alertController = UIAlertController(
-            title: "Đặt lại dữ liệu adi.pb",
-            message: "Thao tác này sẽ đăng xuất ID Apple của bạn khỏi SideStore và xoá dữ liệu adi.pb đã cấp phép khỏi Chuỗi khóa bảo mật. Chứng chỉ ký hiện tại của bạn vẫn sẽ được giữ nguyên.",
+            title: "Reset adi.pb Data",
+            message: "This will sign your Apple ID out of SideStore and delete the provisioned adi.pb data from the Keychain. Your current signing certificate will remain intact.",
             preferredStyle: .alert
         )
         let contentVC = ResetAdiAlertViewController()
         alertController.setValue(contentVC, forKey: "contentViewController")
         
-        let cancelAction = UIAlertAction(title: "Huỷ", style: .cancel, handler: nil)
-        let resetAction = UIAlertAction(title: "Đặt lại & Đăng xuất", style: .destructive) { _ in
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel, handler: nil)
+        let resetAction = UIAlertAction(title: "Reset & Sign Out", style: .destructive) { _ in
             let keepHeaders = contentVC.isKeepHeadersChecked
             Task {
                 await AuthManager.shared.signOut(keepCertificate: true, keepAnisetteData: false, keepAnisetteHeaders: keepHeaders)
-                debugLog("Đã đặt lại adi.pb (giữ tiêu đề Anisette: \(keepHeaders)) và đăng xuất")
+                debugLog("Reset adi.pb (keep Anisette headers: \(keepHeaders)) and signed out")
                 if let topVC = UIApplication.shared.topViewController() {
                     let detail = keepHeaders
-                        ? "Đã đăng xuất ID Apple. Bây giờ bạn có thể đăng nhập lại với dữ liệu cấp phép mới."
-                        : "Đã đăng xuất ID Apple. Đã đặt lại adi.pb và cấu hình tiêu đề về mặc định."
+                        ? "Signed out of Apple ID. You can now sign back in with fresh provisioning data."
+                        : "Signed out of Apple ID. Reset adi.pb and restored header configuration to default."
                     ToastView(
-                        text: "Đã xoá dữ liệu adi.pb!",
+                        text: "Deleted adi.pb data!",
                         detailText: detail
                     ).show(in: topVC)
                 }
