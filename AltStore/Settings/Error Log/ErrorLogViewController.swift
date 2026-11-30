@@ -12,12 +12,12 @@ import CoreData
 import Nuke
 import SwiftUI
 
-// MARK: - 🎨 BỘ GIAO DIỆN CHUẨN CSS THEME (ĐỒNG BỘ 100% VỚI TOÀN BỘ ỨNG DỤNG & CHỮ ĐEN TUYỀN)
+// MARK: - 🎨 STANDARD CSS THEME PALETTE (100% APP-WIDE SYNC & PURE BLACK HIGH-CONTRAST TEXT)
 private struct ErrorLogCSSTheme {
     static let white = UIColor.white
-    static let pureBlack = UIColor.black                                                      // #000000 (Chữ đen tuyền độ tương phản tuyệt đối)
-    static let light = UIColor(red: 245/255, green: 248/255, blue: 255/255, alpha: 1.0)       // #f5f8ff (Đồng bộ innerRowBackground)
-    static let border = UIColor(red: 220/255, green: 226/255, blue: 236/255, alpha: 1.0)      // #dce2ec (Viền chuẩn toàn hệ thống)
+    static let pureBlack = UIColor.black                                                      // #000000 (Pure black text for maximum contrast)
+    static let light = UIColor(red: 245/255, green: 248/255, blue: 255/255, alpha: 1.0)       // #f5f8ff (Synced with innerRowBackground)
+    static let border = UIColor(red: 220/255, green: 226/255, blue: 236/255, alpha: 1.0)      // #dce2ec (System-wide standard border)
     static let innerBorder = UIColor(red: 222/255, green: 229/255, blue: 240/255, alpha: 1.0) // #dee5f0
     static let blue = UIColor(red: 0/255, green: 123/255, blue: 255/255, alpha: 1.0)          // #007bff (--primary-blue)
     static let purple = UIColor(red: 111/255, green: 66/255, blue: 193/255, alpha: 1.0)       // #6f42c1 (--primary-purple)
@@ -36,13 +36,13 @@ private struct ErrorLogCSSTheme {
 
     static let cornerRadius: CGFloat = 18.0
     static let innerCornerRadius: CGFloat = 14.0
-    /// Khoảng cách lề ngang chuẩn từ mép màn hình vào khung Banner & khung Lỗi
+    /// Standard horizontal inset from screen edge to the Hero Banner & Error Cards
     static let cardHorizontalInset: CGFloat = 16.0
-    /// Khoảng cách đệm từ viền khung lỗi vào chữ bên trong
+    /// Inner padding from the error card border to internal text content
     static let cardInnerPadding: CGFloat = 16.0
 }
 
-// MARK: - 🌈 LỚP NỀN GRADIENT CỐ ĐỊNH
+// MARK: - 🌈 PERSISTENT GRADIENT BACKGROUND VIEW
 private final class ErrorLogGradientBackgroundView: UIView {
     override class var layerClass: AnyClass {
         return CAGradientLayer.self
@@ -67,7 +67,7 @@ private final class ErrorLogGradientBackgroundView: UIView {
     }
 }
 
-// MARK: - ➖ THANH GẠCH CHÂN GRADIENT XANH - TÍM (38x3.5pt ĐỒNG BỘ TOÀN HỆ THỐNG)
+// MARK: - ➖ BLUE - PURPLE ACCENT UNDERLINE VIEW (38x3.5pt SYSTEM-WIDE SYNC)
 private final class ErrorLogAccentUnderlineView: UIView {
     override class var layerClass: AnyClass {
         return CAGradientLayer.self
@@ -111,13 +111,13 @@ final class ErrorLogViewController: UITableViewController
 
     private lazy var timeFormatter: DateFormatter = {
         let dateFormatter = DateFormatter()
-        dateFormatter.locale = Locale(identifier: "vi_VN")
+        dateFormatter.locale = Locale(identifier: "en_US")
         dateFormatter.dateStyle = .none
         dateFormatter.timeStyle = .short
         return dateFormatter
     }()
 
-    // Giữ nguyên @IBOutlet để Storyboard không bao giờ bị lỗi runtime
+    // Keep @IBOutlets intact so Storyboard connections never encounter runtime errors
     @IBOutlet private var exportLogButton: UIBarButtonItem?
     @IBOutlet private var clearLogButton: UIBarButtonItem!
 
@@ -133,19 +133,19 @@ final class ErrorLogViewController: UITableViewController
     {
         super.viewDidLoad()
         
-        // Khóa giao diện Light Mode chuẩn CSS để không bao giờ bị hệ thống ép về nền đen
+        // Lock interface to standard CSS Light Mode so the system never forces a dark background
         self.overrideUserInterfaceStyle = .light
         self.view.overrideUserInterfaceStyle = .light
         self.tableView.overrideUserInterfaceStyle = .light
         
-        // Ẩn tiêu đề mặc định để đồng bộ giao diện tràn viền với SettingsViewController
+        // Hide default navigation title to sync full-bleed layout with SettingsViewController
         self.title = nil
         self.navigationItem.title = nil
         #if !os(tvOS)
         self.navigationItem.largeTitleDisplayMode = .never
         #endif
         
-        // Đồng bộ lề ngang của TableView để cell.contentView trong kiểu .insetGrouped khớp 16pt với Banner
+        // Synchronize horizontal margins of TableView so cell.contentView in .insetGrouped matches the 16pt Banner inset
         self.tableView.cellLayoutMarginsFollowReadableWidth = false
         self.tableView.directionalLayoutMargins = NSDirectionalEdgeInsets(
             top: 0,
@@ -171,7 +171,7 @@ final class ErrorLogViewController: UITableViewController
             self.tableView.sectionHeaderTopPadding = 0
         }
         
-        // ✨ KÍCH HOẠT GIAO DIỆN CSS THEME & NÚT XOÁ TẤT CẢ GÓC TRÊN PHẢI ✨
+        // ✨ ACTIVATE CSS THEME UI & TOP-RIGHT CLEAR ALL BUTTON ✨
         self.applySmartWebCSSTheme()
     }
 
@@ -179,7 +179,7 @@ final class ErrorLogViewController: UITableViewController
         super.viewWillAppear(animated)
         self.navigationController?.setNavigationBarHidden(true, animated: animated)
         
-        // Làm mới dữ liệu từ viewContext để các lỗi vừa ghi từ backgroundContext hiện lên ngay lập tức
+        // Refresh objects from viewContext so errors newly logged from backgroundContext appear immediately
         DatabaseManager.shared.viewContext.refreshAllObjects()
         try? self.dataSource.fetchedResultsController.performFetch()
         self.tableView.reloadData()
@@ -219,26 +219,26 @@ final class ErrorLogViewController: UITableViewController
     }
 }
 
-// MARK: - ✨ HỆ THỐNG GIAO DIỆN CSS THEME & VIỆT HÓA THÔNG BÁO LỖI
+// MARK: - ✨ CSS THEME SYSTEM & ERROR MESSAGE FORMATTING
 private extension ErrorLogViewController
 {
     func applySmartWebCSSTheme() {
-        // 1. Đảm bảo nền Gradient sáng luôn hoạt động kể cả khi có hay không có dữ liệu
+        // 1. Ensure bright Gradient background stays active whether data is present or empty
         self.enforceBrightGradientBackground()
         self.tableView.separatorStyle = .none
 
-        // 2. Tạo Hero Banner gọn gàng
+        // 2. Build clean Hero Banner
         self.setupCSSHeroBanner()
     }
 
-    /// Hàm giữ cho nền sáng Gradient không bao giờ bị biến thành nền đen khi xóa hết nhật ký
+    /// Prevents the bright Gradient background from ever turning black when all logs are cleared
     func enforceBrightGradientBackground() {
-        // Màu nền fallback sáng phòng trường hợp backgroundView bị thay thế tạm thời
+        // Bright fallback background color in case backgroundView is temporarily swapped
         let fallbackBrightColor = UIColor(red: 235/255, green: 238/255, blue: 255/255, alpha: 1.0)
         self.view.backgroundColor = fallbackBrightColor
         self.tableView.backgroundColor = fallbackBrightColor
         
-        // Nếu dataSource đang gắn PlaceholderView làm backgroundView (khi danh sách trống)
+        // If dataSource attaches PlaceholderView as backgroundView (when list is empty)
         if let placeholder = self.tableView.backgroundView, !(placeholder is ErrorLogGradientBackgroundView) {
             placeholder.overrideUserInterfaceStyle = .light
             placeholder.backgroundColor = .clear
@@ -260,12 +260,12 @@ private extension ErrorLogViewController
         }
     }
 
-    /// Trang trí giao diện Placeholder (khi xóa hết nhật ký) hài hòa với nền sáng CSS & chữ đen tuyền
+    /// Styles the PlaceholderView (when all logs are cleared) to harmonize with the bright CSS background & pure black text
     func styleBrightPlaceholderView(_ placeholderView: PlaceholderView) {
         placeholderView.overrideUserInterfaceStyle = .light
         placeholderView.backgroundColor = .clear
         
-        // Lót trực tiếp nền Gradient sáng vào dưới đáy của PlaceholderView
+        // Embed the bright Gradient background directly underneath the PlaceholderView
         let bgTag = 991122
         if placeholderView.viewWithTag(bgTag) == nil {
             let gradientBg = ErrorLogGradientBackgroundView(frame: UIScreen.main.bounds)
@@ -274,8 +274,8 @@ private extension ErrorLogViewController
             placeholderView.insertSubview(gradientBg, at: 0)
         }
         
-        // Chỉnh màu chữ đen tuyền và xanh chủ đạo sắc nét trên nền sáng
-        placeholderView.textLabel.text = "✓ Hệ Thống Hoạt Động Ổn Định"
+        // Apply crisp primary blue and pure black text on the bright background
+        placeholderView.textLabel.text = "✓ System Running Smoothly"
         placeholderView.textLabel.textColor = ErrorLogCSSTheme.blue
         if let roundedDesc = UIFont.systemFont(ofSize: 19, weight: .heavy).fontDescriptor.withDesign(.rounded) {
             placeholderView.textLabel.font = UIFont(descriptor: roundedDesc, size: 19)
@@ -283,11 +283,11 @@ private extension ErrorLogViewController
             placeholderView.textLabel.font = UIFont.systemFont(ofSize: 19, weight: .heavy)
         }
         
-        placeholderView.detailTextLabel.text = "Nhật ký hiện đang trống.\nMọi sự cố phát sinh khi cài đặt IPA hoặc làm mới (Refresh) ứng dụng sẽ được ghi lại tại đây."
+        placeholderView.detailTextLabel.text = "The error log is currently empty.\nAny issues encountered while installing IPAs or refreshing apps will be recorded here."
         placeholderView.detailTextLabel.textColor = ErrorLogCSSTheme.pureBlack
         placeholderView.detailTextLabel.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
         
-        // Tạo thẻ Card trắng chuẩn CSS bao quanh cụm thông báo trống để chữ luôn rõ ràng, sang trọng
+        // Wrap the empty state message in a standard white CSS Card for clarity and polish
         if let stackView = placeholderView.textLabel.superview {
             let cardTag = 991133
             if placeholderView.viewWithTag(cardTag) == nil {
@@ -352,7 +352,7 @@ private extension ErrorLogViewController
         clipView.layer.insertSublayer(gradient, at: 0)
         self.heroGradientLayer = gradient
 
-        // Vòng tròn kính mờ trang trí góc trên bên phải đồng bộ
+        // Synchronized decorative frosted circle in top-right corner
         let decorCircle = UIView()
         decorCircle.translatesAutoresizingMaskIntoConstraints = false
         decorCircle.backgroundColor = UIColor.white.withAlphaComponent(0.12)
@@ -360,7 +360,7 @@ private extension ErrorLogViewController
         decorCircle.isUserInteractionEnabled = false
         clipView.addSubview(decorCircle)
 
-        // Hàng Tiêu đề + Icon kính mờ
+        // Title Row + Frosted Icon Badge
         let titleStack = UIStackView()
         titleStack.translatesAutoresizingMaskIntoConstraints = false
         titleStack.axis = .horizontal
@@ -381,7 +381,7 @@ private extension ErrorLogViewController
         
         let titleLabel = UILabel()
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.text = "Nhật Ký Lỗi Hệ Thống"
+        titleLabel.text = "System Error Log"
         if let roundedDesc = UIFont.systemFont(ofSize: 22, weight: .heavy).fontDescriptor.withDesign(.rounded) {
             titleLabel.font = UIFont(descriptor: roundedDesc, size: 22)
         } else {
@@ -399,7 +399,7 @@ private extension ErrorLogViewController
         
         let subLabel = UILabel()
         subLabel.translatesAutoresizingMaskIntoConstraints = false
-        subLabel.text = "Theo dõi và chẩn đoán chi tiết các sự cố phát sinh khi cài đặt IPA hoặc làm mới ứng dụng"
+        subLabel.text = "Monitor and diagnose detailed issues encountered during IPA installation or app refresh"
         subLabel.font = UIFont.systemFont(ofSize: 13, weight: .semibold)
         subLabel.textColor = ErrorLogCSSTheme.white.withAlphaComponent(0.96)
         subLabel.textAlignment = .center
@@ -449,7 +449,7 @@ private extension ErrorLogViewController
         self.tableView.tableHeaderView = headerContainer
     }
 
-    // MARK: - 🗑️ NÚT ICON XOÁ TẤT CẢ TRÊN CÙNG BÊN PHẢI (ĐỐI XỨNG VỚI NÚT BACK TRÁI)
+    // MARK: - 🗑️ TOP-RIGHT FLOATING CLEAR ALL ICON BUTTON (SYMMETRIC WITH LEFT BACK BUTTON)
     func setupFloatingClearAllButton() {
         guard let nav = self.navigationController else { return }
         if self.floatingClearAllButton == nil {
@@ -461,7 +461,7 @@ private extension ErrorLogViewController
             btn.tintColor = ErrorLogCSSTheme.danger
             btn.backgroundColor = ErrorLogCSSTheme.white.withAlphaComponent(0.95)
             
-            // Nút tròn nhỏ 34x34 cố định góc trên bên phải, đối xứng hoàn toàn với nút Back
+            // Compact 34x34 circular button fixed at top-right, completely symmetric with the Back button
             btn.layer.cornerRadius = 17
             btn.layer.borderWidth = 1.0
             btn.layer.borderColor = ErrorLogCSSTheme.border.cgColor
@@ -506,14 +506,14 @@ private extension ErrorLogViewController
         }
         
         let alertController = UIAlertController(
-            title: "Xóa toàn bộ nhật ký lỗi?",
-            message: "Thao tác này sẽ xóa vĩnh viễn tất cả lịch sử báo lỗi cài đặt IPA và làm mới ứng dụng.",
+            title: "Clear All Error Logs?",
+            message: "This action will permanently delete all IPA installation and app refresh error history.",
             preferredStyle: .actionSheet
         )
         alertController.popoverPresentationController?.sourceView = sender
         alertController.popoverPresentationController?.sourceRect = sender.bounds
-        alertController.addAction(UIAlertAction(title: "Hủy", style: .cancel, handler: nil))
-        alertController.addAction(UIAlertAction(title: "Xóa tất cả nhật ký", style: .destructive) { [weak self] _ in
+        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        alertController.addAction(UIAlertAction(title: "Clear All Logs", style: .destructive) { [weak self] _ in
             Task {
                 await self?.clearLoggedErrors()
                 await MainActor.run {
@@ -525,132 +525,114 @@ private extension ErrorLogViewController
         self.present(alertController, animated: true)
     }
 
-    // MARK: - 🇻🇳 BỘ DỊCH THÔNG MINH CÁC LỖI CÀI IPA & REFRESH SANG TIẾNG VIỆT
-    func resolveVietnameseFailureTitle(for loggedError: LoggedError) -> String {
-        // Ưu tiên tiêu đề tiếng Việt đã được PipelineExecutor lưu sẵn trong userInfo
+    // MARK: - 🌐 SMART ERROR TITLE & DESCRIPTION FORMATTER FOR IPA INSTALL & REFRESH ERRORS
+    func resolveLocalizedFailureTitle(for loggedError: LoggedError) -> String {
+        // Prioritize custom failure titles stored by PipelineExecutor in userInfo
         if let customFailure = (loggedError.userInfo[NSLocalizedFailureErrorKey] as? String) ??
                                (loggedError.userInfo[NSLocalizedFailureReasonErrorKey] as? String),
            !customFailure.isEmpty {
-            return self.translateErrorFailureTitle(customFailure)
+            return self.formatErrorFailureTitle(customFailure)
         }
-        return self.translateErrorFailureTitle(loggedError.localizedFailure)
+        return self.formatErrorFailureTitle(loggedError.localizedFailure)
     }
 
-    func translateErrorFailureTitle(_ text: String?) -> String {
+    func formatErrorFailureTitle(_ text: String?) -> String {
         guard let text = text, !text.isEmpty else {
-            return "Thao tác thất bại"
+            return "Operation Failed"
         }
         
-        var translated = text
+        var formatted = text
         let exactDictionary: [String: String] = [
-            "Operation Failed": "Thao tác thất bại",
-            "Failed to Refresh App": "Không thể làm mới ứng dụng",
-            "Failed to Refresh Apps": "Không thể làm mới các ứng dụng",
-            "Failed to Install App": "Không thể cài đặt ứng dụng (IPA)",
-            "Failed to Sideload App": "Không thể cài đặt ứng dụng (Sideload)",
-            "Failed to Update App": "Không thể cập nhật ứng dụng",
-            "Failed to Activate App": "Không thể kích hoạt ứng dụng",
-            "Failed to Deactivate App": "Không thể hủy kích hoạt ứng dụng",
-            "Failed to Backup App": "Không thể sao lưu ứng dụng",
-            "Failed to Restore App": "Không thể khôi phục ứng dụng",
-            "Failed to Enable JIT": "Không thể kích hoạt JIT",
-            "Failed to Remove App": "Không thể gỡ bỏ ứng dụng",
-            "Failed to Sign App": "Không thể ký chứng chỉ ứng dụng",
-            "Failed to Verify App": "Không thể xác minh gói IPA",
-            "Failed to Fetch Source": "Không thể tải dữ liệu nguồn (Source)",
-            "Failed to Log In": "Đăng nhập tài khoản thất bại",
-            "Failed to Sign In": "Đăng nhập ID Apple thất bại"
+            "Operation Failed": "Operation Failed",
+            "Failed to Refresh App": "Failed to Refresh App",
+            "Failed to Refresh Apps": "Failed to Refresh Apps",
+            "Failed to Install App": "Failed to Install App (IPA)",
+            "Failed to Sideload App": "Failed to Sideload App",
+            "Failed to Update App": "Failed to Update App",
+            "Failed to Activate App": "Failed to Activate App",
+            "Failed to Deactivate App": "Failed to Deactivate App",
+            "Failed to Backup App": "Failed to Backup App",
+            "Failed to Restore App": "Failed to Restore App",
+            "Failed to Enable JIT": "Failed to Enable JIT",
+            "Failed to Remove App": "Failed to Remove App",
+            "Failed to Sign App": "Failed to Sign App",
+            "Failed to Verify App": "Failed to Verify IPA Package",
+            "Failed to Fetch Source": "Failed to Fetch Source",
+            "Failed to Log In": "Account Sign-In Failed",
+            "Failed to Sign In": "Apple ID Sign-In Failed"
         ]
         
-        if let exact = exactDictionary[translated] {
+        if let exact = exactDictionary[formatted] {
             return exact
         }
         
-        // Xử lý mẫu "<Action> <AppName> Failed" từ LoggedError.localizedFailure
-        if translated.hasSuffix(" Failed") {
-            let withoutSuffix = String(translated.dropLast(" Failed".count))
+        // Handle "<Action> <AppName> Failed" pattern from LoggedError.localizedFailure
+        if formatted.hasSuffix(" Failed") {
+            let withoutSuffix = String(formatted.dropLast(" Failed".count))
             let actionPrefixes: [(String, String)] = [
-                ("Install ", "Lỗi cài đặt "),
-                ("Resign ", "Lỗi ký lại "),
-                ("Update ", "Lỗi cập nhật "),
-                ("Refresh ", "Lỗi làm mới "),
-                ("Activate ", "Lỗi kích hoạt "),
-                ("Deactivate ", "Lỗi tắt kích hoạt "),
-                ("Backup ", "Lỗi sao lưu "),
-                ("Restore ", "Lỗi khôi phục "),
-                ("Remove ", "Lỗi gỡ cài đặt "),
-                ("Enable JIT for ", "Lỗi bật JIT cho ")
+                ("Install ", "Failed to Install "),
+                ("Resign ", "Failed to Resign "),
+                ("Update ", "Failed to Update "),
+                ("Refresh ", "Failed to Refresh "),
+                ("Activate ", "Failed to Activate "),
+                ("Deactivate ", "Failed to Deactivate "),
+                ("Backup ", "Failed to Backup "),
+                ("Restore ", "Failed to Restore "),
+                ("Remove ", "Failed to Remove "),
+                ("Enable JIT for ", "Failed to Enable JIT for ")
             ]
-            for (enPrefix, viPrefix) in actionPrefixes {
-                if withoutSuffix.hasPrefix(enPrefix) {
-                    let appName = withoutSuffix.dropFirst(enPrefix.count)
-                    return viPrefix + appName
+            for (rawPrefix, cleanPrefix) in actionPrefixes {
+                if withoutSuffix.hasPrefix(rawPrefix) {
+                    let appName = withoutSuffix.dropFirst(rawPrefix.count)
+                    return cleanPrefix + appName
                 }
             }
         }
         
         let prefixReplacements: [(String, String)] = [
-            ("Failed to Refresh ", "Lỗi làm mới "),
-            ("Failed to Install ", "Lỗi cài đặt "),
-            ("Failed to Sideload ", "Lỗi cài đặt IPA "),
-            ("Failed to Update ", "Lỗi cập nhật "),
-            ("Failed to Activate ", "Lỗi kích hoạt "),
-            ("Failed to Deactivate ", "Lỗi tắt kích hoạt "),
-            ("Failed to Backup ", "Lỗi sao lưu "),
-            ("Failed to Restore ", "Lỗi khôi phục "),
-            ("Failed to Remove ", "Lỗi gỡ cài đặt "),
-            ("Failed to Enable JIT for ", "Lỗi bật JIT cho "),
-            ("Could not install ", "Không thể cài đặt "),
-            ("Could not refresh ", "Không thể làm mới ")
+            ("Could not install ", "Failed to Install "),
+            ("Could not refresh ", "Failed to Refresh ")
         ]
         
-        for (enPrefix, viPrefix) in prefixReplacements {
-            if translated.hasPrefix(enPrefix) {
-                translated = viPrefix + translated.dropFirst(enPrefix.count)
+        for (oldPrefix, newPrefix) in prefixReplacements {
+            if formatted.hasPrefix(oldPrefix) {
+                formatted = newPrefix + formatted.dropFirst(oldPrefix.count)
                 break
             }
         }
         
-        return translated
+        return formatted
     }
 
-    func translateErrorDescriptionText(_ text: String) -> String {
+    func formatErrorDescriptionText(_ text: String) -> String {
         var result = text
         let phraseReplacements: [(String, String)] = [
-            ("The operation couldn’t be completed.", "Thao tác không thể hoàn tất."),
-            ("The operation couldn't be completed.", "Thao tác không thể hoàn tất."),
-            ("Could not connect to server.", "Không thể kết nối tới máy chủ."),
-            ("The Internet connection appears to be offline.", "Kết nối mạng có vẻ đang bị ngắt."),
-            ("A server with the specified hostname could not be found.", "Không tìm thấy máy chủ với tên miền được chỉ định."),
-            ("The request timed out.", "Yêu cầu kết nối đã quá thời gian chờ (Timeout)."),
-            ("Make sure you are connected to Wi-Fi and your VPN/StosVPN/LocalDevVPN is enabled.", "Hãy đảm bảo bạn đang bật Wi-Fi và đã kết nối VPN (StosVPN / WireGuard / LocalDevVPN)."),
-            ("Unable to connect to device.", "Không thể kết nối với thiết bị. Hãy kiểm tra lại VPN hoặc tệp Pairing."),
-            ("Invalid pairing file", "Tệp ghép đôi (Pairing file) không hợp lệ hoặc đã hết hạn"),
-            ("No pairing file found", "Không tìm thấy tệp ghép đôi (Pairing file)"),
-            ("Your session has expired. Please sign in again.", "Phiên đăng nhập ID Apple đã hết hạn. Vui lòng đăng nhập lại."),
-            ("Maximum number of App IDs reached", "Đã đạt giới hạn tối đa 10 App ID của tài khoản Apple miễn phí"),
-            ("You cannot activate more than 3 apps", "Tài khoản miễn phí không thể kích hoạt quá 3 ứng dụng cùng lúc"),
-            ("The app is invalid.", "Tệp ứng dụng (.ipa) không hợp lệ hoặc bị hỏng."),
-            ("Failed to verify code signature", "Xác thực chữ ký số (Code Signature) thất bại"),
-            ("Certificate has been revoked", "Chứng chỉ phát triển đã bị thu hồi (Revoked)"),
-            ("Anisette error", "Lỗi máy chủ xác thực Anisette"),
-            ("Failed to fetch Anisette data", "Không thể lấy dữ liệu xác thực Anisette")
+            ("Unable to connect to device.", "Unable to connect to device. Please check your VPN connection or Pairing file."),
+            ("Invalid pairing file", "Invalid or expired pairing file"),
+            ("No pairing file found", "No pairing file found"),
+            ("Maximum number of App IDs reached", "Maximum limit of 10 App IDs reached for a free Apple Developer account"),
+            ("You cannot activate more than 3 apps", "Free accounts cannot have more than 3 active apps simultaneously"),
+            ("The app is invalid.", "The application package (.ipa) is invalid or corrupted."),
+            ("Failed to verify code signature", "Code signature verification failed"),
+            ("Certificate has been revoked", "Development certificate has been revoked"),
+            ("Anisette error", "Anisette authentication server error"),
+            ("Failed to fetch Anisette data", "Failed to fetch Anisette authentication data")
         ]
         
-        for (en, vi) in phraseReplacements {
-            result = result.replacingOccurrences(of: en, with: vi)
+        for (source, enhanced) in phraseReplacements {
+            result = result.replacingOccurrences(of: source, with: enhanced)
         }
         return result
     }
 
-    // MARK: - 🃏 BÓC TÁCH VÀ ÁP DỤNG CARD CSS CHO TỪNG DÒNG LỖI (RỘNG BẰNG BANNER + CHỮ ĐEN TUYỀN)
+    // MARK: - 🃏 APPLY CSS CARD STYLING TO EACH ERROR CELL (MATCHING BANNER WIDTH + PURE BLACK TEXT)
     func styleInnerCardOfErrorCell(_ cell: ErrorLogTableViewCell, at indexPath: IndexPath, totalRows: Int) {
         cell.backgroundColor = .clear
         cell.contentView.backgroundColor = .clear
         cell.contentView.clipsToBounds = false
         cell.clipsToBounds = false
         
-        // 1. Căn lề bên trong Cell rộng rãi, cách đều mép khung lỗi để các chữ nhỏ không bị sát lề
+        // 1. Set generous inner margins inside Cell so text never crowds the card borders
         cell.preservesSuperviewLayoutMargins = false
         cell.contentView.preservesSuperviewLayoutMargins = false
         let innerPadding = ErrorLogCSSTheme.cardInnerPadding
@@ -661,7 +643,7 @@ private extension ErrorLogViewController
             trailing: innerPadding
         )
         
-        // 2. Tạo khung Card trắng có chiều rộng bằng đúng khung chứa chữ "Nhật Ký Lỗi Hệ Thống"
+        // 2. Create white Card container matching the exact width of the "System Error Log" Hero Banner
         let cardTag = 8899
         let cardView: UIView
         if let existing = cell.contentView.viewWithTag(cardTag) {
@@ -675,7 +657,7 @@ private extension ErrorLogViewController
             cardView = newCard
         }
         
-        // Neo trực tiếp chiều rộng của khung lỗi theo tableView.frameLayoutGuide (cách lề 16pt)
+        // Anchor error card width directly to tableView.frameLayoutGuide (16pt horizontal inset)
         let widthConstraintID = "ErrorCardExactBannerWidth"
         if !self.tableView.constraints.contains(where: { $0.identifier == widthConstraintID && ($0.firstItem === cardView || $0.secondItem === cardView) }) {
             let lead = cardView.leadingAnchor.constraint(equalTo: self.tableView.frameLayoutGuide.leadingAnchor, constant: ErrorLogCSSTheme.cardHorizontalInset)
@@ -723,7 +705,7 @@ private extension ErrorLogViewController
         cell.layer.shadowRadius = 14
         cell.layer.shadowOpacity = 0.08
         
-        // 3. Đường kẻ phân cách tinh tế giữa các lỗi trong cùng một ngày (căn theo cardView)
+        // 3. Subtle separator line between errors within the same date section (aligned to cardView)
         let sepTag = 8888
         cell.contentView.viewWithTag(sepTag)?.removeFromSuperview()
         if indexPath.row < totalRows - 1 {
@@ -740,30 +722,30 @@ private extension ErrorLogViewController
             ])
         }
         
-        // 4. Làm đẹp và căn lề thoáng cho các chữ bên trong Cell (Chữ đen tuyền #000000)
+        // 4. Typography & spacing refinements inside Cell (Pure black text #000000)
         cell.errorFailureLabel.textColor = ErrorLogCSSTheme.pureBlack
         cell.errorFailureLabel.font = UIFont.systemFont(ofSize: 16, weight: .bold)
         
         cell.dateLabel.textColor = ErrorLogCSSTheme.blue
         cell.dateLabel.font = UIFont.systemFont(ofSize: 12.5, weight: .bold)
         
-        // Tạo hiệu ứng Badge cho Mã lỗi (Error Code)
+        // Badge styling for Error Code
         cell.errorCodeLabel.textColor = ErrorLogCSSTheme.purple
         cell.errorCodeLabel.font = UIFont.monospacedSystemFont(ofSize: 11.5, weight: .bold)
         cell.errorCodeLabel.backgroundColor = ErrorLogCSSTheme.purple.withAlphaComponent(0.12)
         cell.errorCodeLabel.layer.cornerRadius = 7
         cell.errorCodeLabel.layer.masksToBounds = true
         
-        // Căn lề chuẩn cho phần chữ mô tả lỗi để thẳng hàng với tiêu đề và hiển thị đen tuyền rõ nét
+        // Proper alignment for error description text so it lines up with the title in crisp pure black
         cell.errorDescriptionTextView.textContainer.lineFragmentPadding = 0
         cell.errorDescriptionTextView.textContainerInset = UIEdgeInsets(top: 4, left: 2, bottom: 4, right: 2)
         cell.errorDescriptionTextView.textColor = ErrorLogCSSTheme.pureBlack
         cell.errorDescriptionTextView.font = UIFont.systemFont(ofSize: 13.8, weight: .medium)
-        cell.errorDescriptionTextView.moreButton.setTitle("Xem thêm", for: .normal)
+        cell.errorDescriptionTextView.moreButton.setTitle("Show More", for: .normal)
         cell.errorDescriptionTextView.moreButton.setTitleColor(ErrorLogCSSTheme.blue, for: .normal)
         cell.errorDescriptionTextView.moreButton.tintColor = ErrorLogCSSTheme.blue
         
-        // Bo góc chuẩn iOS cho Icon ứng dụng bị lỗi
+        // Standard iOS continuous corner radius for affected App Icon
         cell.appIconImageView.layer.cornerRadius = 13
         if #available(iOS 13.0, *) {
             cell.appIconImageView.layer.cornerCurve = .continuous
@@ -798,12 +780,12 @@ private extension ErrorLogViewController
             
             let cell = cell as! ErrorLogTableViewCell
             cell.dateLabel.text = self.timeFormatter.string(from: loggedError.date)
-            cell.errorFailureLabel.text = self.resolveVietnameseFailureTitle(for: loggedError)
+            cell.errorFailureLabel.text = self.resolveLocalizedFailureTitle(for: loggedError)
             cell.errorCodeLabel.text = "  \(loggedError.error.localizedErrorCode)  "
             
             let nsError = loggedError.error as NSError
             let rawDescription = [nsError.localizedDescription, nsError.localizedRecoverySuggestion].compactMap { $0 }.joined(separator: "\n\n")
-            let errorDescription = self.translateErrorDescriptionText(rawDescription)
+            let errorDescription = self.formatErrorDescriptionText(rawDescription)
             
             cell.errorDescriptionTextView.text = errorDescription
             cell.errorDescriptionTextView.maximumNumberOfLines = 5
@@ -891,7 +873,7 @@ private extension ErrorLogViewController
         }
     }
 
-    // Giữ lại @IBAction để đảm bảo an toàn kết nối với Storyboard nếu có
+    // Keep @IBAction to ensure safe Storyboard connection compatibility if present
     @IBAction func showConsoleLogs(_ sender: UIBarButtonItem) {
         let consoleLogView = ConsoleLogView(logURL: (UIApplication.shared.delegate as! AppDelegate).consoleLog.logFileURL)
         let consoleLogController = UIHostingController(rootView: consoleLogView)
@@ -911,13 +893,13 @@ private extension ErrorLogViewController
     @IBAction func clearLoggedErrors(_ sender: UIBarButtonItem)
     {
         let alertController = UIAlertController(
-            title: "Bạn có chắc chắn muốn xóa toàn bộ nhật ký lỗi?",
+            title: "Are you sure you want to clear all error logs?",
             message: nil,
             preferredStyle: .actionSheet
         )
         alertController.popoverPresentationController?.barButtonItem = sender
-        alertController.addAction(UIAlertAction(title: "Hủy", style: .cancel, handler: nil))
-        alertController.addAction(UIAlertAction(title: "Xóa tất cả nhật ký", style: .destructive) { _ in
+        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        alertController.addAction(UIAlertAction(title: "Clear All Logs", style: .destructive) { _ in
             Task {
                 await self.clearLoggedErrors()
                 await MainActor.run {
@@ -938,7 +920,7 @@ private extension ErrorLogViewController
         catch
         {
             let alertController = UIAlertController(
-                title: "Không thể xóa nhật ký lỗi",
+                title: "Failed to Clear Error Log",
                 message: error.localizedDescription,
                 preferredStyle: .alert
             )
@@ -953,7 +935,7 @@ private extension ErrorLogViewController
         let nsError = loggedError.error as NSError
         let rawMessage = [nsError.localizedDescription, nsError.localizedRecoverySuggestion].compactMap { $0 }.joined(separator: "\n\n")
         
-        UIPasteboard.general.string = self.translateErrorDescriptionText(rawMessage)
+        UIPasteboard.general.string = self.formatErrorDescriptionText(rawMessage)
         #endif
     }
 
@@ -1053,17 +1035,17 @@ extension ErrorLogViewController
     {
         let loggedError = self.dataSource.item(at: indexPath)
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
-            return UIMenu(title: "Tùy chọn lỗi", children: [
-                UIAction(title: "Sao chép nội dung lỗi", image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in
+            return UIMenu(title: "Error Options", children: [
+                UIAction(title: "Copy Error Message", image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in
                     self?.copyErrorMessage(for: loggedError)
                 },
-                UIAction(title: "Sao chép mã lỗi (Code)", image: UIImage(systemName: "number.square")) { [weak self] _ in
+                UIAction(title: "Copy Error Code", image: UIImage(systemName: "number.square")) { [weak self] _ in
                     self?.copyErrorCode(for: loggedError)
                 },
-                UIAction(title: "Tra cứu hướng dẫn sửa lỗi (FAQ)", image: UIImage(systemName: "magnifyingglass")) { [weak self] _ in
+                UIAction(title: "Look Up Error FAQ", image: UIImage(systemName: "magnifyingglass")) { [weak self] _ in
                     self?.searchFAQ(for: loggedError)
                 },
-                UIAction(title: "Xem chi tiết kỹ thuật", image: UIImage(systemName: "ellipsis.circle")) { [weak self] _ in
+                UIAction(title: "View Technical Details", image: UIImage(systemName: "ellipsis.circle")) { [weak self] _ in
                     self?.viewMoreDetails(for: loggedError)
                 },
             ])
@@ -1097,7 +1079,7 @@ extension ErrorLogViewController
     #if !os(tvOS)
     override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration?
     {
-        let deleteAction = UIContextualAction(style: .destructive, title: "Xóa") { [weak self] _, _, completion in
+        let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { [weak self] _, _, completion in
             guard let self = self else {
                 completion(false)
                 return
@@ -1140,11 +1122,11 @@ extension ErrorLogViewController
         
         if Calendar.current.isDateInToday(loggedError.date)
         {
-            return "Hôm nay"
+            return "Today"
         }
         else if Calendar.current.isDateInYesterday(loggedError.date)
         {
-            return "Hôm qua"
+            return "Yesterday"
         }
         else
         {
