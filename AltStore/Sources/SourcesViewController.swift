@@ -1,4 +1,3 @@
-
 //
 //  SourcesViewController.swift
 //  AltStore
@@ -6,7 +5,6 @@
 //  Created by Riley Testut on 3/17/20.
 //  Copyright © 2020 Riley Testut. All rights reserved.
 //
-
 @preconcurrency import UIKit
 import SwiftUI
 @preconcurrency import WebKit
@@ -14,28 +12,24 @@ import CoreData
 import ImageIO
 import Nuke
 
-// MARK: - 🎨 STANDARD CSS THEME PALETTE (CLASSIC BLUE-PURPLE THEME + NEW HERO BANNER ICON)
 private struct SourcesCSSTheme {
     static let white = UIColor.white
-    static let pureBlack = UIColor.black                                                      // #000000 (Pure black text for absolute contrast)
-    static let light = UIColor(red: 245/255, green: 248/255, blue: 255/255, alpha: 1.0)       // #f5f8ff (Synced with innerRowBackground)
-    static let border = UIColor(red: 220/255, green: 226/255, blue: 236/255, alpha: 1.0)      // #dce2ec (System-wide standard border)
-    static let innerBorder = UIColor(red: 222/255, green: 229/255, blue: 240/255, alpha: 1.0) // #dee5f0
-    static let blue = UIColor(red: 0/255, green: 123/255, blue: 255/255, alpha: 1.0)          // #007bff (--primary-blue)
-    static let purple = UIColor(red: 111/255, green: 66/255, blue: 193/255, alpha: 1.0)       // #6f42c1 (--primary-purple)
-    static let green = UIColor(red: 40/255, green: 167/255, blue: 69/255, alpha: 1.0)         // #28a745 (--primary-green)
-    static let magenta = UIColor(red: 255/255, green: 0/255, blue: 255/255, alpha: 1.0)       // #ff00ff
-    static let dark = UIColor.black                                                           // #000000
+    static let pureBlack = UIColor.black
+    static let light = UIColor(red: 245/255, green: 248/255, blue: 255/255, alpha: 1.0)
+    static let border = UIColor(red: 220/255, green: 226/255, blue: 236/255, alpha: 1.0)
+    static let innerBorder = UIColor(red: 222/255, green: 229/255, blue: 240/255, alpha: 1.0)
+    static let blue = UIColor(red: 0/255, green: 123/255, blue: 255/255, alpha: 1.0)
+    static let purple = UIColor(red: 111/255, green: 66/255, blue: 193/255, alpha: 1.0)
+    static let green = UIColor(red: 40/255, green: 167/255, blue: 69/255, alpha: 1.0)
+    static let magenta = UIColor(red: 255/255, green: 0/255, blue: 255/255, alpha: 1.0)
+    static let dark = UIColor.black
 
-    // Gradient Background (#f3e0ff -> #e0f7ff)
     static let bgGradientStart = UIColor(red: 243/255, green: 224/255, blue: 255/255, alpha: 1.0).cgColor
     static let bgGradientEnd = UIColor(red: 224/255, green: 247/255, blue: 255/255, alpha: 1.0).cgColor
 
-    // Hero Gradient (rgba(0,123,255,.95) -> rgba(111,66,193,.92))
     static let heroStart = UIColor(red: 0/255, green: 123/255, blue: 255/255, alpha: 0.95).cgColor
     static let heroEnd = UIColor(red: 111/255, green: 66/255, blue: 193/255, alpha: 0.92).cgColor
 
-    // Pink Gradient exclusively for the top "News & Fixes" Hero Icon
     static let pinkGradientStart = UIColor(red: 255/255, green: 90/255, blue: 165/255, alpha: 1.0).cgColor
     static let pinkGradientEnd = UIColor(red: 236/255, green: 38/255, blue: 143/255, alpha: 1.0).cgColor
 
@@ -43,7 +37,6 @@ private struct SourcesCSSTheme {
     static let innerCornerRadius: CGFloat = 14.0
     static let iPhoneImageCornerRadius: CGFloat = 22.0
 
-    /// Applies dual shadow styling (Ambient + Tinted Blue Glow) consistent across all screens
     static func applyCardStyle(to view: UIView, cornerRadius: CGFloat = SourcesCSSTheme.cornerRadius) {
         view.backgroundColor = SourcesCSSTheme.white
         view.layer.cornerRadius = cornerRadius
@@ -59,13 +52,12 @@ private struct SourcesCSSTheme {
     }
 }
 
-// MARK: - 🎬 VIDEO COMPONENTS 100% SYNCED WITH THE OVERVIEW TAB (NEWSVIEWCONTROLLER)
 private enum OverviewVideoCSSTheme {
-    static let primary = SwiftUI.Color(red: 0/255, green: 123/255, blue: 255/255)      // #007bff (--primary-blue)
-    static let secondary = SwiftUI.Color(red: 111/255, green: 66/255, blue: 193/255)   // #6f42c1 (--primary-purple)
-    static let green = SwiftUI.Color(red: 40/255, green: 167/255, blue: 69/255)        // #28a745 (--primary-green)
-    static let red = SwiftUI.Color(red: 220/255, green: 53/255, blue: 69/255)          // #dc3545 (--primary-red)
-    static let pureBlack = SwiftUI.Color(red: 0/255, green: 0/255, blue: 0/255)        // #000000
+    static let primary = SwiftUI.Color(red: 0/255, green: 123/255, blue: 255/255)
+    static let secondary = SwiftUI.Color(red: 111/255, green: 66/255, blue: 193/255)
+    static let green = SwiftUI.Color(red: 40/255, green: 167/255, blue: 69/255)
+    static let red = SwiftUI.Color(red: 220/255, green: 53/255, blue: 69/255)
+    static let pureBlack = SwiftUI.Color(red: 0/255, green: 0/255, blue: 0/255)
 
     static let heroStart = SwiftUI.Color(red: 0/255, green: 123/255, blue: 255/255).opacity(0.95)
     static let heroEnd = SwiftUI.Color(red: 111/255, green: 66/255, blue: 193/255).opacity(0.92)
@@ -117,7 +109,6 @@ private struct OverviewBounceButtonStyle: ButtonStyle {
     }
 }
 
-/// YouTube Video Thumbnail Downloader & Decoder on Background Thread + RAM Cache + Deduplicated Requests (Identical to NewsViewController)
 private final class OverviewVideoPosterCacheManager: @unchecked Sendable {
     static let shared = OverviewVideoPosterCacheManager()
     private let cache = NSCache<NSString, UIImage>()
@@ -214,7 +205,6 @@ private final class OverviewVideoPosterCacheManager: @unchecked Sendable {
     }
 }
 
-/// Shared WKProcessPool manager allowing WebView to open instantaneously on Play tap without scroll hitching
 @MainActor
 private final class OverviewWebKitWarmupPool {
     static let shared = OverviewWebKitWarmupPool()
@@ -314,9 +304,6 @@ private struct OverviewSkySectionCard<Content: SwiftUI.View>: SwiftUI.View {
     }
 }
 
-// MARK: - 🎬 ULTRA-SMOOTH 9:19.5 VERTICAL VIDEO FRAME (100% LAG-FREE SCROLLING - IDENTICAL TO NEWSVIEWCONTROLLER)
-/// While scrolling: Renders pre-decoded static Poster image from RAM (lightweight like a normal photo, avoiding WKWebView instantiation during scroll).
-/// When tapped: Immediately launches the YouTube player.
 private struct OverviewIPhone14VerticalVideoFrameView: SwiftUI.View {
     let videoID: String
     @State private var isPlayerActive: Bool = false
@@ -388,7 +375,6 @@ private struct OverviewIPhone14VerticalVideoFrameView: SwiftUI.View {
             }
         } label: {
             ZStack {
-                // Pre-decoded Video Poster Background Layer
                 GeometryReader { geo in
                     if let poster = posterImage {
                         SwiftUI.Image(uiImage: poster)
@@ -408,7 +394,6 @@ private struct OverviewIPhone14VerticalVideoFrameView: SwiftUI.View {
                     }
                 }
 
-                // Subtle dark overlay highlighting the Play button
                 LinearGradient(
                     colors: [
                         SwiftUI.Color.black.opacity(0.25),
@@ -419,7 +404,6 @@ private struct OverviewIPhone14VerticalVideoFrameView: SwiftUI.View {
                     endPoint: .bottom
                 )
 
-                // Center Play Button + Instruction Badge
                 VStack(spacing: 14) {
                     ZStack {
                         Circle()
@@ -464,7 +448,6 @@ private struct OverviewIPhone14VerticalVideoFrameView: SwiftUI.View {
     }
 }
 
-/// Embedded YouTube WebView optimized for 9:19.5 vertical frame (Loaded only when Play is tapped - Identical to NewsViewController)
 private struct OverviewYouTubeVerticalPlayerWebView: UIViewRepresentable {
     let videoID: String
     let isVisibleOnScreen: Bool
@@ -565,7 +548,6 @@ private struct OverviewYouTubeVerticalPlayerWebView: UIViewRepresentable {
     }
 }
 
-/// Video Tutorial Section adapted directly from `shortcutVideoGuideSection` in the Overview tab
 private struct OverviewVideoGuideSectionView: SwiftUI.View {
     let videoID: String
 
@@ -608,7 +590,6 @@ private struct OverviewVideoGuideSectionView: SwiftUI.View {
     }
 }
 
-/// UIKit Wrapper embedding the Overview tab's Video Section into the article detail StackView
 private final class OverviewHostedVideoSectionView: UIView {
     private let hostingController: UIHostingController<OverviewVideoGuideSectionView>
 
@@ -651,7 +632,6 @@ private final class OverviewHostedVideoSectionView: UIView {
     }
 }
 
-// MARK: - 🌈 FIXED GRADIENT BACKGROUND VIEW (NEVER TURNS WHITE WHEN SCROLLING DOWN)
 private final class SourcesGradientBackgroundView: UIView {
     override class var layerClass: AnyClass {
         return CAGradientLayer.self
@@ -675,7 +655,6 @@ private final class SourcesGradientBackgroundView: UIView {
     }
 }
 
-// MARK: - ➖ BLUE-PURPLE ACCENT UNDERLINE VIEW (38x3.5pt SYNCED WITH CLASSIC THEME)
 private final class SourcesAccentUnderlineView: UIView {
     override class var layerClass: AnyClass {
         return CAGradientLayer.self
@@ -701,7 +680,6 @@ private final class SourcesAccentUnderlineView: UIView {
     }
 }
 
-// MARK: - 🖼️ AUTO-RESIZING GRADIENT BORDER CONTAINER FOR IMAGES (BLUE-PURPLE CLASSIC THEME)
 private final class GradientBorderContainerView: UIView {
     override class var layerClass: AnyClass {
         return CAGradientLayer.self
@@ -730,14 +708,12 @@ private final class GradientBorderContainerView: UIView {
     }
 }
 
-// Keep this class intact so Storyboard never throws a missing class error when loading Nibs
 @objc(SourcesFooterView)
 private final class SourcesFooterView: TextCollectionReusableView {
     @IBOutlet var activityIndicatorView: UIActivityIndicatorView!
     @IBOutlet var textView: UITextView!
 }
 
-// MARK: - 📚 DATA MODELS & GITHUB GUIDE PARSER
 private struct GuideContentBlock: Hashable {
     enum BlockType: Hashable {
         case text(String)
@@ -816,7 +792,6 @@ private enum GuideParser {
         case downloadLink(URL)
     }
 
-    /// Strips leading numbers (e.g., "1.", "2)", "Step 1:") or bullet characters to normalize into a clean bullet point
     static func stripLeadingNumberOrBullet(from line: String) -> String {
         var cleaned = line.trimmingCharacters(in: .whitespacesAndNewlines)
         let pattern = #"^(?:(?:\d+[\.\)\:\-]?)|(?:[•\-\*\+]))\s*"#
@@ -826,7 +801,6 @@ private enum GuideParser {
         return cleaned.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    /// Cleans leading or trailing punctuation attached to URLs extracted from plain text
     static func cleanCandidateURLString(_ raw: String) -> String {
         var cleaned = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         let leadingChars = CharacterSet(charactersIn: "<>\"'()[]{}")
@@ -838,12 +812,10 @@ private enum GuideParser {
         return cleaned.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    /// Automatically normalizes all GitHub URL formats (`github.com/.../blob/...`, `github.com/.../raw/...`, `raw.githubusercontent.com/...`) for direct download
     static func convertToRawGitHubURL(_ urlString: String) -> URL? {
         var cleaned = cleanCandidateURLString(urlString)
         guard !cleaned.isEmpty else { return nil }
 
-        // 1. Convert https://github.com/user/repo/blob/branch/path -> https://raw.githubusercontent.com/user/repo/branch/path
         if cleaned.contains("github.com") {
             cleaned = cleaned
                 .replacingOccurrences(of: "http://github.com/", with: "https://github.com/")
@@ -862,7 +834,6 @@ private enum GuideParser {
             }
         }
 
-        // 2. Normalize raw.githubusercontent.com links containing /refs/heads/ or ?raw=true
         if cleaned.contains("raw.githubusercontent.com") {
             cleaned = cleaned.replacingOccurrences(of: "/refs/heads/", with: "/")
         }
@@ -885,7 +856,6 @@ private enum GuideParser {
         return nil
     }
 
-    /// Extracts standard Video ID from all YouTube URL formats (watch?v=, youtu.be/, shorts/, embed/, live/)
     static func extractYouTubeVideoID(from urlString: String) -> String? {
         let cleaned = cleanCandidateURLString(urlString)
         guard let url = URL(string: cleaned),
@@ -933,7 +903,6 @@ private enum GuideParser {
         return nil
     }
 
-    /// Checks whether a URL points to an image hosted on GitHub
     static func extractGitHubImageURL(from urlString: String) -> URL? {
         let cleaned = cleanCandidateURLString(urlString)
         guard cleaned.lowercased().hasPrefix("http://") || cleaned.lowercased().hasPrefix("https://"),
@@ -958,7 +927,6 @@ private enum GuideParser {
         return nil
     }
 
-    /// Classifies any http/https URL into: GitHub Image, YouTube Video, or Download Button
     private static func classifyURL(from rawCandidate: String) -> DetectedLinkType? {
         let cleaned = cleanCandidateURLString(rawCandidate)
         guard cleaned.lowercased().hasPrefix("http://") || cleaned.lowercased().hasPrefix("https://"),
@@ -966,17 +934,14 @@ private enum GuideParser {
             return nil
         }
 
-        // 1. Prioritize checking YouTube Video URLs first
         if let ytID = extractYouTubeVideoID(from: cleaned) {
             return .youtubeVideo(ytID)
         }
 
-        // 2. Check GitHub Image URLs
         if let ghImageURL = extractGitHubImageURL(from: cleaned) {
             return .githubImage(ghImageURL)
         }
 
-        // 3. Other links: Convert non-image GitHub file links to raw URLs for direct downloading; otherwise preserve original URL
         let lower = cleaned.lowercased()
         if (lower.contains("github.com") || lower.contains("githubusercontent.com")),
            (lower.contains("/blob/") || lower.contains("/raw/")),
@@ -993,14 +958,12 @@ private enum GuideParser {
         return nil
     }
 
-    /// Parses the entire `huongdan.txt` file content and sorts articles by the number preceding `TTT` in descending order
     static func parse(_ rawText: String) -> [GuideArticle] {
         let normalized = rawText
             .replacingOccurrences(of: "\r\n", with: "\n")
             .replacingOccurrences(of: "\r", with: "\n")
         let lines = normalized.components(separatedBy: "\n")
 
-        // Regex matching headers like: "1TTT: Guide Title..." or "25TTT: ..."
         let headerPattern = #"^\s*(\d+)\s*TTT\s*:\s*(.+)$"#
         let headerRegex = try? NSRegularExpression(pattern: headerPattern, options: [.caseInsensitive])
 
@@ -1034,7 +997,6 @@ private enum GuideParser {
                 currentLines = []
             } else {
                 let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
-                // Ignore trailing punctuation filler lines such as "….,,,"
                 if !trimmed.isEmpty && trimmed.range(of: #"^[.,…\s]+$"#, options: .regularExpression) != nil {
                     continue
                 }
@@ -1046,11 +1008,9 @@ private enum GuideParser {
 
         finalizeCurrentArticle()
 
-        // Sort descending: Articles with the highest number before TTT appear first
         return articles.sorted { $0.orderNumber > $1.orderNumber }
     }
 
-    /// Separates plain text, GitHub image links, YouTube links, and download links into distinct blocks
     private static func parseContentBlocks(from lines: [String]) -> [GuideContentBlock] {
         var blocks: [GuideContentBlock] = []
         var currentTextBuffer: [String] = []
@@ -1082,14 +1042,12 @@ private enum GuideParser {
         for line in lines {
             let strippedLine = stripLeadingNumberOrBullet(from: line)
 
-            // Case 1: The entire line is a single URL
             if let directLink = classifyURL(from: strippedLine) {
                 flushTextBuffer()
                 appendDetectedLink(directLink)
                 continue
             }
 
-            // Case 2: The text line contains inline URLs
             let nsLine = line as NSString
             let matches = inlineURLRegex?.matches(in: line, options: [], range: NSRange(location: 0, length: nsLine.length)) ?? []
 
@@ -1132,7 +1090,6 @@ private enum GuideParser {
     }
 }
 
-// MARK: - 🏷️ STANDARD TOP HERO HEADER VIEW (CLASSIC LAYOUT + NEW "NEWS & FIXES" ICON BADGE)
 private final class GuidesHeroHeaderView: UIView {
     private let heroCard = UIView()
     private let heroClipView = UIView()
@@ -1162,7 +1119,6 @@ private final class GuidesHeroHeaderView: UIView {
     private func setupViews() {
         backgroundColor = .clear
 
-        // 1. Hero Card 100% synced with CSSHeroBannerView in NewsViewController
         heroCard.translatesAutoresizingMaskIntoConstraints = false
         heroCard.layer.cornerRadius = SourcesCSSTheme.cornerRadius
         if #available(iOS 13.0, tvOS 13.0, *) {
@@ -1188,14 +1144,12 @@ private final class GuidesHeroHeaderView: UIView {
         heroGradient.endPoint = CGPoint(x: 1, y: 1)
         heroClipView.layer.insertSublayer(heroGradient, at: 0)
 
-        // Decorative glow circle at the top-right corner
         decorCircle.translatesAutoresizingMaskIntoConstraints = false
         decorCircle.backgroundColor = UIColor.white.withAlphaComponent(0.12)
         decorCircle.layer.cornerRadius = 60
         decorCircle.isUserInteractionEnabled = false
         heroClipView.addSubview(decorCircle)
 
-        // Title Row + Top "News & Fixes" Icon Badge
         let titleStack = UIStackView()
         titleStack.translatesAutoresizingMaskIntoConstraints = false
         titleStack.axis = .horizontal
@@ -1250,7 +1204,6 @@ private final class GuidesHeroHeaderView: UIView {
         heroClipView.addSubview(subLabel)
         heroCard.addSubview(heroClipView)
 
-        // 2. Section Title + Icon Box + 38x3.5pt Blue-Purple Gradient Underline
         sectionIconBox.translatesAutoresizingMaskIntoConstraints = false
         sectionIconBox.backgroundColor = SourcesCSSTheme.blue.withAlphaComponent(0.14)
         sectionIconBox.layer.cornerRadius = 7
@@ -1270,7 +1223,7 @@ private final class GuidesHeroHeaderView: UIView {
         if let roundedSecDesc = UIFont.systemFont(ofSize: 15, weight: .heavy).fontDescriptor.withDesign(.rounded) {
             sectionTitleLabel.font = UIFont(descriptor: roundedSecDesc, size: 15)
         } else {
-            sectionTitleLabel.font = UIFont(ofSize: 15, weight: .heavy)
+            sectionTitleLabel.font = UIFont.systemFont(ofSize: 15, weight: .heavy)
         }
 
         underlineView.translatesAutoresizingMaskIntoConstraints = false
@@ -1368,13 +1321,6 @@ private final class GuidesHeroHeaderView: UIView {
     }
 }
 
-private extension UIFont {
-    static func UIFont(ofSize size: CGFloat, weight: UIFont.Weight) -> UIKit.UIFont {
-        return UIKit.UIFont.systemFont(ofSize: size, weight: weight)
-    }
-}
-
-// MARK: - 🗂️ GUIDE TOPIC ROW CELL (CLASSIC CARD CELL DESIGN + RICH METADATA TAGS)
 private final class GuideTopicRowCell: UITableViewCell {
     static let reuseIdentifier = "GuideTopicRowCell"
 
@@ -1416,11 +1362,9 @@ private final class GuideTopicRowCell: UITableViewCell {
         contentView.backgroundColor = .clear
         selectionStyle = .none
 
-        // Standard white CSS Card
         cardView.translatesAutoresizingMaskIntoConstraints = false
         SourcesCSSTheme.applyCardStyle(to: cardView, cornerRadius: SourcesCSSTheme.cornerRadius)
 
-        // Left Badge (Classic Blue-Purple Gradient Badge)
         badgeContainer.translatesAutoresizingMaskIntoConstraints = false
         badgeContainer.layer.cornerRadius = 14
         if #available(iOS 13.0, tvOS 13.0, *) {
@@ -1442,26 +1386,23 @@ private final class GuideTopicRowCell: UITableViewCell {
         badgeIconView.contentMode = .scaleAspectFit
 
         badgeNumberLabel.translatesAutoresizingMaskIntoConstraints = false
-        badgeNumberLabel.font = UIKit.UIFont.systemFont(ofSize: 12.5, weight: .heavy)
+        badgeNumberLabel.font = UIFont.systemFont(ofSize: 12.5, weight: .heavy)
         badgeNumberLabel.textColor = SourcesCSSTheme.white
         badgeNumberLabel.textAlignment = .center
 
         badgeContainer.addSubview(badgeIconView)
         badgeContainer.addSubview(badgeNumberLabel)
 
-        // Main Title (Pure Black #000000)
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.font = UIKit.UIFont.systemFont(ofSize: 16.5, weight: .bold)
+        titleLabel.font = UIFont.systemFont(ofSize: 16.5, weight: .bold)
         titleLabel.textColor = SourcesCSSTheme.pureBlack
         titleLabel.numberOfLines = 2
 
-        // Summary Subtitle (Crisp Pure Black)
         subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
-        subtitleLabel.font = UIKit.UIFont.systemFont(ofSize: 13.2, weight: .medium)
+        subtitleLabel.font = UIFont.systemFont(ofSize: 13.2, weight: .medium)
         subtitleLabel.textColor = SourcesCSSTheme.pureBlack
         subtitleLabel.numberOfLines = 1
 
-        // Metadata Tags Bar
         metaStackView.translatesAutoresizingMaskIntoConstraints = false
         metaStackView.axis = .horizontal
         metaStackView.spacing = 6
@@ -1475,7 +1416,6 @@ private final class GuideTopicRowCell: UITableViewCell {
         metaStackView.addArrangedSubview(stepsTagLabel)
         metaStackView.addArrangedSubview(imagesTagLabel)
 
-        // Right Chevron Indicator
         chevronContainer.translatesAutoresizingMaskIntoConstraints = false
         chevronContainer.backgroundColor = SourcesCSSTheme.light
         chevronContainer.layer.cornerRadius = 15
@@ -1538,7 +1478,7 @@ private final class GuideTopicRowCell: UITableViewCell {
     }
 
     private func styleTagLabel(_ label: UILabel, bgColor: UIColor, textColor: UIColor) {
-        label.font = UIKit.UIFont.systemFont(ofSize: 10.5, weight: .heavy)
+        label.font = UIFont.systemFont(ofSize: 10.5, weight: .heavy)
         label.textColor = textColor
         label.backgroundColor = bgColor
         label.layer.cornerRadius = 7
@@ -1591,7 +1531,6 @@ private final class GuideTopicRowCell: UITableViewCell {
     }
 }
 
-// MARK: - 📱 STYLED IMAGE VIEW WITH FULL 4-EDGE BOLD GRADIENT BORDER
 private final class GuideStyledImageView: UIView {
     private let outerShadowContainer = UIView()
     private let borderContainer = GradientBorderContainerView()
@@ -1663,7 +1602,7 @@ private final class GuideStyledImageView: UIView {
 
         errorLabel.translatesAutoresizingMaskIntoConstraints = false
         errorLabel.text = "Unable to load illustration image"
-        errorLabel.font = UIKit.UIFont.systemFont(ofSize: 13.5, weight: .semibold)
+        errorLabel.font = UIFont.systemFont(ofSize: 13.5, weight: .semibold)
         errorLabel.textColor = SourcesCSSTheme.pureBlack
         errorLabel.textAlignment = .center
         errorLabel.isHidden = true
@@ -1671,7 +1610,7 @@ private final class GuideStyledImageView: UIView {
         retryButton.translatesAutoresizingMaskIntoConstraints = false
         retryButton.setTitle("  Retry Loading Image  ", for: .normal)
         retryButton.setTitleColor(SourcesCSSTheme.white, for: .normal)
-        retryButton.titleLabel?.font = UIKit.UIFont.systemFont(ofSize: 12.5, weight: .bold)
+        retryButton.titleLabel?.font = UIFont.systemFont(ofSize: 12.5, weight: .bold)
         retryButton.backgroundColor = SourcesCSSTheme.blue
         retryButton.layer.cornerRadius = 14
         retryButton.isHidden = true
@@ -1796,7 +1735,6 @@ private final class GuideStyledImageView: UIView {
     }
 }
 
-// MARK: - ⬇️ PROMINENT 3D GRADIENT DOWNLOAD BUTTON (VIBRANT BLUE-PURPLE, CRISP WHITE TEXT, SPRING PRESS EFFECT)
 private final class ProminentGradientDownloadButton: UIControl {
     private let shadowWrap = UIView()
     private let gradientContainer = UIView()
@@ -1868,10 +1806,10 @@ private final class ProminentGradientDownloadButton: UIControl {
         spinner.hidesWhenStopped = true
 
         titleLabel.text = "Tap Here to Download"
-        if let roundedDesc = UIKit.UIFont.systemFont(ofSize: 17, weight: .heavy).fontDescriptor.withDesign(.rounded) {
-            titleLabel.font = UIKit.UIFont(descriptor: roundedDesc, size: 17)
+        if let roundedDesc = UIFont.systemFont(ofSize: 17, weight: .heavy).fontDescriptor.withDesign(.rounded) {
+            titleLabel.font = UIFont(descriptor: roundedDesc, size: 17)
         } else {
-            titleLabel.font = UIKit.UIFont.systemFont(ofSize: 17, weight: .heavy)
+            titleLabel.font = UIFont.systemFont(ofSize: 17, weight: .heavy)
         }
         titleLabel.textColor = .white
         titleLabel.textAlignment = .center
@@ -1948,7 +1886,6 @@ private final class ProminentGradientDownloadButton: UIControl {
     }
 }
 
-// MARK: - ⬇️ DOWNLOAD ACTION CARD VIEW (PERSISTENT INSTRUCTION BANNER + PROMINENT DOWNLOAD BUTTON)
 private final class GuideDownloadActionCardView: UIView {
     private let downloadURL: URL
     private weak var hostViewController: UIViewController?
@@ -1956,12 +1893,10 @@ private final class GuideDownloadActionCardView: UIView {
     private let cardContainer = UIView()
     private let mainStack = UIStackView()
 
-    // Persistent instruction banner above the download button: "Once downloaded, select Save to Files to save the file"
     private let noticeBannerView = UIView()
     private let noticeIconView = UIImageView()
     private let noticeTextLabel = UILabel()
 
-    // Prominent download button: "Tap Here to Download" -> switches to "Downloading..." when tapped
     private let downloadButton = ProminentGradientDownloadButton()
 
     private var isDownloading = false
@@ -1988,7 +1923,6 @@ private final class GuideDownloadActionCardView: UIView {
         mainStack.axis = .vertical
         mainStack.spacing = 12
 
-        // 1. Persistent instruction banner above the download button
         noticeBannerView.translatesAutoresizingMaskIntoConstraints = false
         noticeBannerView.backgroundColor = SourcesCSSTheme.light
         noticeBannerView.layer.cornerRadius = SourcesCSSTheme.innerCornerRadius
@@ -2011,7 +1945,6 @@ private final class GuideDownloadActionCardView: UIView {
         noticeBannerView.addSubview(noticeIconView)
         noticeBannerView.addSubview(noticeTextLabel)
 
-        // 2. "Tap Here to Download" button directly below
         downloadButton.addTarget(self, action: #selector(handleDownloadButtonTap), for: .touchUpInside)
 
         NSLayoutConstraint.activate([
@@ -2055,7 +1988,7 @@ private final class GuideDownloadActionCardView: UIView {
         let result = NSMutableAttributedString(
             string: mainText,
             attributes: [
-                .font: UIKit.UIFont.systemFont(ofSize: 15.2, weight: .bold),
+                .font: UIFont.systemFont(ofSize: 15.2, weight: .bold),
                 .foregroundColor: SourcesCSSTheme.pureBlack,
                 .paragraphStyle: paragraph
             ]
@@ -2066,7 +1999,7 @@ private final class GuideDownloadActionCardView: UIView {
         if highlightRange.location != NSNotFound {
             result.addAttributes([
                 .foregroundColor: SourcesCSSTheme.blue,
-                .font: UIKit.UIFont.systemFont(ofSize: 15.5, weight: .heavy)
+                .font: UIFont.systemFont(ofSize: 15.5, weight: .heavy)
             ], range: highlightRange)
         }
 
@@ -2081,7 +2014,6 @@ private final class GuideDownloadActionCardView: UIView {
         generator.impactOccurred()
         #endif
 
-        // Crisp spring bounce animation and update title to "Downloading..."
         UIView.animate(withDuration: 0.12, animations: {
             self.downloadButton.transform = CGAffineTransform(scaleX: 0.95, y: 0.95)
         }) { _ in
@@ -2179,7 +2111,6 @@ private extension String {
     }
 }
 
-// MARK: - 🔍 FULL-SCREEN ZOOMABLE IMAGE PREVIEW CONTROLLER
 private final class GuideImagePreviewController: UIViewController, UIScrollViewDelegate {
     private let image: UIImage
     private let scrollView = UIScrollView()
@@ -2265,7 +2196,6 @@ private final class GuideImagePreviewController: UIViewController, UIScrollViewD
     }
 }
 
-// MARK: - 📖 GUIDE ARTICLE DETAIL VIEW CONTROLLER (CLASSIC THEME + OVERVIEW VIDEO PLAYER + DOWNLOAD ACTION CARD)
 private final class GuideArticleDetailViewController: UIViewController {
     private let article: GuideArticle
     private let scrollView = UIScrollView()
@@ -2372,7 +2302,6 @@ private final class GuideArticleDetailViewController: UIViewController {
         ])
     }
 
-    // Article Hero Banner
     private func setupHeroHeader() {
         heroCard.translatesAutoresizingMaskIntoConstraints = false
         heroCard.layer.cornerRadius = SourcesCSSTheme.cornerRadius
@@ -2409,7 +2338,7 @@ private final class GuideArticleDetailViewController: UIViewController {
         let badgePill = UILabel()
         badgePill.translatesAutoresizingMaskIntoConstraints = false
         badgePill.text = "  ✦ TOPIC #\(article.orderNumber)  "
-        badgePill.font = UIKit.UIFont.systemFont(ofSize: 11.5, weight: .heavy)
+        badgePill.font = UIFont.systemFont(ofSize: 11.5, weight: .heavy)
         badgePill.textColor = SourcesCSSTheme.blue
         badgePill.backgroundColor = SourcesCSSTheme.white
         badgePill.layer.cornerRadius = 10
@@ -2418,10 +2347,10 @@ private final class GuideArticleDetailViewController: UIViewController {
         let titleLabel = UILabel()
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         titleLabel.text = article.title
-        if let roundedDesc = UIKit.UIFont.systemFont(ofSize: 21, weight: .heavy).fontDescriptor.withDesign(.rounded) {
-            titleLabel.font = UIKit.UIFont(descriptor: roundedDesc, size: 21)
+        if let roundedDesc = UIFont.systemFont(ofSize: 21, weight: .heavy).fontDescriptor.withDesign(.rounded) {
+            titleLabel.font = UIFont(descriptor: roundedDesc, size: 21)
         } else {
-            titleLabel.font = UIKit.UIFont.systemFont(ofSize: 21, weight: .heavy)
+            titleLabel.font = UIFont.systemFont(ofSize: 21, weight: .heavy)
         }
         titleLabel.textColor = SourcesCSSTheme.white
         titleLabel.textAlignment = .center
@@ -2434,7 +2363,7 @@ private final class GuideArticleDetailViewController: UIViewController {
         let subLabel = UILabel()
         subLabel.translatesAutoresizingMaskIntoConstraints = false
         subLabel.text = "Workarounds are not guaranteed to succeed 100% of the time; please be patient and try multiple times if needed."
-        subLabel.font = UIKit.UIFont.systemFont(ofSize: 13, weight: .semibold)
+        subLabel.font = UIFont.systemFont(ofSize: 13, weight: .semibold)
         subLabel.textColor = SourcesCSSTheme.white.withAlphaComponent(0.95)
         subLabel.textAlignment = .center
         subLabel.numberOfLines = 0
@@ -2495,10 +2424,10 @@ private final class GuideArticleDetailViewController: UIViewController {
         primaryLabel.translatesAutoresizingMaskIntoConstraints = false
         primaryLabel.text = "GUIDE & TROUBLESHOOTING"
         primaryLabel.textColor = SourcesCSSTheme.blue
-        if let roundedDesc = UIKit.UIFont.systemFont(ofSize: 15, weight: .heavy).fontDescriptor.withDesign(.rounded) {
-            primaryLabel.font = UIKit.UIFont(descriptor: roundedDesc, size: 15)
+        if let roundedDesc = UIFont.systemFont(ofSize: 15, weight: .heavy).fontDescriptor.withDesign(.rounded) {
+            primaryLabel.font = UIFont(descriptor: roundedDesc, size: 15)
         } else {
-            primaryLabel.font = UIKit.UIFont.systemFont(ofSize: 15, weight: .heavy)
+            primaryLabel.font = UIFont.systemFont(ofSize: 15, weight: .heavy)
         }
 
         let underline = SourcesAccentUnderlineView()
@@ -2552,7 +2481,6 @@ private final class GuideArticleDetailViewController: UIViewController {
                 contentStackView.addArrangedSubview(imageViewCard)
 
             case .youtube(let videoID):
-                // Embeds the full Video section from the Overview tab (NewsViewController)
                 let overviewVideoView = OverviewHostedVideoSectionView(videoID: videoID, parentViewController: self)
                 contentStackView.addArrangedSubview(overviewVideoView)
 
@@ -2563,7 +2491,6 @@ private final class GuideArticleDetailViewController: UIViewController {
         }
     }
 
-    /// Creates a white Card containing instruction lines, replacing all leading numbers with clean bullet points
     private func makeTextCardView(for rawText: String) -> UIView {
         let card = UIView()
         card.translatesAutoresizingMaskIntoConstraints = false
@@ -2614,11 +2541,10 @@ private final class GuideArticleDetailViewController: UIViewController {
         row.layer.borderWidth = 1.0
         row.layer.borderColor = SourcesCSSTheme.innerBorder.cgColor
 
-        // Standard blue leading bullet dot
         let bulletDot = UILabel()
         bulletDot.translatesAutoresizingMaskIntoConstraints = false
         bulletDot.text = "•"
-        bulletDot.font = UIKit.UIFont.systemFont(ofSize: 22, weight: .black)
+        bulletDot.font = UIFont.systemFont(ofSize: 22, weight: .black)
         bulletDot.textColor = SourcesCSSTheme.blue
         bulletDot.textAlignment = .center
 
@@ -2644,7 +2570,6 @@ private final class GuideArticleDetailViewController: UIViewController {
         return row
     }
 
-    /// Automatically highlights `→` arrows in blue while keeping body text crisp pure black `#000000`
     private func styleHighlightedInstructionText(_ text: String) -> NSAttributedString {
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.lineSpacing = 4
@@ -2652,7 +2577,7 @@ private final class GuideArticleDetailViewController: UIViewController {
         let attr = NSMutableAttributedString(
             string: text,
             attributes: [
-                .font: UIKit.UIFont.systemFont(ofSize: 15.2, weight: .medium),
+                .font: UIFont.systemFont(ofSize: 15.2, weight: .medium),
                 .foregroundColor: SourcesCSSTheme.pureBlack,
                 .paragraphStyle: paragraphStyle
             ]
@@ -2665,7 +2590,7 @@ private final class GuideArticleDetailViewController: UIViewController {
             if found.location != NSNotFound {
                 attr.addAttributes([
                     .foregroundColor: SourcesCSSTheme.blue,
-                    .font: UIKit.UIFont.systemFont(ofSize: 16, weight: .heavy)
+                    .font: UIFont.systemFont(ofSize: 16, weight: .heavy)
                 ], range: found)
                 searchRange.location = found.location + found.length
                 searchRange.length = nsString.length - searchRange.location
@@ -2677,7 +2602,6 @@ private final class GuideArticleDetailViewController: UIViewController {
         return attr
     }
 
-    // Floating Back Button pinned at the top-left corner
     private func setupFloatingBackButton() {
         let btn = UIButton(type: .system)
         btn.translatesAutoresizingMaskIntoConstraints = false
@@ -2685,7 +2609,7 @@ private final class GuideArticleDetailViewController: UIViewController {
         let config = UIImage.SymbolConfiguration(pointSize: 14, weight: .bold)
         btn.setImage(UIImage(systemName: "chevron.left", withConfiguration: config), for: .normal)
         btn.setTitle("  Back  ", for: .normal)
-        btn.titleLabel?.font = UIKit.UIFont.systemFont(ofSize: 14, weight: .bold)
+        btn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .bold)
         btn.tintColor = SourcesCSSTheme.blue
         btn.setTitleColor(SourcesCSSTheme.blue, for: .normal)
         btn.backgroundColor = SourcesCSSTheme.white.withAlphaComponent(0.95)
@@ -2720,9 +2644,7 @@ private final class GuideArticleDetailViewController: UIViewController {
     }
 }
 
-// MARK: - 🚀 MAIN CONTROLLER: SOURCESVIEWCONTROLLER
 final class SourcesViewController: UICollectionViewController {
-    // Keep this property intact for 100% compatibility with AppDelegate / SceneDelegate when building IPA
     var deepLinkSourceURL: URL? {
         didSet {
             self.handleAddSourceDeepLink()
@@ -2739,7 +2661,6 @@ final class SourcesViewController: UICollectionViewController {
     private let refreshControl = UIRefreshControl()
     #endif
 
-    // Loading / Network Error State Overlay Card
     private let stateCardView = UIView()
     private let stateActivityIndicator = UIActivityIndicatorView(style: .large)
     private let stateTitleLabel = UILabel()
@@ -2760,10 +2681,8 @@ final class SourcesViewController: UICollectionViewController {
         super.viewDidLoad()
         _ = OverviewWebKitWarmupPool.shared
 
-        // Force Light Mode so pure black text always renders crisply on white cards
         overrideUserInterfaceStyle = .light
 
-        // 1. Completely hide the top white Navigation Bar just like SettingsViewController & NewsViewController
         self.title = nil
         self.navigationItem.title = nil
         self.navigationItem.rightBarButtonItem = nil
@@ -2775,12 +2694,10 @@ final class SourcesViewController: UICollectionViewController {
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = true
         #endif
 
-        // 2. Set up the CSS-themed Guides TableView interface
         setupGuidesTableViewInterface()
         setupStateOverlayCard()
         setupTableFooterInfo()
 
-        // 3. Render instantaneously from Cache (if available) and refresh silently from GitHub
         fetchGuidesFromGitHub(showLoadingCard: true)
     }
 
@@ -2800,7 +2717,6 @@ final class SourcesViewController: UICollectionViewController {
         }
     }
 
-    // Preserve @IBSegueAction and @IBAction connections for Storyboard compatibility
     @IBSegueAction
     func makeSourceDetailViewController(_ coder: NSCoder, sender: Any?) -> UIViewController? {
         guard let source = sender as? Source else { return nil }
@@ -2812,7 +2728,6 @@ final class SourcesViewController: UICollectionViewController {
     }
 }
 
-// MARK: - 🎨 UI SETUP & GITHUB DATA FETCHING
 private extension SourcesViewController {
     func prefetchAllArticleVideoThumbnails(_ articlesList: [GuideArticle]) {
         let allVideoIDs = articlesList.flatMap { article in
@@ -2873,7 +2788,7 @@ private extension SourcesViewController {
         let infoLabel = UILabel()
         infoLabel.translatesAutoresizingMaskIntoConstraints = false
         infoLabel.text = "Guide data is synced directly from the server\nPull down to refresh for the latest guides"
-        infoLabel.font = UIKit.UIFont.systemFont(ofSize: 12.5, weight: .semibold)
+        infoLabel.font = UIFont.systemFont(ofSize: 12.5, weight: .semibold)
         infoLabel.textColor = SourcesCSSTheme.pureBlack
         infoLabel.numberOfLines = 2
         infoLabel.textAlignment = .center
@@ -2898,13 +2813,13 @@ private extension SourcesViewController {
         stateActivityIndicator.hidesWhenStopped = true
 
         stateTitleLabel.translatesAutoresizingMaskIntoConstraints = false
-        stateTitleLabel.font = UIKit.UIFont.systemFont(ofSize: 17, weight: .bold)
+        stateTitleLabel.font = UIFont.systemFont(ofSize: 17, weight: .bold)
         stateTitleLabel.textColor = SourcesCSSTheme.blue
         stateTitleLabel.textAlignment = .center
         stateTitleLabel.numberOfLines = 0
 
         stateSubtitleLabel.translatesAutoresizingMaskIntoConstraints = false
-        stateSubtitleLabel.font = UIKit.UIFont.systemFont(ofSize: 13.5, weight: .medium)
+        stateSubtitleLabel.font = UIFont.systemFont(ofSize: 13.5, weight: .medium)
         stateSubtitleLabel.textColor = SourcesCSSTheme.pureBlack
         stateSubtitleLabel.textAlignment = .center
         stateSubtitleLabel.numberOfLines = 0
@@ -2912,7 +2827,7 @@ private extension SourcesViewController {
         stateRetryButton.translatesAutoresizingMaskIntoConstraints = false
         stateRetryButton.setTitle("  Reload Guides  ", for: .normal)
         stateRetryButton.setTitleColor(SourcesCSSTheme.white, for: .normal)
-        stateRetryButton.titleLabel?.font = UIKit.UIFont.systemFont(ofSize: 14, weight: .bold)
+        stateRetryButton.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .bold)
         stateRetryButton.backgroundColor = SourcesCSSTheme.blue
         stateRetryButton.layer.cornerRadius = 18
         stateRetryButton.layer.shadowColor = SourcesCSSTheme.blue.cgColor
@@ -2963,7 +2878,6 @@ private extension SourcesViewController {
 
         let cacheKey = "CachedGitHubGuidesText"
 
-        // 1. ⚡ DISPLAY IMMEDIATELY FROM LOCAL CACHE (IF AVAILABLE)
         if articles.isEmpty, let cachedText = UserDefaults.standard.string(forKey: cacheKey) {
             let cachedArticles = GuideParser.parse(cachedText)
             if !cachedArticles.isEmpty {
@@ -3062,7 +2976,6 @@ private extension SourcesViewController {
     }
 }
 
-// MARK: - 📋 UITABLEVIEW DATASOURCE & DELEGATE
 extension SourcesViewController: UITableViewDataSource, UITableViewDelegate {
     func numberOfSections(in tableView: UITableView) -> Int {
         return 1
@@ -3105,7 +3018,6 @@ extension SourcesViewController: UITableViewDataSource, UITableViewDelegate {
     }
 }
 
-// MARK: - 👆 INTERACTIVE LEFT-EDGE SWIPE BACK GESTURE SUPPORT
 extension SourcesViewController: UIGestureRecognizerDelegate {
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         #if !os(tvOS)
