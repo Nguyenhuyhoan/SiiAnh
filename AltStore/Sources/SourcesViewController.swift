@@ -1,7 +1,7 @@
 //
 //  SourcesViewController.swift
 //  AltStore
-//
+
 //  Created by Riley Testut on 3/17/20.
 //  Copyright © 2020 Riley Testut. All rights reserved.
 //
